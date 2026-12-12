@@ -1178,9 +1178,10 @@
       }
 
       // ==================== VISUAL STRIP SCANNER ====================
-      function distVec(v1, v2) {
+      function distVec(v1, v2, isNewest) {
         let s = 0, w = 0;
         for (let i = 0; i < v1.length; i += 3) {
+          if (isNewest && Math.floor((i / 3) / 10) >= 8) continue;
           const bg1 = v1[i] > 230 && v1[i + 1] > 225 && v1[i + 2] > 205;
           const bg2 = v2[i] > 230 && v2[i + 1] > 225 && v2[i + 2] > 205;
           const wt = (bg1 && bg2) ? 0.35 : 1.0;
@@ -1274,10 +1275,10 @@
           const isUniform = std < 14;
           if (isUniform) blankSlots++;
 
-          const ranked = FOOD_IDS.map(k => ({ k, d: distVec(vec, ICON_TEMPLATES[k]) })).sort((a, b) => a.d - b.d);
+          const ranked = FOOD_IDS.map(k => ({ k, d: distVec(vec, ICON_TEMPLATES[k], i === 0) })).sort((a, b) => a.d - b.d);
           totalBestDist += ranked[0].d;
 
-          const lowConf = isUniform || !autoFoundY || ranked[0].d > 135 || (ranked[1].d - ranked[0].d) < 12;
+          const lowConf = isUniform || !autoFoundY || ranked[0].d > 155 || (ranked[1].d - ranked[0].d) < 12;
           slots.push({
             origIndex: i,
             cx,
@@ -1456,16 +1457,25 @@
           };
         }
 
-        // Ambiguous, short match, or no overlap -> Ask user explicitly!
-        const msg = matchingNewCounts.length === 0
-          ? 'صعب تحديد التداخل تلقائيًا (قد توجد فجوة). اختر عدد الجولات الجديدة صراحةً.'
-          : 'التداخل ملتبس أو قصير. اختر عدد الجولات الجديدة صراحةً قبل الحفظ.';
+        // Completely new screenshot after a time gap (0 overlap) -> auto-select all activeCount for 1-tap save, while recording gapBefore=true!
+        if (matchingNewCounts.length === 0) {
+          return {
+            lockedZero: false, ambiguous: false, requiresExplicitChoice: false, isGapShot: true,
+            selectedNewCount: activeCount, overlapLength: 0, candidates: [activeCount],
+            conflicts: [], roundNumError: null,
+            msg: `لقطة جديدة بعد فجوة زمنية — جاهز لحفظ ${activeCount} جولات جديدة.`,
+            alertType: 'info'
+          };
+        }
 
+        // Short match (ovLen === 1) or multiple overlap candidates -> genuinely ambiguous, ask explicitly!
         return {
           lockedZero: false, ambiguous: true, requiresExplicitChoice: true,
-          selectedNewCount: '', overlapLength: matchingNewCounts[0] ? matchingNewCounts[0].ovLen : 0,
+          selectedNewCount: '', overlapLength: matchingNewCounts[0].ovLen,
           candidates: matchingNewCounts.map(x => x.newCount),
-          conflicts: [], roundNumError: null, msg, alertType: 'warn'
+          conflicts: [], roundNumError: null,
+          msg: 'التداخل ملتبس أو قصير. اختر عدد الجولات الجديدة صراحةً قبل الحفظ.',
+          alertType: 'warn'
         };
       }
 
