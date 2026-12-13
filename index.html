@@ -3,754 +3,795 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة السيد للتحليل الذكي | Greedy Cat</title>
+  <meta name="theme-color" content="#070a12" />
+  <title>منصة السيد تحليل ذكي | Greedy Cat</title>
   <style>
     :root {
-      --bg: #0b0f1a;
-      --bg-card: #121829;
-      --bg-soft: #182137;
-      --bg-input: #0e1424;
-      --border: #25304d;
-      --border-strong: #374770;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-2: #4f46e5;
-      --accent-soft: rgba(99, 102, 241, 0.16);
-      --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.15);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.15);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.15);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --bg: #070a12;
+      --bg-mesh-1: rgba(245, 158, 11, 0.13);
+      --bg-mesh-2: rgba(16, 185, 129, 0.10);
+      --surface: rgba(15, 21, 36, 0.86);
+      --surface-solid: #0f1524;
+      --surface-2: rgba(23, 32, 54, 0.82);
+      --surface-hover: rgba(30, 42, 70, 0.92);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(245, 158, 11, 0.34);
+      --specular: rgba(255, 255, 255, 0.07);
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --muted: #8b9bb4;
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.48);
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
     }
+
     html[data-theme="light"] {
-      --bg: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --bg-input: #f8fafc;
-      --border: #cbd5e1;
-      --border-strong: #94a3b8;
+      --bg: #f4f6fb;
+      --bg-mesh-1: rgba(217, 119, 6, 0.10);
+      --bg-mesh-2: rgba(5, 150, 105, 0.08);
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(217, 119, 6, 0.36);
+      --specular: rgba(255, 255, 255, 0.9);
       --text: #0f172a;
-      --muted: #475569;
-      --accent: #4f46e5;
-      --accent-2: #4338ca;
-      --accent-soft: rgba(79, 70, 229, 0.1);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --red: #dc2626;
-      --red-soft: rgba(220, 38, 38, 0.12);
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --text-2: #334155;
+      --muted: #64748b;
+      --gold: #d97706;
+      --gold-2: #b45309;
+      --gold-soft: rgba(217, 119, 6, 0.11);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.10);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.05);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", "SF Pro Arabic", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(90% 45% at 50% -10%, var(--bg-mesh-1), transparent 70%),
+        radial-gradient(70% 40% at 10% 100%, var(--bg-mesh-2), transparent 65%);
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      padding: 16px 12px 36px;
+      padding: 14px 14px 40px;
       -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 480px;
+
+    .app-shell {
+      max-width: 470px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-    .hidden { display: none !important; }
-    .flex { display: flex; align-items: center; gap: 8px; }
-    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .flex-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .mt-1 { margin-top: 6px; }
-    .mt-2 { margin-top: 10px; }
-    .mt-3 { margin-top: 14px; }
-    .bold { font-weight: 700; }
-    .txt-11 { font-size: 11px; }
-    .txt-12 { font-size: 12px; }
-    .txt-13 { font-size: 13px; }
-    .txt-14 { font-size: 14px; }
-    .txt-15 { font-size: 15px; }
-    .c-muted { color: var(--muted); }
-    .c-green { color: var(--green); }
-    .c-amber { color: var(--amber); }
-    .c-red { color: var(--red); }
 
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 999px;
-      font-size: 11px; font-weight: 700;
+    .hidden { display: none !important; }
+
+    /* Top Brand Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-sm);
+      border-radius: 20px;
     }
-    .badge-accent { background: var(--accent-soft); color: var(--accent); }
-    .badge-green { background: var(--green-soft); color: var(--green); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); }
-    .badge-red { background: var(--red-soft); color: var(--red); }
-    .badge-muted { background: var(--bg-soft); color: var(--muted); border: 1px solid var(--border); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      color: #fff;
+    }
+
+    .brand-text h1 {
+      font-size: 16.5px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+      line-height: 1.25;
+      background: linear-gradient(90deg, var(--text) 20%, var(--gold-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
 
     button {
       font-family: inherit;
       cursor: pointer;
       border: none;
-      border-radius: 14px;
       font-weight: 700;
-      transition: opacity 0.15s, transform 0.1s;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.15s ease;
     }
-    button:active:not(:disabled) { transform: scale(0.98); }
-    button:disabled { opacity: 0.48; cursor: not-allowed; }
-    button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    button:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .icon-btn.danger:hover { color: var(--red); border-color: rgba(244, 63, 94, 0.35); }
+
+    /* Card Base */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-lg);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      animation: fadeUp 0.28s ease both;
     }
 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* Unique Brand Identity Header */
-    .brand-header {
+    /* Hero Upload Zone */
+    .upload-card {
       position: relative;
       overflow: hidden;
+      padding: 16px;
+      border-radius: var(--radius-xl);
       background:
-        radial-gradient(120% 90% at 50% -10%, rgba(99, 102, 241, 0.32), transparent 65%),
-        radial-gradient(80% 70% at 85% 110%, rgba(245, 197, 66, 0.16), transparent 60%),
-        var(--bg-card);
-      border: 1px solid rgba(245, 197, 66, 0.34);
-      border-radius: 22px;
-      padding: 18px 16px 16px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        radial-gradient(120% 90% at 50% -20%, rgba(245, 158, 11, 0.22), transparent 65%),
+        var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 var(--specular), var(--shadow-lg);
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    html[data-theme="light"] .brand-header {
-      background:
-        radial-gradient(120% 90% at 50% -10%, rgba(79, 70, 229, 0.14), transparent 65%),
-        radial-gradient(80% 70% at 85% 110%, rgba(217, 119, 6, 0.12), transparent 60%),
-        var(--bg-card);
-      border-color: rgba(217, 119, 6, 0.35);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    .upload-card.dragover {
+      border-color: var(--emerald);
+      transform: scale(1.01);
     }
-    .brand-emblem {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 10px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #1e1b4b, #312e81);
-      border: 1.5px solid rgba(245, 197, 66, 0.65);
+
+    .btn-upload {
+      width: 100%;
+      padding: 17px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 55%, #b45309 100%);
+      color: #fff;
+      font-size: 16.5px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38);
+      gap: 11px;
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+      position: relative;
+      overflow: hidden;
     }
-    .brand-title {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: -0.2px;
-      background: linear-gradient(135deg, #ffffff 15%, #fde68a 60%, #f59e0b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1.3;
+    .btn-upload::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+      transform: translateX(120%);
+      transition: transform 0.6s ease;
     }
-    html[data-theme="light"] .brand-title {
-      background: linear-gradient(135deg, #1e1b4b 15%, #4f46e5 65%, #b45309 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .btn-upload:hover::after { transform: translateX(-120%); }
+
+    .upload-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .brand-pills {
+
+    .spinner {
+      width: 19px;
+      height: 19px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Toast / Status Banner */
+    .status-banner {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
+      border-radius: 15px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      animation: fadeUp 0.2s ease both;
     }
-    .brand-pill {
+    .status-info {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+    .status-warn {
+      background: var(--gold-soft);
+      color: var(--gold-2);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+    }
+    .status-err {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.32);
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
     }
-    .brand-pill-ai {
-      background: rgba(99, 102, 241, 0.18);
-      color: #c7d2fe;
-      border: 1px solid rgba(129, 140, 248, 0.35);
-    }
-    html[data-theme="light"] .brand-pill-ai {
-      background: rgba(79, 70, 229, 0.1);
-      color: #3730a3;
-      border-color: rgba(79, 70, 229, 0.25);
-    }
-    .brand-pill-safe {
-      background: rgba(245, 197, 66, 0.14);
-      color: #fde68a;
-      border: 1px solid rgba(245, 197, 66, 0.38);
-    }
-    html[data-theme="light"] .brand-pill-safe {
-      background: rgba(217, 119, 6, 0.1);
-      color: #92400e;
-      border-color: rgba(217, 119, 6, 0.3);
-    }
+    .pill-gold { background: var(--gold-soft); color: var(--gold-2); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .pill-muted { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 
-    /* Step 1: Big Upload Button */
-    .btn-upload-hero {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      padding: 18px 16px;
-      font-size: 17px;
-      border-radius: 18px;
-      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.35);
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    }
-    .btn-green {
-      width: 100%;
-      background: var(--green);
-      color: #fff;
-      padding: 12px 14px;
-      font-size: 14px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-sec {
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-danger {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 9px 12px;
-      font-size: 12px;
-      border-radius: 12px;
-    }
-    .btn-link {
-      background: transparent;
-      color: var(--muted);
-      padding: 4px 6px;
-      font-size: 11px;
-      text-decoration: underline;
-    }
-
-    .alert {
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.55;
-      border: 1px solid var(--border);
-    }
-    .alert-info { background: var(--accent-soft); border-color: rgba(99, 102, 241, 0.35); }
-    .alert-warn { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.4); }
-    .alert-err { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.4); }
-    .alert-ok { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.4); }
-
-    .input-field, .select-field {
-      width: 100%;
-      background: var(--bg-input);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-family: inherit;
-      font-size: 13px;
-    }
-    .range-row {
+    /* Podium 3-Choice Next-Spin Showcase */
+    .podium-grid {
       display: grid;
-      grid-template-columns: 112px 1fr 44px;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 12px;
-    }
-    .range-row input[type="range"] { width: 100%; accent-color: var(--accent); }
-
-    /* Review Area */
-    .crop-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 8px;
-    }
-    #stripPreviewCanvas {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 8px;
-      background: #000;
-    }
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-top: 10px;
-    }
-    @media (max-width: 340px) {
-      .slots-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .slot-card {
-      background: var(--bg-soft);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 4px;
-      text-align: center;
-      cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-    }
-    .slot-card.st-new { border-color: var(--green); }
-    .slot-card.st-overlap { border-style: dashed; border-color: var(--muted); opacity: 0.65; }
-    .slot-card.st-review { border-color: var(--amber); background: var(--amber-soft); }
-    .slot-card.st-excluded { border-style: dotted; border-color: var(--red); opacity: 0.5; }
-    .slot-card img {
-      width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
-      background: #fff; border: 1px solid var(--border);
-    }
-    .slot-placeholder {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: var(--bg-input); border: 1px dashed var(--amber);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px; font-weight: 800; color: var(--amber);
-    }
-    .slot-name { font-size: 11px; font-weight: 700; }
-    .slot-status { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
-    .cloud-chip {
-      font-size: 10px; background: var(--accent-soft); color: var(--accent);
-      border: 1px solid var(--accent); border-radius: 6px; padding: 2px 5px;
-    }
-
-    /* Step 2: Compact Next-Round Card */
-    .pred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .pred-item {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 5px;
-    }
-    .pred-rank {
-      font-size: 10px; font-weight: 800; color: var(--accent);
-      background: var(--accent-soft); padding: 1px 7px; border-radius: 999px;
-    }
-    .pred-item img {
-      width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #fff;
-    }
-
-    /* Step 3: Minimal Bottom Bar (Log + Settings) */
-    .bottom-nav {
-      display: flex;
-      justify-content: center;
+      grid-template-columns: 1fr 1.12fr 1fr;
       gap: 10px;
+      align-items: end;
+      margin-top: 6px;
+    }
+
+    .podium-card {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .podium-card.rank-1 {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, var(--surface-2) 100%);
+      border: 1.5px solid var(--gold);
+      padding: 18px 8px 14px;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.16);
+    }
+
+    .podium-card.rank-2 {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .podium-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .podium-card.rank-1 .podium-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .podium-card.rank-2 .podium-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .icon-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .podium-card.rank-1 .icon-ring {
+      width: 66px;
+      height: 66px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+    .podium-card.rank-2 .icon-ring {
+      background: linear-gradient(135deg, #34d399, #059669);
+    }
+
+    .icon-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .podium-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .podium-card.rank-1 .podium-name {
+      font-size: 14.5px;
+    }
+
+    .strength-track {
+      width: 78%;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
       margin-top: 2px;
     }
-    .bottom-nav button {
-      padding: 9px 16px;
-      font-size: 13px;
+    .strength-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--muted);
+    }
+    .podium-card.rank-1 .strength-fill { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .podium-card.rank-2 .strength-fill { background: var(--emerald); }
+
+    .disclaimer {
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Cropped Strip Preview + Interactive Grid */
+    .strip-preview-wrap {
+      margin-bottom: 12px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .strip-preview-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 58px;
+      object-fit: cover;
+    }
+
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .strip-chip {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 4px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
+    }
+    .strip-chip:hover {
+      background: var(--surface-hover);
+      border-color: var(--gold);
+    }
+    .strip-chip:active { transform: scale(0.96); }
+    .strip-chip.is-newest {
+      border-color: var(--emerald);
+      background: linear-gradient(180deg, var(--emerald-soft), var(--surface-2));
+    }
+
+    .chip-idx {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .strip-chip.is-newest .chip-idx {
+      color: var(--emerald);
+    }
+
+    .strip-chip img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid var(--border);
+    }
+    .strip-chip span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-2);
+    }
+
+    /* Recent History Ribbon */
+    .history-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: none;
+    }
+    .history-ribbon::-webkit-scrollbar { display: none; }
+    .hist-dot {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      padding: 2px;
+      background: var(--border);
+      position: relative;
+    }
+    .hist-dot.latest {
+      background: linear-gradient(135deg, #34d399, #059669);
+    }
+    .hist-dot img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #fff;
+      display: block;
+    }
+
+    /* Empty Onboarding Card */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .step-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-2);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-box p {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      line-height: 1.4;
     }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68);
-      display: flex; align-items: center; justify-content: center;
-      padding: 14px; z-index: 1000;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.76);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      animation: fadeIn 0.16s ease;
     }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
     .modal-box {
-      background: var(--bg-card); border: 1px solid var(--border-strong);
-      border-radius: 18px; padding: 16px; width: 100%; max-width: 460px;
-      max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 18px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--shadow-lg);
     }
+
     .picker-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
     }
     .picker-btn {
-      background: var(--bg-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 4px; color: var(--text);
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 11px;
-    }
-    .picker-btn.selected { border: 2px solid var(--accent); background: var(--accent-soft); }
-    .picker-btn img { width: 36px; height: 36px; border-radius: 50%; background: #fff; }
-
-    /* History inside Log Modal */
-    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .filter-btn {
-      background: var(--bg-soft); color: var(--muted);
-      border: 1px solid var(--border); padding: 5px 10px;
-      border-radius: 999px; font-size: 11px;
-    }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .log-list {
-      display: flex; flex-direction: column; gap: 7px;
-      margin-top: 10px; max-height: 52vh; overflow-y: auto;
-    }
-    .log-row {
-      background: var(--bg-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 9px 10px; font-size: 12px;
-    }
-    .log-row img { width: 24px; height: 24px; border-radius: 50%; background: #fff; }
-
-    .settings-group {
-      background: var(--bg-soft);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
-      margin-top: 10px;
-      display: flex; flex-direction: column; gap: 8px;
+      padding: 10px 4px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
     }
+    .picker-btn:hover { border-color: var(--gold); background: var(--surface-hover); }
+    .picker-btn img { width: 38px; height: 38px; border-radius: 50%; background: #fff; }
 
-    .toast {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; border: 1px solid var(--accent);
-      padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      z-index: 2000; box-shadow: var(--shadow); max-width: 92vw; text-align: center;
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      flex: 1;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      flex: 1;
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <!-- Unique Visual Brand Identity Header -->
-    <header class="brand-header">
-      <div class="brand-emblem" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.5 12 22.8C16.6 21.5 20 16.8 20 11.5V5.5L12 2Z" stroke="#f5c542" stroke-width="1.8" fill="rgba(245,197,66,0.12)"/>
-          <path d="M12 7L13.3 10.2L16.7 10.5L14.1 12.7L14.9 16L12 14.2L9.1 16L9.9 12.7L7.3 10.5L10.7 10.2L12 7Z" fill="#fde68a"/>
-        </svg>
+  <main class="app-shell">
+    <!-- Elegant Top Brand Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l2.6 5.4L20 9l-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6L4 9l5.4-1.6L12 2z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>منصة السيد تحليل ذكي</h1>
+          <span>Greedy Cat • تحليل فوري من الصورة</span>
+        </div>
       </div>
-      <h1 class="brand-title">منصة السيد تحليل ذكي</h1>
-      <div class="brand-pills">
-        <span class="brand-pill brand-pill-ai">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+      <div class="top-actions">
+        <button type="button" id="themeBtn" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
           </svg>
-          تحليل بالذكاء الاصطناعي
-        </span>
-        <span class="brand-pill brand-pill-safe">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="M9 12l2 2 4-4"/>
+        </button>
+        <button type="button" id="clearBtn" class="icon-btn danger hidden" title="مسح السجل" aria-label="مسح السجل">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
           </svg>
-          أمان أموالك معنا
-        </span>
+        </button>
       </div>
     </header>
-    <!-- STEP 1: Big Upload Button + Contextual Review Drawer -->
-    <section>
-      <input type="file" id="screenshotInput" accept="image/png,image/jpeg,image/webp" class="hidden" />
-      <button type="button" id="uploadBtn" class="btn-upload-hero">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
+
+    <!-- Primary 1-Tap Upload Card -->
+    <section id="uploadZone" class="upload-card" aria-label="رفع لقطة شاشة الجولة">
+      <input type="file" id="screenshotInput" accept="image/*" class="hidden" />
+      <button type="button" id="uploadBtn" class="btn-upload">
+        <span id="uploadIconWrap" aria-hidden="true" style="display:inline-flex;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+            <circle cx="12" cy="13" r="4"/>
+          </svg>
+        </span>
         <span id="uploadBtnText">ارفع صورة الجولة</span>
       </button>
+      <div class="upload-hint">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>قراءة محلية فورية داخل جهازك — ارفع لقطة شاشة كاملة للعبة</span>
+      </div>
+    </section>
 
-      <div id="uploadErrorBox" class="alert alert-err mt-2 hidden" role="alert"></div>
+    <div id="statusMsg" class="status-banner hidden" role="status"></div>
 
-      <!-- Review Card (Appears ONLY after uploading an image) -->
-      <div id="reviewCard" class="card mt-2 hidden">
-        <div class="flex-between">
-          <span class="txt-14 bold">الرموز المقروءة</span>
-          <span id="reviewStatusBadge" class="badge badge-green">جاهز للحفظ</span>
+    <!-- Clean Empty-State Guide (Hidden automatically once rounds exist) -->
+    <section id="emptyGuide" class="card" aria-label="طريقة الاستخدام">
+      <div class="sec-head" style="margin-bottom:10px;">
+        <div class="sec-title">كيف تبدأ خلال ثوانٍ؟</div>
+        <span class="pill pill-gold">خطوة واحدة</span>
+      </div>
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num">1</span>
+          <p>التقط لقطة لشاشة Greedy Cat</p>
         </div>
-
-        <div id="detectionAlertBox" class="alert mt-2 hidden"></div>
-
-        <!-- Strip Crop Preview (Shown directly above symbols when reviewing or adjusting) -->
-        <div id="cropPreviewWrap" class="crop-box mt-2">
-          <div class="flex-between txt-11" style="margin-bottom:6px;">
-            <span class="c-muted">قصاصة الشريط</span>
-            <span id="newestSideLabel" class="badge badge-green">الأحدث ← (1)</span>
-          </div>
-          <canvas id="stripPreviewCanvas" width="443" height="64"></canvas>
+        <div class="step-box">
+          <span class="step-num">2</span>
+          <p>اضغط «ارفع صورة الجولة»</p>
         </div>
-
-        <!-- Correction hint shown ONLY if any symbol needs review -->
-        <div id="needsReviewHint" class="alert alert-warn mt-2 hidden">
-          بعض الرموز تحتاج مراجعة — انقر على الرمز المميّز بالأصفر لتصحيحه أو استبعاده قبل الحفظ.
-        </div>
-
-        <!-- Extracted Symbols Grid -->
-        <div id="reviewSlotsGrid" class="slots-grid"></div>
-
-        <!-- Overlap / Duplicate / Conflict Box (Shown ONLY if duplicate, conflict, or ambiguous) -->
-        <div id="overlapAlertBox" class="alert mt-2 hidden"></div>
-        <div id="conflictAlertBox" class="alert alert-err mt-2 hidden"></div>
-
-        <!-- Overlap Selector (Shown ONLY when ambiguous or user needs to confirm count) -->
-        <div id="newCountWrap" class="mt-2 hidden">
-          <label for="newCountSelect" class="txt-12 bold">تأكيد عدد الجولات الجديدة من هذه اللقطة:</label>
-          <select id="newCountSelect" class="select-field mt-1"></select>
-        </div>
-
-        <!-- Advanced Review Controls (Collapsed by default unless detection failed!) -->
-        <div class="mt-2 flex-between">
-          <button type="button" id="toggleAdvancedReviewBtn" class="btn-link">ضبط القص أو رقم الجولة</button>
-          <button type="button" id="cloudVerifyBtn" class="btn-sec hidden" style="padding:4px 9px;font-size:11px;">تحقق عبر الخادم</button>
-        </div>
-
-        <div id="advancedReviewPanel" class="mt-2 hidden">
-          <div class="alert alert-info">
-            <div class="flex-between">
-              <span class="bold txt-12">القص اليدوي وضبط الشريط</span>
-              <button type="button" id="reverseOrderBtn" class="btn-sec" style="padding:4px 8px;font-size:11px;">⇄ عكس الترتيب</button>
-            </div>
-            <div class="range-row">
-              <span>بداية الشريط:</span>
-              <input type="range" id="cropLeftSlider" min="0" max="45" value="9" />
-              <span id="cropLeftVal" class="bold">9%</span>
-            </div>
-            <div class="range-row">
-              <span>نهاية الشريط:</span>
-              <input type="range" id="cropRightSlider" min="55" max="100" value="86" />
-              <span id="cropRightVal" class="bold">86%</span>
-            </div>
-            <div class="range-row">
-              <span>الموضع العمودي:</span>
-              <input type="range" id="cropYSlider" min="5" max="98" value="93" />
-              <span id="cropYVal" class="bold">93%</span>
-            </div>
-            <div class="range-row">
-              <span>حجم الرمز:</span>
-              <input type="range" id="cropHalfSlider" min="10" max="32" value="16" />
-              <span id="cropHalfVal" class="bold">16</span>
-            </div>
-            <div class="range-row">
-              <span>عدد الرموز:</span>
-              <input type="range" id="cropCountSlider" min="4" max="10" value="8" />
-              <span id="cropCountVal" class="bold">8</span>
-            </div>
-            <button type="button" id="rescanBtn" class="btn-sec mt-2" style="width:100%;">إعادة قراءة الشريط</button>
-          </div>
-
-          <div class="mt-2">
-            <label for="latestResultNumInput" class="txt-12 bold">رقم أحدث نتيجة في الشريط (اختياري):</label>
-            <input type="text" inputmode="numeric" id="latestResultNumInput" class="input-field mt-1" placeholder="مثال: 773562" />
-            <div id="roundNumErrorBox" class="txt-11 c-red mt-1 hidden"></div>
-          </div>
-        </div>
-
-        <div id="saveErrorBox" class="alert alert-err mt-2 hidden" role="alert"></div>
-
-        <div class="flex mt-3">
-          <button type="button" id="confirmSaveBtn" class="btn-green">تأكيد وحفظ</button>
-          <button type="button" id="cancelReviewBtn" class="btn-sec">إلغاء</button>
+        <div class="step-box">
+          <span class="step-num">3</span>
+          <p>استلم 3 خيارات فورية</p>
         </div>
       </div>
     </section>
 
-    <!-- STEP 2: Compact Next-Round Card -->
-    <section class="card" aria-labelledby="roundCardTitle">
-      <div class="flex-between">
-        <h2 id="roundCardTitle" class="txt-15 bold">الجولة التالية</h2>
-        <span id="roundCardBadge" class="badge badge-muted">0 / 30</span>
+    <!-- Flagship Podium Card: Next-Spin 3-Choice Estimate -->
+    <section id="predCard" class="card hidden" aria-label="تخمين الضربة القادمة">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>تخمين الضربة القادمة</span>
+        </div>
+        <span id="roundsBadge" class="pill pill-gold">0 جولة</span>
       </div>
-
-      <!-- Last evaluation notice (e.g. تعذّر التقييم / أصاب / أخطأ) -->
-      <div id="lastEvalNotice" class="alert mt-2 hidden"></div>
-
-      <!-- Waiting to reach 30 rounds -->
-      <div id="collectingBox" class="mt-2">
-        <p id="collectingText" class="txt-13 c-muted">
-          ارفع لقطات الجولات حتى تكتمل 30 جولة لبدء عرض 3 خيارات تجريبية وتقييمها.
-        </p>
-      </div>
-
-      <!-- Active 1-Round 3-Choice Prediction (>= 30 rounds) -->
-      <div id="activePredBox" class="mt-2 hidden">
-        <div class="txt-12 c-muted">خيارات تجريبية لجولة واحدة:</div>
-        <div id="predChoicesGrid" class="pred-grid"></div>
-        <button type="button" id="recordOutcomeBtn" class="btn-green mt-3">سجّل النتيجة</button>
-      </div>
+      <div id="predGrid" class="podium-grid"></div>
+      <p class="disclaimer">تخمين إحصائي تجريبي بناءً على السجل المحفوظ — لا يضمن نتيجة الجولة.</p>
     </section>
 
-    <!-- STEP 3: Minimal Bottom Actions (Log + Settings) -->
-    <nav class="bottom-nav" aria-label="أدوات إضافية">
-      <button type="button" id="openLogBtn" class="btn-sec">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
-          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
-        </svg>
-        السجل
-      </button>
-      <button type="button" id="openSettingsBtn" class="btn-sec">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-        الإعدادات
-      </button>
-    </nav>
+    <!-- Read Strip Card (With Cropped Preview & 1-Tap Fix) -->
+    <section id="stripCard" class="card hidden" aria-label="الرموز المقروءة من الصورة">
+      <div class="sec-head">
+        <div class="sec-title">الرموز المقروءة من الصورة</div>
+        <span class="pill pill-emerald">الأحدث أولًا</span>
+      </div>
+      <div id="stripPreviewWrap" class="strip-preview-wrap hidden">
+        <img id="stripPreviewImg" alt="شريط النتائج المقصوص من الصورة" />
+      </div>
+      <div id="stripGrid" class="strip-grid"></div>
+      <p class="disclaimer" style="margin-top:11px;padding-top:9px;">انقر على أي رمز لتعديله فورًا وسيتحدّث التخمين تلقائيًا.</p>
+    </section>
+
+    <!-- Compact Recent History Ribbon -->
+    <section id="historyCard" class="card hidden" style="padding:14px 16px;" aria-label="آخر الجولات المسجلة">
+      <div class="sec-head" style="margin-bottom:8px;">
+        <div class="sec-title" style="font-size:13.5px;">آخر الجولات المسجّلة</div>
+        <span id="topFreqBadge" class="pill pill-muted">الأكثر ظهورًا: —</span>
+      </div>
+      <div id="historyRibbon" class="history-ribbon"></div>
+    </section>
   </main>
 
-  <canvas id="workCanvas" class="hidden"></canvas>
-  <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
-
-  <!-- Modal 1: Log & Evaluation Results -->
-  <div id="logModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+  <!-- Quick Symbol Fix Modal -->
+  <div id="fixModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="تعديل الرمز">
     <div class="modal-box">
-      <div class="flex-between">
-        <h3 id="logModalTitle" class="txt-15 bold">السجل ونتائج التقييم</h3>
-        <button type="button" id="closeLogModalBtn" class="btn-sec" style="padding:5px 10px;">إغلاق</button>
+      <div class="sec-head" style="margin-bottom:0;">
+        <strong style="font-size:15px;">اختر الرمز الصحيح</strong>
+        <button type="button" id="closeFixBtn" class="btn-ghost">إغلاق</button>
       </div>
-      <div id="logPerfSummary" class="alert alert-info mt-2 bold txt-12"></div>
-      <div class="filter-row">
-        <button type="button" class="filter-btn active" data-filter="all">الكل</button>
-        <button type="button" class="filter-btn" data-filter="hit">المصابة</button>
-        <button type="button" class="filter-btn" data-filter="miss">غير المصابة</button>
-        <button type="button" class="filter-btn" data-filter="unevaluated">تعذّر التقييم</button>
-      </div>
-      <div id="historyList" class="log-list"></div>
-      <p class="txt-11 c-muted mt-2" style="text-align:center;">
-        عند استقلال الجولات، معرفة نتائجها السابقة لا تغيّر احتمالات الجولة التالية.
-      </p>
+      <div id="pickerGrid" class="picker-grid"></div>
     </div>
   </div>
 
-  <!-- Modal 2: Settings (Backup, Reset, Manual Entry, Theme, Server) -->
-  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
-    <div class="modal-box">
-      <div class="flex-between">
-        <h3 id="settingsModalTitle" class="txt-15 bold">الإعدادات</h3>
-        <button type="button" id="closeSettingsModalBtn" class="btn-sec" style="padding:5px 10px;">إغلاق</button>
-      </div>
-
-      <div class="settings-group">
-        <div class="flex-between">
-          <span class="txt-13 bold">المظهر</span>
-          <button type="button" id="themeToggleBtn" class="btn-sec">تبديل المظهر (داكن / فاتح)</button>
-        </div>
-        <div class="flex-between">
-          <span class="txt-13 bold">إدخال جولة يدويًا</span>
-          <button type="button" id="manualRoundBtn" class="btn-sec">+ تسجيل جولة</button>
-        </div>
-      </div>
-
-      <div class="settings-group">
-        <div class="txt-13 bold">النسخ الاحتياطي (JSON)</div>
-        <div class="flex-wrap">
-          <button type="button" id="exportJsonBtn" class="btn-sec" style="flex:1;">تصدير نسخة</button>
-          <button type="button" id="importJsonBtn" class="btn-sec" style="flex:1;">استيراد نسخة</button>
-        </div>
-      </div>
-
-      <div class="settings-group">
-        <div class="txt-13 bold">إعدادات خادم التحقق (اختياري)</div>
-        <p class="txt-11 c-muted">تُحفظ مفاتيح المزوّد والمصادقة على الخادم فقط ولا يُحفظ أي رمز سري في المتصفح.</p>
-        <input type="url" id="serverUrlInput" class="input-field" placeholder="https://your-server.example/verify-strip" />
-        <input type="password" id="sessionAuthInput" class="input-field" placeholder="رمز جلسة مؤقت (يُمسح عند إغلاق الصفحة)" autocomplete="off" />
-        <div id="serverErrBox" class="alert alert-err hidden"></div>
-        <div class="flex">
-          <button type="button" id="saveServerBtn" class="btn-green" style="flex:1;padding:8px;">حفظ الرابط</button>
-          <button type="button" id="clearServerBtn" class="btn-sec">تعطيل</button>
-        </div>
-      </div>
-
-      <div class="settings-group">
-        <div class="flex-between">
-          <span class="txt-13 bold c-red">تصفير السجل</span>
-          <button type="button" id="openResetModalBtn" class="btn-danger">تصفير السجل المحفوظ</button>
-        </div>
+  <!-- Confirm Clear Modal -->
+  <div id="clearModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="تأكيد مسح السجل">
+    <div class="modal-box" style="text-align:center;">
+      <strong style="font-size:16px;">مسح السجل المحفوظ؟</strong>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">سيتم حذف جميع الجولات المحفوظة والبدء من جديد.</p>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button type="button" id="confirmClearBtn" class="btn-danger">نعم، امسح السجل</button>
+        <button type="button" id="cancelClearBtn" class="btn-secondary">إلغاء</button>
       </div>
     </div>
   </div>
-
-  <!-- Modal 3: Slot Correction / Exclude -->
-  <div id="slotModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="slotModalTitle">
-    <div class="modal-box">
-      <div class="flex-between">
-        <h3 id="slotModalTitle" class="txt-14 bold">تصحيح الرمز</h3>
-        <button type="button" id="closeSlotModalBtn" class="btn-sec" style="padding:4px 10px;">إغلاق</button>
-      </div>
-      <div id="slotCloudBox" class="alert alert-info mt-2 hidden"></div>
-      <div id="slotPickerGrid" class="picker-grid"></div>
-      <div class="flex mt-3">
-        <button type="button" id="toggleExcludeSlotBtn" class="btn-danger" style="flex:1;">استبعاد هذه الخانة</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 4: Record Actual Outcome / Manual Round -->
-  <div id="manualModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
-    <div class="modal-box">
-      <div class="flex-between">
-        <h3 id="manualModalTitle" class="txt-14 bold">سجّل النتيجة</h3>
-        <button type="button" id="closeManualModalBtn" class="btn-sec" style="padding:4px 10px;">إغلاق</button>
-      </div>
-      <div id="manualModalTargetBanner" class="alert alert-info mt-2 bold txt-12"></div>
-      <div id="manualRoundNoWrap" class="mt-2 hidden">
-        <label for="manualRoundNoInput" class="txt-12 bold">رقم الجولة (اختياري):</label>
-        <input type="text" inputmode="numeric" id="manualRoundNoInput" class="input-field mt-1" placeholder="مثال: 773563" />
-      </div>
-      <div class="txt-12 bold mt-2">اختر الرمز الذي ظهر:</div>
-      <div id="manualPickerGrid" class="picker-grid"></div>
-      <div id="manualModalErr" class="alert alert-err mt-2 hidden"></div>
-      <button type="button" id="submitManualBtn" class="btn-green mt-3">تأكيد وحفظ</button>
-    </div>
-  </div>
-
-  <!-- Modal 5: Confirm Reset -->
-  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="modal-box">
-      <h3 id="resetModalTitle" class="txt-14 bold c-red">تأكيد تصفير السجل</h3>
-      <p class="txt-12 mt-2">سيتم حذف جميع الجولات والتوقعات المحفوظة نهائيًا. يُفضّل تصدير نسخة JSON قبل المتابعة.</p>
-      <div class="flex mt-3">
-        <button type="button" id="confirmResetBtn" class="btn-danger" style="flex:1;padding:10px;">نعم، صفّر السجل</button>
-        <button type="button" id="cancelResetBtn" class="btn-sec" style="flex:1;padding:10px;">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 6: JSON Import Preview -->
-  <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
-    <div class="modal-box">
-      <div class="flex-between">
-        <h3 id="importModalTitle" class="txt-14 bold">معاينة استيراد النسخة</h3>
-        <button type="button" id="closeImportModalBtn" class="btn-sec" style="padding:4px 10px;">إغلاق</button>
-      </div>
-      <div id="importPreviewSummary" class="alert alert-info mt-2 txt-12"></div>
-      <div id="importPreviewWarnings" class="alert alert-warn mt-2 txt-11 hidden"></div>
-      <button type="button" id="exportBeforeImportBtn" class="btn-sec mt-2" style="width:100%;">تصدير السجل الحالي أولًا</button>
-      <div id="importErrBox" class="alert alert-err mt-2 hidden"></div>
-      <div class="flex mt-3">
-        <button type="button" id="confirmImportBtn" class="btn-green" style="flex:1;">اعتماد الاستيراد</button>
-        <button type="button" id="cancelImportBtn" class="btn-sec">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 7: Cloud Verification Consent -->
-  <div id="cloudConsentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cloudConsentTitle">
-    <div class="modal-box">
-      <h3 id="cloudConsentTitle" class="txt-14 bold">موافقة إرسال قصاصة الشريط</h3>
-      <p class="txt-12 mt-2">ستُرسل قصاصة الشريط فقط للخادم للحصول على مقترحات مراجعة دون استبدال تعديلاتك اليدوية.</p>
-      <div id="cloudConsentErr" class="alert alert-err mt-2 hidden"></div>
-      <div class="flex mt-3">
-        <button type="button" id="confirmCloudSendBtn" class="btn-green" style="flex:1;">أوافق، أرسل القصاصة</button>
-        <button type="button" id="cancelCloudSendBtn" class="btn-sec">إلغاء</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       'use strict';
 
-      // ==================== CONSTANTS & 8 REAL ICONS ====================
       const FOODS = [
         { id: 'chicken', name: 'دجاجة' },
         { id: 'fish',    name: 'سمكة' },
@@ -766,422 +807,83 @@
       const REAL_ICONS = {"chicken":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABgcDBAUAAv/EACsQAAEDAwMDAwUAAwAAAAAAAAECAwQABREGITESQVETImEHFDJxgRZCYv/EABkBAAIDAQAAAAAAAAAAAAAAAAEDAAIEBf/EACARAAICAgICAwAAAAAAAAAAAAECABEDMSFBBBIFcYH/2gAMAwEAAhEDEQA/AH1QnqvW0azsLMdbB6VBBfdUS2lZz7QE7qO3bA+a2dQR5s2KIcGQIoe2eexlSUeEjyfPYZpNfVs26xs/48xDkOSHA3K+9ddznBIwB45rE7Eam7x8K5WCnubkvUV6ehquL+pg3BSj1A5DYACt+kJA5znsapxfqDJgrQpi6yroFpCleuEtJb/5Oc5P62rI0fZ7tP0TPty4pRCuDzbrTyiSW1A7lKBzmq2rvpxd9Ow0y3HUS4nUASyCFDPkdv3UOXOFtdfQnQw+D8e2RkzGiDxyef2NbT2vo1xZiuy2FMRpSVdEn/RKknBSscp377g/FGQIIBByDS403pZd30vDdmtOWieyktJS0fb0g+0lHGTyaI9JLukBSrReG0qDaeqNJb/FxPdJ8EePH6qB2LUwnNyYkW/Q6hAr8jS41JYG9c3pEtZUbfBx6B6APXOT1p6uSnIFMdecmgYNPWbUsiG26Uw5aBKQ32bIPSpKfgnCv7TEAJoxasV5Xcmul/jaVjxH3obr7DklMRQYbKvRTjnpH8H9qzM1dak3qPY5AL33QLKmwkqKSrgEDgHfc8YrRjx2ZCwSsdR8K5qu3YrRZ5s66Aj7hxsuOEqwcDNNdXseuu5VSpv231IrVIlWe8MWSUplyK8hxUV/JCyEn2oVnYnHjfAolHIJHFCVqauF6lRZ1zA9NlxLzEdtRCGfbsT3Kt/1RaBkiktV8Qme1jvQjru3y31w5lufQ1IjBY6XE5SsKxtntxRhUbjSXEkKAIPY1GFwK1G4uYs+7x2vVk2xD5SenDDwLm/fHGKnbdnagkR4b1uchRComQXFjrdAGyfOCefijVy2xltlBZSEk52FdGt0eMrqaawrydzQttWZcsDzUmZbDbaUgAYHYYqVA71yUea90QOzFkz/2Q==","fish":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAHAAAAgICAwAAAAAAAAAAAAAABgcEBQACAQMI/8QALhAAAQMDAgQEBQUAAAAAAAAAAQIDBAAFEQYhEjFBUQcTYXEiMoGRoSNSYrHw/8QAFwEBAQEBAAAAAAAAAAAAAAAABAMFAP/EACURAAICAQMEAQUAAAAAAAAAAAECABEDBBMhMVFhcUESFCKB8f/aAAwDAQACEQMRAD8AfVB+otfwre8uLbW1T5SdiWxlCD2JHM/7NS9bXpUGG/Ci8RlORHnipIz5SUpOFHtk7fQ0p9KXxuc/Gg6hkLZYeICJTeApJ/ao9j36UNswRqqz56RiaVsqF7oDt1lhI1LrSbhTj7jHXhbWlofjf71kbUWs4jgWmS86OJJUlbqXQRncYNEOrbRYbFY3ZkRhm4SUEfA/LOSnqQAd/al/F1BMCuJlLDUXHEqM2MBxPUZO/Ll60VjkRgxM0E28qFFAr9A/2NaxeIkR9xMe9Mqt7p2Dqxhsn1PT+qNQQoAggg7gil4dGibbWZlluBW0+2lxDUkBaSCM4yOVW+h50qKo2K6xlRXmUFTGTlK0A7hKuuM7DoPalbpZqZa9dJmbCqto1136yRr15qBpW8SQ3+o6x5JUBuSr4Rn0GaQ9ygokBhCVqDZOAoIPCojpnrXpKfHEphbJOAvntn8UvNeWicmVAahRzIZabWSUlKcLUQOXsKjkBVhlXkr8RGFg6HAxoN89oCItVxs8BtiPdGEpkcXCHGwVkkb/ABHOBvVC7pS8sBC0suOFCFBbiVcQUD8uB9aMrlCkpXBYuaUtOhKiypCuNJHUKPQjarO2SkxGg268lTasp2Pyb7H26VoYddk3dsoKIvzMzU4Fx6bcUkuDz2Powa0NP1FZLklqK+uNHaYDjzMtWUOKzghI6Z/FOXSOo7fqyAJ0NtQUw6ULQ4N21gb4P150ttQvMpbV53lvNLGBw/MCe2N6LPB23O22zTGVsraZck+Y15gwogp3yO1dmW/yPHiR0md8gphD1YyM1FkQ2JCgp5sLI5E1MrVSO1HIjQYDeINmdfMB63NtcTXG2pC1cIwrGDn0IoatWgXnr350+YJTIQMMoSUBR6hX8QfvTZdZQ4AHEBQByMiuUoAOUpH2qO0v17lcxP3GQY9q+IKW7RkSI+HG40dlQ5KCeJQ9s8qKIENuI2Q2DvuSTkmu5KO9b1YWesN6n//Z","goat":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABgcCBAgFA//EAC8QAAICAQIEBAUDBQAAAAAAAAECAwQRAAUGEiExE0FRYQcUIiNxMpHRUmKBobH/xAAZAQACAwEAAAAAAAAAAAAAAAACAwEEBQD/xAAmEQACAQMCBQUBAAAAAAAAAAABAgADERIEIgUhQVFhExQxMpFx/9oADAMBAAIRAxEAPwB9aHd54rrVAyU3glYNyGWSULGG8x/cR7fvqr8Qt4Naom11mkNq6CCkIJk8PscY7Z7Z/OgybabW31abPWjr2ImKw0+YPJKrsM9PJhjv6arLWVCduRH5HNp3qKDliD+y1f4s3eS54Bnt8/cCvHhMeuR3HvnUhxHu1VGnj3Myqg5nUuJcD3H8ahNtG6rREKUHkrvZP2kk+4Ic5KY9MjPfsdT2Db5d2u15PGqwNBzgV1X7kfQgK49OvXV0cSqDb6S2/kzzwakdwrNfvlOzsHxIpW70dHcwkDunMtlG+2T6MO6/7H40dAggEHIOkzv/AAVucTieJY5/AyryUsFwD/Uh0TfC/iHmduH7l1bE0UZlrkryuEB+pG9xkY9s+ms8186huuN+k2faomnUq5Zh8+fMLrtaOv8AO360CNdMRKsR1JVfpX8aRfA1rf8AcOIr1i1A7PYjNeezNJ4bxMw7pnzHoNaAlQOGVuzDGl9xVsc1fcZLdKCK0XKSGKY4POowGU+uMdNEtsucQGNiJct7Nebh2Kqu6WDZgCN8yrBXYoQRknp1x10puJN73dOObF9YJNvsKY3QqwyQB3JHQ5xo43jiaejsM1m7E8QjfwJ45E5sN5jp30sd43td33IXQghiWMRRxDpyqO2p1B28oemU5cxGBs/He3Vt+jvSQz1VmtSvPy/UPDcAAH1w3X20xI+E9sj3Ktu9BTFdSXxmnByZg36g2fIg/wCNZ0qM+4X61GspeSxKkYAHXqRrVUCCOOOMdlUL+wxpKksN0ZVAQ7J6uPPXhNDHMoEqK4HqNWdRKemmkdpVBiu424La1te7CKS0kXM1wRc2U5x1Pv2B/Gl/U4FinnvhrpjgpxxS85GOZXQsP+a0ZPH4kToy5DAjB7HQHU+H1WOzzipIy56rLOzIQP0gr5geQ1wsfsIwOR1g/wDCnhahDuFK9GfEsGj8w7E55CzYGPQ4B04I1x11x+HOHq+ymdoIIITMQWEK4zj1/jXb1NoDNef/2Q==","shrimp":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGwABAAEFAQAAAAAAAAAAAAAABgcAAgMEBQH/xAAuEAACAQMCBQMCBgMAAAAAAAABAgMEBREAIQYSEzFRB0FhIpEUFSNCcaFicrH/xAAZAQACAwEAAAAAAAAAAAAAAAACBAABAwX/xAAkEQABAwMDBQEBAAAAAAAAAAABAAIRAxIxBBNRBSEiMnEjQf/aAAwDAQACEQMRAD8AnrQ7iH1BoLfO1JbFNwql2Ji+pEPgkdzrZ44uk0cUdnt0MlRW1qnKR5ysfYkn9ue2f50FpqOop5nigSFzCem3SUGKJvfJ/eQPYbZ0k6uKZmJ+4TbdMaw9onjKyVXFvElW3MOtEM5AR1jA+2qpeKuI6ZuY9eQeGkWT+jrPPbJJJE56mCdW2BlgA5fkYx9jr2ko7JFI0F6pHgxgrV0hcJucfUM/Tom9UqO8Rb8tCB3RaLBc6+ebiu/YvUWiqJkpbzG1vmbYSOMRk/J9tNgQQCDkHcEaj2u4Em6PUtVxWqiYZEVSAwYfDjXU4GuE9K7WC5wNSzwJzwK24ZM7hW9wM7eB/Gq3i53k2PmFNgMbLHXAc5XU4nqPyyz3G4U6hanphQ4G+dlXPwM6HtSNQW5IYJWxEu2d8nuSf5J08vNJ+OttVS5A60bICewJG396M8M1UE9riZ1HWT9KRG3Kun0nP20rqWXwJT+iq7cmJKIUZudzeYU3IiRNytLISFD+B5PnWRjcrQHe4Kk1LKQHmjOQnjmHcD50r4f6cHF1ZRRorU9TB+KA9o3DcrEf7ZH20gudqpaylmjkiGHRkbA7gjB0DNNTLO2eVtV19VtSDjhFvT+8wwVNTaKiURqziSjD9mBH1Kp+D7fOmzQxSSxyOis8bcyEjdT22++oUuXUoOpa68nr0uOSRdi6ftkU+fPg6kf02vdTfeHhJXOslRTymB3Hd8dmI8ka0oVCfzdkLPWaa0b7PUpVIuRoTeeH6hLhLU0M01OZjl+moZHPkjz86catZPGmnNDsrmse5hlpRjhSyNb6masmMss8yhDLMfqxnOABsBpJqsEe2qwc9tCBHYK3OLjJKF+ofCyXelSenYQ1ULc0cpGwz3U/4n/ut/014f8AyCxsjsJJqiQySSDYMe2w8DSfphhhwCPGrwABgDAGrDBN39RGs809qey//9k=","tomato":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAHAAAAgICAwAAAAAAAAAAAAAABgcCBAADAQUI/8QALhAAAQMDAgUCBgIDAAAAAAAAAQIDBAAFEQYhEhMxQXEHURQyM2GBoSRSkbHB/8QAGAEBAQADAAAAAAAAAAAAAAAABAUCAwb/xAAnEQACAgAFBAAHAAAAAAAAAAABAgARAwQFEiITMVFxFBUhQXKSsf/aAAwDAQACEQMRAD8AfVB1/wBfRYTy4tpjruL6dlLb+kk+3F3Pj/NX9YzJymk2u0RlPypSTzFZ4UtN9MlXbP8Aw0G3S0QdOssOamly1pe2CITXC0k9klXWhnEZTxF++0UuCrryavXeVpOqdUzHBwAs5OyEuhH6SM1GPqfVUR0lZW5jqnmhf6UKrTLhGEZbditCoKnikfGOSCpwICsqwO2RtWli7xEsNIv9oXJU3lHxqJJS4pOSRkd8DasRqb3tDL+oqF+DyZeuV/kb/sN7H6iRXnER72yq3uHYPLGGyfue3+qNgQoAggg7gilLChWm+L5OmbwpyQUlRhzEE5A6ji7UW6GuEiKo2G5x1RX2UFTCVbhSAdwlXcDO3sPFZdYs3Javx2ijgBF4tdee8KVAcZOOvWllreeq9anXa+L+JbuEFB6OPEZyfAIApnLG5pL685th1rLfWD8PcCH2l9s4AUnyCP3Rs0W6Z2x2mIuJjhW8fT3O9uOl0i2CW/IC1qT8o2A/FA0t1UMrbSEuNHYoXuPx7Vfk6sW5H5fM2x70K3K481ROamtsagoqdVk9OVFK4qg/eF/pPezbdWpg4AiXBRbxj5HMZSQfvjBp1rZbccaccQlSmlcSCRuk4xt+CaQHpPBcumrYriQeVFdEhxXsEg8I8kmvQY6iquDewXOZ1cIuaPTk1jbND2rdOxr9CLMlgPJ64zhQPuk9jRHUVI9qQRJKsVNiIO7emc1h9Qt9yQW87IkoKVJ8kbGtVt9L5kl9IuFybQ3ndMdBUo+CdhT8cZQv6jYV5FY2yhHyNgeBWnpJd1KXzTNbdu+D+jtMw9PQg1EYDKM53OVKP9lHuaJUDvXAR71OtwEmsxY2Z//Z","pepper":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAABgcCBAEDBQj/xAAvEAACAQMDAgUCBQUAAAAAAAABAgMABBEFBhIhUQcTMUFhFHEiQqGxwSMyQ2KB/8QAGAEAAgMAAAAAAAAAAAAAAAAAAwUBBAf/xAAlEQACAgECBQUBAAAAAAAAAAABAgARAwQSBSExQZEVIlGhsWH/2gAMAwEAAhEDEQA/AH1QluTeq2Dtb6TbreTL/dM78YkPbPqx+3T5rq7lTUrq2Wy0opE0+RLO/wDjT4HuT+2aHJ9uaFoNtHNq3n6lcSNxjRupdsZwqDpjFUnZ7pZbxohFt4EHW1/dWqTcYdVhQjrwgXAX7kfzWyz1nc8M7Rwa5ZXsy9TCZAxOPg/xXP3juqzuNJS10fTJLGymfMsnAK0wX8gx8+tDO1rvQ7W+B13TrtZbef6iK5gJUgdPwke4qBqsgO0t9CvyEPDbblhP3f7G1oO/PNkWDXrT6Nj0+pRuUOf9vdf2+1GgIIBByD1BFAzbX0jXbQant69aDz8uGQ8o2J9QVPpXU2jNqNhIdG1eEAxpztp06pIo9Vz7EZ9O32qQ7FqYeIN8SqPaenYwhc/iNKbxM1OZt0CKCYoYgtomPy8gGds9+oFNph1NIjxdeXTt5uzAiOcrcRt88QrfqKHlvaajLgyo2rUP/YPXs0qXrxNKzLBISoz0BHaql3dS3E0k0z8pHPImqkt8GnYserEk1ouLoAHril20kzSRkxot94yvBTVp4dyyaaJCba7gaTyyegdcHI/5mnTgFgSM4OR8UgvAtJbve3nIuYrS1cu3blgCn8B1FMcQIQXM24yUbWMcfTlJuPcUH+IO0rXc9rGtzG5aI5SSI4dO+O4PajKosnajkRSjlDamjPOl54W6oNVaO3vLcWYP4ZZGw6jsV71Wg8L9bnu/Lu57aG3Gf6yvzz2wo616Ma0hMnmNCpfvjrWEsoFfmsKhu+KHsX4jD1PU1W6B/hXtKLa+lSosnnTTtykmK8eWPQAdhRyg96wkYAx+gqdEAi93Lnc3Wf/Z","carrot":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAABQYCBwABAwT/xAAuEAABAwMCBAQHAAMAAAAAAAABAgMEAAURBiESMUFREyJhgQcUFTJSkaFCU3H/xAAYAQADAQEAAAAAAAAAAAAAAAACBAYDAf/EACcRAAICAgECBAcAAAAAAAAAAAECAAMEERIxQQUTIXEiMlFhgbHR/9oADAMBAAIRAxEAPwC+qTtQfEGBBfXEtaDcZKdlFrdtB7Ejmf8AlevW1ykJbRZ7Yw5ImTEkqSjbgb5ElXTPL90DtugpK0J+oTRFb/0xEgexUaT80q2lXfv0jPkhl2zcfbrAkvVmpJSgoJeaGcgJWlsfyshan1O08OESHCeaVOJcH9pqm6U0zaYLku4pcLTY8y3HVEk9AAOZPakfVtws8SK0mypkQG3iUSW3EKC1J5pwT/jtg471o/iN1Y+Ljr6aEWPhuMQXXnsd+R/se7Jrll6QiHeGTDfUMpd5tq998funAEEAg5BqjLXcTNS4yhZSH3lfJso8gStWPMo9tuXrVk6RupbnybFJbWw4xlcdLgxxI68J6gZ27DbpS9WYmR6heP6h1VELsNsffrGMtoS6twIAWvAUrG5xyqVbV91B9UXk2a3hbCA7MfWGozf5LPU+gG5omYKCzdpqoLEAQDqmYLjqOJCZT4zFu4nnwPt8UjyJPqBk+9BtZ3GFcIOCyEKAwUqTuK5SpSLJa/BLyXJCypx1fVSyck0mq+o3yYpmCw4+QRxEfanP5HpUk1ludeSny9vxKfFxkprFlp0BDnw6tdunS3ITsZa3ifmW1eIQFJSoZSR6HBq5HIzLzzLzjSVOMq4m143ScY29iaVPh7phFijl4kOPupw4733zwp7JH9pwG5FVNKFEAPWT2QyNYTUNCTWnO4qqr1e5V4vDzsWJJccYKo8ZoIx4YzhS1E7AnH6q16HuWaKt9TpSo8RyUE7ZosigXpwY+kCi7ym5a2ZWUHRUm6Ol67PLdUo58KOrCU+hV19qe7JpuJbo4aSw20gbhtvlnuT1NG0NJaTwoQEgdAKlg9q5XUlQ4oNQrciy47c7mgAAABgDpU0DrWBHep1uB3i5M//Z","corn":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAABQYHBAIA/8QALxAAAQMDAgUDAwMFAAAAAAAAAQIDBAAFERIhBjFBUWEHInETFIEVMqEXIzNCkf/EABoBAAIDAQEAAAAAAAAAAAAAAAMEAQIFBgD/xAAlEQACAgEDBAEFAAAAAAAAAAABAgADEQQSMQUTUXEhIjKR4fH/2gAMAwEAAhEDEQA/AL1Sdf8A1BgQnlxbWk3GQjZSmhqbQe2RzPxWzjS4SvpptFrjuSJctBKwjYNt8slXTJ2/BoFbOAZS0A3GcIyOjERGAPlRpTulWwq598Rjsh1yzY9cwNK4u4glK1JRJQM7BCktj+K4i8VcRMOZAmuE80nDv8GjV+s3DNkShl1D82c6QGo5kK1KycZJ/wBR5rDGtzqlfavuKYVq1txGXMN6OgKuZPmg6nrp0nxYF9BRAr0jT2fUrPnzuMYLDx7FkrRHu7aoLqtg44koQT5zypyBBGQcg1KpkJpD0VlCVvJkyBHfbdWVJ9wPt365Awe9MPp3dSlLlilhxp+KnU20/kLSnO6cnmB0Pb4qNP1CrWqLEXbn8Qo0j0ggtuA88/uNxSkOKUEjUcZPfFSHiiTd7NxM6wzc5jyn0/cNe/CmwVEaSORAxt4qwK/cajnHDq/6jT1oUEraZYSgqIwDpz/zehaxilJZeZZAGIBOBCsAKaddedd+8XOIU/IWMlBxgDx4FbnSlkCGF6kk5TJ6p+fNAWLsIrGiKkLbcH90Eg6SeZ81lmXdYKrba0uS0u76QgrWPnFcOaLr7PJM2C9aruB+Iz8PtfrHEbalNhTFrJBXq2cfwCk464Bz+adpFujSZkaW42PuIytTbg/cOhGexBNT703lybVeUWGU24hDza3UNupGts4yVAjmk7/BFUtO5FdtoaFpoWtR/ZlWWF23TpwbZ7VCrzwxfrjxG+64pRedWouy3f8AEUDZOMeMDFXisZtsb65eS2Ao7kdKcsqFgw0XIBGDI1C9P5rz4Em6HRndMdo6j+TyqkWDhaLbYiWWm/oN8ylJ9yj3UrmTTGGwk7IA+BXWCelUStE+0YkhQvEFs2hlm6omNNthSGvpBWPdpznGe2aKoHWvBHeu6MB5niZ//9k="};
       const ICON_TEMPLATES = {"chicken":[189,138,104,183,131,114,144,26,16,178,109,98,178,97,87,182,17,9,184,15,4,170,71,60,199,154,128,187,129,87,226,204,186,163,101,87,136,26,15,159,82,74,176,136,130,205,122,120,183,65,60,162,62,50,223,197,179,234,208,184,235,218,203,144,67,57,149,66,61,207,178,176,221,213,209,244,239,237,223,203,201,184,147,138,239,226,210,253,244,222,228,215,198,162,124,116,192,165,167,219,209,207,222,217,213,240,234,222,229,223,214,216,205,197,203,186,173,244,234,214,195,173,164,212,199,198,221,213,218,205,200,199,143,136,130,204,170,131,163,132,102,223,217,212,201,184,178,218,204,191,186,165,156,200,187,186,220,212,218,217,210,214,209,202,200,200,165,139,202,170,154,227,218,220,200,185,182,205,191,176,219,206,190,177,157,156,213,206,213,227,222,231,238,234,245,242,237,239,242,237,239,197,180,179,198,182,170,232,221,203,244,233,214,185,162,152,202,188,187,211,201,208,221,218,225,228,225,231,213,204,208,196,180,171,238,229,209,251,243,220,252,241,221,194,168,145,177,131,95,186,157,143,197,176,167,207,182,167,186,161,143,225,212,195,253,242,222,254,244,221,254,243,223,225,215,196,194,170,147,192,170,152,183,158,135,183,150,120,200,180,157,244,236,214,254,244,222,254,245,223],"fish":[128,138,140,161,125,97,182,122,78,189,123,78,186,124,81,188,128,85,200,143,105,188,128,88,167,119,83,136,119,100,156,85,56,186,132,105,207,171,142,220,188,165,191,151,131,171,102,74,166,92,59,191,145,117,198,153,117,186,130,89,157,52,10,159,79,46,206,185,171,226,214,200,156,126,114,134,62,44,150,71,41,171,128,106,242,228,212,239,219,196,174,73,19,114,69,40,66,72,88,105,113,130,100,113,136,50,63,100,47,61,93,66,71,94,130,126,134,208,198,188,182,89,28,111,89,59,71,113,121,101,126,140,100,97,127,70,86,135,50,77,129,44,76,114,56,81,95,126,126,109,182,135,105,163,111,78,141,126,93,151,148,121,179,93,48,166,137,111,119,175,169,90,172,155,90,147,137,109,140,116,217,205,187,188,123,84,181,103,51,140,131,105,172,106,55,184,125,67,128,183,155,105,208,163,98,175,161,88,153,149,246,233,215,195,166,145,189,155,132,165,149,132,154,126,84,173,135,89,120,150,144,109,169,168,105,159,161,95,129,128,252,241,221,234,223,203,231,221,201,216,187,164,204,108,43,184,88,28,134,91,71,148,148,140,159,159,147,186,179,166,255,244,222,253,244,222,253,245,222,235,217,196,186,131,99,185,142,118,190,161,146,215,207,189,222,214,193,236,226,207],"goat":[156,135,114,168,132,100,186,141,96,193,154,126,184,141,106,193,148,100,178,137,101,189,141,107,166,97,63,188,63,46,191,139,106,187,154,133,179,139,104,179,152,134,171,133,107,178,139,108,197,170,151,215,183,157,191,141,111,173,106,72,200,172,154,170,148,135,185,177,170,210,207,203,193,184,180,175,151,138,173,144,128,223,207,191,203,183,168,224,196,177,105,67,45,125,97,86,155,153,155,198,199,200,162,160,161,142,122,113,102,58,33,159,126,111,173,146,136,208,190,177,106,73,56,129,109,101,195,191,190,220,220,220,202,198,197,133,111,101,99,53,26,123,69,38,128,80,53,138,98,77,189,170,159,155,143,139,175,174,175,197,197,199,182,181,181,152,136,130,107,62,34,122,66,30,120,65,30,112,65,38,232,222,204,183,167,156,150,134,129,165,158,157,129,121,119,104,75,59,102,55,25,106,57,26,100,54,24,112,74,52,249,241,217,228,217,200,198,181,169,163,145,142,101,77,65,79,41,16,85,45,21,83,44,20,87,53,31,165,140,124,254,244,222,253,243,221,235,224,205,182,165,152,138,114,99,104,76,64,111,86,74,110,88,77,150,129,118,222,205,192,255,244,223,255,244,222,248,239,217,227,217,199,196,182,171,138,127,126,162,154,155,138,126,127,179,161,156,244,230,214],"shrimp":[149,117,88,180,127,85,199,147,108,193,142,102,185,131,94,187,129,95,186,132,91,188,125,81,180,122,75,156,117,84,185,129,95,183,132,102,199,143,109,205,142,102,199,140,105,198,147,117,217,186,166,225,198,174,207,168,139,192,139,106,196,154,128,219,152,108,245,157,100,251,159,100,248,154,94,240,149,91,210,145,106,213,181,156,248,234,213,247,231,208,211,144,100,250,156,99,244,136,76,236,122,67,226,117,66,221,110,62,236,137,86,219,139,91,219,187,167,253,244,222,243,172,123,251,165,110,229,124,75,194,112,78,196,154,131,195,152,131,193,124,91,219,120,70,197,135,104,239,221,202,235,171,129,252,190,149,235,172,136,196,155,134,227,216,196,227,217,198,212,194,174,194,121,86,221,121,74,198,128,98,212,163,131,253,210,176,252,208,173,207,155,124,240,225,205,253,243,221,246,236,216,202,162,142,214,108,64,218,96,51,193,151,124,239,180,140,251,187,145,210,146,109,237,220,202,254,245,222,253,244,221,231,217,198,186,117,92,203,74,37,215,195,177,195,148,120,199,144,113,199,163,141,246,234,217,254,245,221,254,244,222,249,239,217,214,190,172,171,88,65,239,230,211,210,201,181,204,192,173,224,215,196,251,241,218,253,245,223,254,244,223,253,245,221,241,230,210,202,179,164],"tomato":[185,125,78,187,130,88,192,141,108,198,154,129,176,151,119,178,152,118,195,151,126,190,139,104,188,129,86,183,123,79,209,173,147,206,178,157,192,174,142,163,158,108,123,134,60,120,131,59,157,148,104,194,171,142,211,180,160,202,161,134,251,240,221,192,159,139,153,113,46,138,153,45,138,138,39,137,130,35,138,129,39,151,81,35,161,115,99,236,221,206,239,220,201,197,121,86,204,134,68,203,159,103,224,122,85,218,82,45,190,87,33,194,68,28,178,71,58,231,208,195,212,173,149,214,102,56,245,155,115,252,206,186,249,153,129,241,84,57,230,52,29,214,37,19,185,37,25,197,153,139,204,156,134,213,87,40,244,125,78,246,148,116,242,117,86,233,71,41,222,42,21,207,25,12,181,32,24,189,138,125,219,189,171,187,71,39,223,73,30,229,77,39,225,65,31,217,44,18,207,26,10,189,15,5,165,45,36,209,177,163,241,228,209,187,128,111,178,42,22,198,30,10,201,26,8,194,19,5,183,12,5,158,20,14,174,111,101,237,221,204,251,241,221,225,211,193,188,143,129,162,73,62,162,44,36,158,43,33,157,66,57,182,135,123,220,207,189,250,239,220,254,244,220,248,239,218,226,217,200,206,190,174,195,168,155,190,169,156,202,188,173,226,213,198,247,238,216,253,245,222],"pepper":[186,125,77,187,133,92,195,150,116,207,172,147,166,149,115,109,95,52,123,97,74,192,156,130,188,129,86,181,123,80,217,183,156,236,215,193,232,209,192,210,177,158,125,111,58,97,93,37,170,138,122,226,206,191,233,209,186,207,168,141,253,240,223,215,184,171,204,113,103,208,83,71,186,56,34,169,58,30,192,41,28,203,85,78,236,202,188,253,241,221,239,221,204,203,106,98,236,64,59,235,35,35,238,31,26,241,35,32,238,15,12,225,15,15,195,86,77,243,225,207,222,194,181,212,73,69,241,58,55,235,21,22,242,17,14,240,11,12,234,11,13,225,8,11,198,37,35,228,196,181,215,176,164,213,52,51,238,46,46,233,16,20,238,13,15,232,12,12,222,9,14,208,6,9,191,30,28,223,188,173,219,182,168,193,39,39,219,17,20,215,10,12,217,9,12,214,9,10,196,6,10,178,4,7,160,32,29,223,194,180,235,215,196,167,65,61,178,9,12,177,5,7,176,4,6,183,5,10,161,3,7,138,3,6,149,66,63,239,222,205,247,237,218,197,164,150,156,70,66,141,18,18,138,16,15,144,12,14,129,13,14,121,38,37,188,151,140,250,238,219,254,242,222,232,222,203,204,189,173,176,133,124,178,137,127,170,121,112,169,126,117,189,167,155,226,216,196,253,242,221],"carrot":[152,117,90,180,120,78,188,125,82,189,131,90,190,133,96,189,136,97,190,148,105,163,147,77,172,151,111,147,149,120,190,139,101,207,165,135,228,198,175,239,218,197,238,219,197,227,203,182,156,143,89,120,142,20,136,144,34,162,159,58,245,231,207,253,242,220,254,244,222,250,239,216,208,176,133,206,152,84,162,115,44,87,103,4,108,130,15,158,145,85,254,244,222,255,244,221,254,244,223,231,210,181,214,164,75,252,215,114,238,156,39,164,90,9,149,126,76,187,172,142,254,245,221,255,244,221,250,240,218,210,170,116,233,167,36,246,174,42,243,139,19,212,82,7,183,110,70,224,207,191,253,245,222,253,245,222,225,204,171,217,162,44,250,177,24,241,127,8,221,87,2,191,66,9,182,119,83,238,226,205,254,245,221,243,227,206,205,155,81,244,175,26,244,133,10,216,83,2,183,63,9,173,102,67,212,192,171,248,238,218,252,243,220,213,179,132,231,161,31,238,137,12,211,85,7,181,78,32,182,134,109,210,194,176,243,233,215,253,244,221,229,208,183,211,147,61,222,123,19,190,97,39,181,124,94,198,172,154,225,214,195,245,237,213,254,244,220,254,245,220,180,138,100,189,120,47,187,132,90,199,173,152,216,204,187,235,227,204,252,241,219,255,244,221,255,244,221,255,244,223],"corn":[156,114,83,182,122,76,188,126,84,189,130,88,188,132,93,192,143,101,196,156,102,191,155,87,173,145,96,139,138,131,189,137,100,207,166,136,226,199,173,236,212,191,214,186,153,191,151,69,213,173,33,221,182,22,213,174,33,187,149,96,239,220,199,241,229,207,246,236,214,210,189,146,195,157,46,226,186,21,228,187,15,237,201,24,218,178,20,191,160,101,176,160,130,143,141,80,170,150,83,197,153,31,230,188,20,230,186,14,238,199,24,228,185,10,209,169,31,211,189,150,207,195,173,120,123,45,173,142,11,224,172,16,228,180,12,238,198,22,223,179,9,221,179,15,187,152,79,235,223,200,216,202,181,136,116,35,197,142,13,223,168,12,233,185,21,221,169,10,226,178,16,171,134,16,192,171,137,248,237,216,208,193,170,141,110,26,190,135,14,211,155,17,209,150,11,213,157,17,171,134,9,125,129,25,147,143,76,231,221,197,195,184,156,105,115,23,122,140,15,131,142,12,145,131,12,152,124,28,152,136,82,176,169,136,156,143,103,218,207,184,141,135,88,79,101,13,81,106,21,84,107,28,110,118,57,174,164,134,215,206,187,229,221,200,214,203,184,238,228,208,169,161,121,133,128,78,167,160,134,176,166,145,197,188,170,229,218,198,249,239,218,253,243,222,243,235,213,250,240,221]};
 
-      const GOAL_ROUNDS = 30;
-      const THEME_KEY = 'alsayed_gc_theme_v10';
-      const SERVER_KEY = 'alsayed_gc_server_v10';
-      const LS_LOG_KEY = 'alsayed_gc_log_v10_real';
-      const IDB_NAME = 'alsayed_greedy_cat_idb_v10';
-      const IDB_STORE = 'logs';
-      const SYNC_CHANNEL_NAME = 'alsayed_gc_sync_v10';
+      const STORE_KEY = 'alsayed_gc_pro_v13';
+      const LEGACY_KEY = 'alsayed_gc_simple_v12';
+      const THEME_KEY = 'alsayed_gc_theme_v13';
 
-      // ==================== STATE ====================
-      let currentLog = null;
-      let isBusy = false;
-      let historyFilter = 'all';
-      let sessionAuthHeader = '';
-      let reviewSession = null;
-      let editingSlotPos = -1;
-      let manualModalMode = 'outcome';
-      let manualSelectedFood = null;
-      let pendingImportData = null;
+      let state = { rounds: [], hashes: [] };
+      let lastStrip = [];
+      let lastStripPreview = '';
+      let lastAddedCount = 0;
+      let fixingIdx = -1;
+      let busy = false;
 
-      let syncChannel = null;
-      try {
-        if (typeof BroadcastChannel !== 'undefined') {
-          syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
-          syncChannel.onmessage = (ev) => {
-            if (ev.data && ev.data.type === 'log_updated') reloadLog();
-          };
-        }
-      } catch (_) {}
+      const CAMERA_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+      const SUN_SVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
-      function createEmptyLog() {
-        return {
-          schemaVersion: 10,
-          mode: 'real',
-          version: 0,
-          updatedAt: Date.now(),
-          rounds: [],
-          unevaluatedPreds: [],
-          pendingPrediction: null,
-          lastEvalBanner: null, // { type: 'ok'|'warn'|'info', text: string }
-          importedHashes: [],
-          quality: { reviewedTotal: 0, autoMatched: 0 }
-        };
-      }
-
-      // ==================== AUTOMATIC MIGRATION FROM OLD VERSIONS (v8 / v9) ====================
-      async function readLegacyIDB(dbName, storeName, key) {
-        return new Promise((resolve) => {
-          if (typeof indexedDB === 'undefined') return resolve(null);
-          try {
-            let existed = true;
-            const req = indexedDB.open(dbName);
-            req.onupgradeneeded = () => {
-              existed = false;
-              try { req.transaction.abort(); } catch (_) {}
-            };
-            req.onsuccess = () => {
-              const db = req.result;
-              if (!existed || !db.objectStoreNames.contains(storeName)) {
-                db.close();
-                return resolve(null);
-              }
-              try {
-                const tx = db.transaction(storeName, 'readonly');
-                const getReq = key ? tx.objectStore(storeName).get(key) : tx.objectStore(storeName).getAll();
-                getReq.onsuccess = () => {
-                  const val = getReq.result;
-                  db.close();
-                  resolve(val || null);
-                };
-                getReq.onerror = () => { db.close(); resolve(null); };
-              } catch (_) { db.close(); resolve(null); }
-            };
-            req.onerror = () => resolve(null);
-          } catch (_) { resolve(null); }
-        });
-      }
-
-      function normalizeLegacyLog(raw) {
-        if (!raw) return null;
-        // Handle v8 wrapper { real: { rounds: [...] } } or direct { rounds: [...] }
-        const src = (raw.real && Array.isArray(raw.real.rounds)) ? raw.real : raw;
-        if (!Array.isArray(src.rounds) || src.rounds.length === 0) return null;
-
-        const out = createEmptyLog();
-        const seenNos = new Set();
-        src.rounds.forEach((r, idx) => {
-          const fid = r && (r.foodId || r.food || r.symbol);
-          if (!FOOD_MAP[fid]) return;
-          const rNo = (typeof r.roundNo === 'number' && Number.isInteger(r.roundNo) && r.roundNo >= 1) ? r.roundNo : null;
-          if (rNo !== null) {
-            if (seenNos.has(rNo)) return;
-            seenNos.add(rNo);
-          }
-          out.rounds.push({
-            id: r.id || ('mig_' + idx),
-            seq: out.rounds.length + 1,
-            roundNo: rNo,
-            foodId: fid,
-            source: r.source === 'يدوي' ? 'يدوي' : 'صورة',
-            gapBefore: !!r.gapBefore,
-            ts: typeof r.ts === 'number' ? r.ts : Date.now() - (src.rounds.length - idx) * 1000,
-            ...(r.evaluation ? { evaluation: r.evaluation } : {})
-          });
-        });
-        if (out.rounds.length === 0) return null;
-        out.unevaluatedPreds = Array.isArray(src.unevaluatedPreds) ? src.unevaluatedPreds : [];
-        out.importedHashes = Array.isArray(src.importedHashes) ? src.importedHashes : [];
-        if (src.quality && typeof src.quality.reviewedTotal === 'number') {
-          out.quality = { reviewedTotal: src.quality.reviewedTotal, autoMatched: src.quality.autoMatched || 0 };
-        }
-        if (src.pendingPrediction && Array.isArray(src.pendingPrediction.modelChoices)) {
-          out.pendingPrediction = src.pendingPrediction;
-        }
-        return out;
-      }
-
-      async function tryMigrateOldData() {
-        const candidates = [];
-        // 1. Check v9 IndexedDB & LS
-        const v9Idb = await readLegacyIDB('alsayed_greedy_cat_idb_v9', 'logs', 'real');
-        if (v9Idb) candidates.push(v9Idb);
+      function loadState() {
         try {
-          const v9Ls = localStorage.getItem('alsayed_gc_log_v9_real');
-          if (v9Ls) candidates.push(JSON.parse(v9Ls));
-        } catch (_) {}
-        // 2. Check v8 IndexedDB & LS
-        const v8Idb = await readLegacyIDB('alsayed_greedy_cat_idb_v8', 'app_store', 'main_state');
-        if (v8Idb) candidates.push(v8Idb);
-        try {
-          const v8Ls = localStorage.getItem('alsayed_greedy_cat_ls_v8');
-          if (v8Ls) candidates.push(JSON.parse(v8Ls));
-        } catch (_) {}
-
-        // Pick candidate with the most valid rounds
-        let best = null;
-        candidates.forEach(c => {
-          const norm = normalizeLegacyLog(c);
-          if (norm && (!best || norm.rounds.length > best.rounds.length)) best = norm;
-        });
-        return best;
-      }
-
-      // ==================== TRANSACTIONAL STORAGE (IDB + VERSIONED LS) ====================
-      let idbPromise = null;
-      function openIDB() {
-        if (idbPromise) return idbPromise;
-        idbPromise = new Promise((resolve, reject) => {
-          if (typeof indexedDB === 'undefined') return reject(new Error('IndexedDB غير مدعوم'));
-          const req = indexedDB.open(IDB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(IDB_STORE)) {
-              db.createObjectStore(IDB_STORE, { keyPath: 'mode' });
+          const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(LEGACY_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.rounds)) {
+              state = {
+                rounds: p.rounds.filter(id => FOOD_MAP[id]),
+                hashes: Array.isArray(p.hashes) ? p.hashes : []
+              };
             }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error || new Error('فشل فتح قاعدة البيانات'));
-        });
-        return idbPromise;
-      }
-
-      function readLSLog() {
-        try {
-          const raw = localStorage.getItem(LS_LOG_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.rounds)) return parsed;
-        } catch (_) {}
-        return null;
-      }
-
-      function writeLSLogVersioned(log) {
-        try {
-          const existing = readLSLog();
-          if (existing && typeof existing.version === 'number' && existing.version > log.version) return false;
-          localStorage.setItem(LS_LOG_KEY, JSON.stringify(log));
-          return true;
-        } catch (_) { return false; }
-      }
-
-      async function loadLogWithMigration() {
-        let idbLog = null;
-        try {
-          const db = await openIDB();
-          idbLog = await new Promise((resolve, reject) => {
-            const tx = db.transaction(IDB_STORE, 'readonly');
-            const req = tx.objectStore(IDB_STORE).get('real');
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => reject(req.error);
-          });
-        } catch (_) {}
-
-        const lsLog = readLSLog();
-        let chosen = null;
-        if (idbLog && lsLog) {
-          chosen = (lsLog.version || 0) > (idbLog.version || 0) ? lsLog : idbLog;
-        } else {
-          chosen = idbLog || lsLog;
-        }
-
-        if (!chosen) {
-          const migrated = await tryMigrateOldData();
-          if (migrated) {
-            chosen = await mutateLog((log) => {
-              Object.assign(log, migrated, { version: log.version });
-              ensurePendingPredictionInPlace(log);
-            });
-            showToast(`تم نقل ${chosen.rounds.length} جولة من النسخة السابقة تلقائيًا.`);
-            return chosen;
           }
-          chosen = createEmptyLog();
-        }
-
-        currentLog = chosen;
-        // Auto-create pending prediction if >= 30 rounds and none exists
-        if (currentLog.rounds.length >= GOAL_ROUNDS && !currentLog.pendingPrediction) {
-          currentLog = await mutateLog((log) => { ensurePendingPredictionInPlace(log); });
-        }
-        return currentLog;
+        } catch (_) {}
       }
 
-      async function mutateLog(mutatorFn) {
-        let committed = null;
-        try {
-          const db = await openIDB();
-          committed = await new Promise((resolve, reject) => {
-            const tx = db.transaction(IDB_STORE, 'readwrite');
-            const store = tx.objectStore(IDB_STORE);
-            const getReq = store.get('real');
-            getReq.onsuccess = () => {
-              try {
-                const latest = getReq.result || readLSLog() || createEmptyLog();
-                const cloned = JSON.parse(JSON.stringify(latest));
-                const res = mutatorFn(cloned);
-                if (res && res.abort) {
-                  tx.abort();
-                  return reject(new Error(res.reason || 'تم إلغاء الحفظ'));
-                }
-                cloned.version = (latest.version || 0) + 1;
-                cloned.updatedAt = Date.now();
-                const putReq = store.put(cloned);
-                putReq.onerror = () => reject(putReq.error || new Error('فشل الحفظ'));
-                tx.oncomplete = () => resolve(cloned);
-                tx.onerror = () => reject(tx.error || new Error('فشلت معاملة الحفظ'));
-              } catch (err) {
-                try { tx.abort(); } catch (_) {}
-                reject(err);
-              }
-            };
-            getReq.onerror = () => reject(getReq.error || new Error('فشل قراءة السجل'));
-          });
-          writeLSLogVersioned(committed);
-        } catch (idbErr) {
-          if (idbErr && idbErr.message && !idbErr.message.includes('IndexedDB') && !idbErr.message.includes('قاعدة البيانات')) {
-            throw idbErr;
-          }
-          const latest = readLSLog() || currentLog || createEmptyLog();
-          const cloned = JSON.parse(JSON.stringify(latest));
-          const res = mutatorFn(cloned);
-          if (res && res.abort) throw new Error(res.reason || 'تم إلغاء الحفظ');
-          cloned.version = (latest.version || 0) + 1;
-          cloned.updatedAt = Date.now();
-          if (!writeLSLogVersioned(cloned)) throw new Error('تعذّر الحفظ في التخزين المحلي.');
-          committed = cloned;
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function applyTheme(t) {
+        let theme = t;
+        if (!theme) {
+          theme = 'dark';
+          try {
+            const saved = localStorage.getItem(THEME_KEY);
+            if (saved === 'light' || saved === 'dark') theme = saved;
+          } catch (_) {}
         }
-
-        currentLog = committed;
-        try {
-          if (syncChannel) syncChannel.postMessage({ type: 'log_updated', version: committed.version });
-        } catch (_) {}
-        return committed;
-      }
-
-      async function reloadLog() {
-        let idbLog = null;
-        try {
-          const db = await openIDB();
-          idbLog = await new Promise((resolve) => {
-            const tx = db.transaction(IDB_STORE, 'readonly');
-            const req = tx.objectStore(IDB_STORE).get('real');
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          });
-        } catch (_) {}
-        const lsLog = readLSLog();
-        if (idbLog && lsLog) currentLog = (lsLog.version || 0) > (idbLog.version || 0) ? lsLog : idbLog;
-        else currentLog = idbLog || lsLog || createEmptyLog();
-        renderAll();
-      }
-
-      // Separate Theme & Server Settings (Never touches rounds!)
-      function applySavedTheme() {
-        let theme = 'dark';
-        try {
-          const t = localStorage.getItem(THEME_KEY) || localStorage.getItem('alsayed_gc_theme_v9');
-          if (t === 'light' || t === 'dark') theme = t;
-        } catch (_) {}
         document.documentElement.setAttribute('data-theme', theme);
+        const icon = document.getElementById('themeIcon');
+        if (icon) icon.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#070a12' : '#f4f6fb');
       }
 
-      function toggleTheme() {
-        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = cur === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
-      }
-
-      function getServerEndpoint() {
-        try {
-          const u = localStorage.getItem(SERVER_KEY) || localStorage.getItem('alsayed_gc_server_v9') || '';
-          return u.startsWith('https://') ? u : '';
-        } catch (_) { return ''; }
-      }
-
-      function setServerEndpoint(url) {
-        try {
-          if (!url) localStorage.removeItem(SERVER_KEY);
-          else localStorage.setItem(SERVER_KEY, url);
-        } catch (_) {}
-      }
-
-      window.addEventListener('storage', (ev) => {
-        if (ev.key === THEME_KEY) applySavedTheme();
-        else if (ev.key === LS_LOG_KEY) reloadLog();
-      });
-
-      // ==================== HELPERS ====================
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
+      function showMsg(text, type) {
+        const el = document.getElementById('statusMsg');
+        if (!text) { el.classList.add('hidden'); return; }
+        el.className = 'status-banner status-' + (type || 'info');
+        el.textContent = text;
         el.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
       }
 
-      function setBusy(flag, uploadLabel) {
-        isBusy = flag;
-        [
-          'uploadBtn', 'confirmSaveBtn', 'cancelReviewBtn', 'rescanBtn', 'reverseOrderBtn',
-          'cloudVerifyBtn', 'recordOutcomeBtn', 'manualRoundBtn', 'exportJsonBtn',
-          'importJsonBtn', 'submitManualBtn', 'confirmResetBtn', 'confirmImportBtn', 'confirmCloudSendBtn'
-        ].forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.disabled = flag;
-        });
-        document.getElementById('uploadBtnText').textContent = uploadLabel || 'ارفع صورة الجولة';
-      }
-
-      function parsePositiveInt(raw) {
-        const s = String(raw || '').trim();
-        if (!s) return { empty: true, valid: true, value: null };
-        if (!/^[1-9][0-9]*$/.test(s)) {
-          return { empty: false, valid: false, value: null, error: 'أدخل عددًا صحيحًا موجبًا فقط.' };
-        }
-        const n = Number(s);
-        if (!Number.isSafeInteger(n) || n < 1) return { empty: false, valid: false, value: null, error: 'رقم غير صالح.' };
-        return { empty: false, valid: true, value: n };
-      }
-
-      async function sha256Hex(arrayBuffer) {
+      async function sha256Hex(buf) {
         if (typeof crypto !== 'undefined' && crypto.subtle && crypto.subtle.digest) {
-          const hashBuf = await crypto.subtle.digest('SHA-256', arrayBuffer);
-          return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          const hb = await crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(hb)).map(b => b.toString(16).padStart(2, '0')).join('');
         }
-        const bytes = new Uint8Array(arrayBuffer);
-        const K = new Uint32Array([
-          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-        ]);
-        const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
-        const bitLen = bytes.length * 8;
-        const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
-        const padded = new Uint8Array(padLen);
-        padded.set(bytes);
-        padded[bytes.length] = 0x80;
-        const dv = new DataView(padded.buffer);
-        dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
-        dv.setUint32(padLen - 4, bitLen >>> 0, false);
-        const w = new Uint32Array(64);
-        const rotr = (n, x) => (x >>> n) | (x << (32 - n));
-        for (let off = 0; off < padLen; off += 64) {
-          for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
-          for (let i = 16; i < 64; i++) {
-            const s0 = rotr(7, w[i-15]) ^ rotr(18, w[i-15]) ^ (w[i-15] >>> 3);
-            const s1 = rotr(17, w[i-2]) ^ rotr(19, w[i-2]) ^ (w[i-2] >>> 10);
-            w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
-          }
-          let [a,b,c,d,e,f,g,h] = H;
-          for (let i = 0; i < 64; i++) {
-            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
-            const ch = (e & f) ^ (~e & g);
-            const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
-            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
-            const maj = (a & b) ^ (a & c) ^ (b & c);
-            const t2 = (S0 + maj) >>> 0;
-            h = g; g = f; f = e; e = (d + t1) >>> 0;
-            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
-          }
-          H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
-          H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+        const u = new Uint8Array(buf);
+        let h1 = 2166136261 >>> 0, h2 = 0;
+        for (let i = 0; i < u.length; i += Math.max(1, Math.floor(u.length / 4096))) {
+          h1 = Math.imul(h1 ^ u[i], 16777619) >>> 0;
+          h2 = (h2 + u[i] * (i + 1)) >>> 0;
         }
-        return Array.from(H).map(x => x.toString(16).padStart(8, '0')).join('');
+        return u.length + '_' + h1.toString(16) + '_' + h2.toString(16);
       }
 
-      // ==================== VISUAL STRIP SCANNER ====================
-      function distVec(v1, v2, isNewest) {
+      // ==================== DYNAMIC STRIP SCANNER ====================
+      function distVec(v1, v2, maskBottom) {
         let s = 0, w = 0;
         for (let i = 0; i < v1.length; i += 3) {
-          if (isNewest && Math.floor((i / 3) / 10) >= 8) continue;
+          if (maskBottom && Math.floor((i / 3) / 10) >= 8) continue;
           const bg1 = v1[i] > 230 && v1[i + 1] > 225 && v1[i + 2] > 205;
           const bg2 = v2[i] > 230 && v2[i + 1] > 225 && v2[i + 2] > 205;
           const wt = (bg1 && bg2) ? 0.35 : 1.0;
@@ -1191,1308 +893,422 @@
         return s / Math.max(1, w);
       }
 
-      function computePatchStd(vec) {
+      function patchStd(vec) {
         let sum = 0;
         for (let i = 0; i < vec.length; i++) sum += vec[i];
         const mean = sum / Math.max(1, vec.length);
         let sq = 0;
-        for (let i = 0; i < vec.length; i++) {
-          const d = vec[i] - mean;
-          sq += d * d;
-        }
+        for (let i = 0; i < vec.length; i++) { const d = vec[i] - mean; sq += d * d; }
         return Math.sqrt(sq / Math.max(1, vec.length));
       }
 
-      function scanStrip(img, cropCfg, isManual) {
-        const sc = document.getElementById('workCanvas');
-        const ctx = sc.getContext('2d', { willReadFrequently: true });
+      function hasCircleAt(ctx, W, H, cx, cy, half) {
+        if (cx - half < 6 || cx + half > W - 50) return false;
+        const x0 = Math.max(0, cx - half), y0 = Math.max(0, cy - half);
+        const pw = Math.min(W - x0, half * 2), ph = Math.min(H - y0, half * 2);
+        if (pw <= 0 || ph <= 0) return false;
+        const d = ctx.getImageData(x0, y0, pw, ph).data;
+        let whites = 0;
+        for (let y = 0; y < ph; y += 2) {
+          for (let x = 0; x < pw; x += 2) {
+            const idx = (y * pw + x) * 4;
+            if (d[idx] > 215 && d[idx + 1] > 210 && d[idx + 2] > 200) whites++;
+          }
+        }
+        return whites >= 25;
+      }
+
+      function scanScreenshot(img) {
+        const c = document.createElement('canvas');
         const W = 443;
         const H = Math.max(80, Math.round((img.height / img.width) * W));
-        sc.width = W; sc.height = H;
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
         ctx.drawImage(img, 0, 0, W, H);
 
-        let yPct = cropCfg.yPct;
-        const leftPct = cropCfg.leftPct;
-        const rightPct = cropCfg.rightPct;
-        const half = Math.max(10, Math.min(32, cropCfg.half));
-        const count = Math.max(4, Math.min(10, cropCfg.count));
-
-        let bestY = Math.round((yPct / 100) * H);
-        let autoFoundY = true;
-
-        if (!isManual) {
-          if (H < 220) {
-            bestY = Math.round(H * 0.50);
-            yPct = 50;
+        let bestY = Math.round(H * 0.934);
+        let foundY = true;
+        if (H < 220) {
+          bestY = Math.round(H * 0.50);
+        } else {
+          const hitYs = [];
+          for (let y = Math.floor(H * 0.68); y <= Math.min(H - 10, Math.floor(H * 0.98)); y += 2) {
+            const row = ctx.getImageData(16, y, W - 32, 1).data;
+            let whites = 0, colorful = 0;
+            for (let i = 0; i < row.length; i += 4) {
+              const r = row[i], g = row[i+1], b = row[i+2];
+              if (r > 225 && g > 220 && b > 215) whites++;
+              if (Math.max(r, g, b) - Math.min(r, g, b) > 45) colorful++;
+            }
+            if (whites >= 40 && colorful >= 20) hitYs.push(y);
+          }
+          if (hitYs.length >= 4) {
+            const clusters = [[hitYs[0]]];
+            for (let i = 1; i < hitYs.length; i++) {
+              if (hitYs[i] - hitYs[i-1] <= 8) clusters[clusters.length - 1].push(hitYs[i]);
+              else clusters.push([hitYs[i]]);
+            }
+            const valid = clusters.filter(cl => cl.length >= 4);
+            const chosen = valid.length ? valid[valid.length - 1] : clusters[clusters.length - 1];
+            bestY = Math.round(chosen.reduce((a, b) => a + b, 0) / chosen.length);
           } else {
-            const hitYs = [];
-            for (let y = Math.floor(H * 0.82); y <= Math.min(H - 12, Math.floor(H * 0.98)); y += 2) {
-              const row = ctx.getImageData(20, y, W - 90, 1).data;
-              let whites = 0, colorful = 0;
-              for (let i = 0; i < row.length; i += 4) {
-                const r = row[i], g = row[i+1], b = row[i+2];
-                if (r > 225 && g > 220 && b > 215) whites++;
-                if (Math.max(r, g, b) - Math.min(r, g, b) > 45) colorful++;
-              }
-              if (whites >= 40 && colorful >= 20) hitYs.push(y);
-            }
-            if (hitYs.length >= 4) {
-              bestY = Math.round(hitYs.reduce((a, b) => a + b, 0) / hitYs.length);
-            } else {
-              bestY = Math.round(H * 0.934);
-              autoFoundY = false;
-            }
-            yPct = Math.round((bestY / H) * 100);
+            foundY = false;
           }
         }
 
-        const xMin = Math.round((leftPct / 100) * W) + half;
-        const xMax = Math.round((rightPct / 100) * W) - half;
-        const centers = [];
-        for (let i = 0; i < count; i++) {
-          const t = count === 1 ? 0.5 : i / (count - 1);
-          centers.push(Math.round(xMax - t * Math.max(0, xMax - xMin)));
+        if (!foundY) return null;
+
+        const y0 = Math.max(0, bestY - 20), bandH = Math.min(H - y0, 40);
+        const data = ctx.getImageData(0, y0, W, bandH).data;
+        const inCirc = new Uint8Array(W);
+        for (let x = 0; x < W; x++) {
+          let wc = 0;
+          for (let y = 0; y < bandH; y++) {
+            const idx = (y * W + x) * 4;
+            if (data[idx] > 215 && data[idx + 1] > 210 && data[idx + 2] > 200) wc++;
+          }
+          if (wc >= 2) inCirc[x] = 1;
+        }
+        const runs = [];
+        let inRun = false, start = 0;
+        for (let x = 0; x < W; x++) {
+          if (inCirc[x]) { if (!inRun) { inRun = true; start = x; } }
+          else if (inRun) {
+            const w = x - start;
+            if (w >= 24 && w <= 54) runs.push({ cx: Math.round((start + x) / 2), w });
+            inRun = false;
+          }
+        }
+        if (inRun && W - start >= 24 && W - start <= 54) runs.push({ cx: Math.round((start + W) / 2), w: W - start });
+
+        let centers = [364, 320, 276, 232, 188, 144, 100, 56];
+        let half = 16;
+
+        if (runs.length >= 3) {
+          runs.sort((a, b) => b.cx - a.cx);
+          const avgHalf = Math.max(14, Math.min(22, Math.round((runs.reduce((a, r) => a + r.w, 0) / runs.length) * 0.41)));
+          const rawC = runs.map(r => r.cx);
+          const diffs = [];
+          for (let i = 0; i < rawC.length - 1; i++) diffs.push(rawC[i] - rawC[i + 1]);
+          diffs.sort((a, b) => a - b);
+          const step = diffs[Math.floor(diffs.length / 2)];
+          if (step >= 24 && step <= 70) {
+            const filled = [rawC[0]];
+            for (let i = 1; i < rawC.length; i++) {
+              const gap = filled[filled.length - 1] - rawC[i];
+              if (gap > step * 1.55) {
+                const miss = Math.round(gap / step) - 1;
+                for (let m = 0; m < miss && filled.length < 10; m++) filled.push(Math.round(filled[filled.length - 1] - step));
+              }
+              if (filled.length < 10) filled.push(rawC[i]);
+            }
+            while (filled.length < 10 && hasCircleAt(ctx, W, H, Math.round(filled[0] + step), bestY, avgHalf)) filled.unshift(Math.round(filled[0] + step));
+            while (filled.length < 10 && hasCircleAt(ctx, W, H, Math.round(filled[filled.length - 1] - step), bestY, avgHalf)) filled.push(Math.round(filled[filled.length - 1] - step));
+            if (filled.length >= 4) { centers = filled; half = avgHalf; }
+          }
         }
 
         const tc = document.createElement('canvas');
         tc.width = 10; tc.height = 10;
         const tctx = tc.getContext('2d', { willReadFrequently: true });
+        const foods = [];
+        let blanks = 0, totalDist = 0;
 
-        const slots = [];
-        let blankSlots = 0;
-        let totalBestDist = 0;
-
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < centers.length; i++) {
           const cx = Math.max(half, Math.min(W - half, centers[i]));
           const sy = Math.max(0, Math.min(H - half * 2, bestY - half));
           tctx.clearRect(0, 0, 10, 10);
-          tctx.drawImage(sc, cx - half, sy, half * 2, half * 2, 0, 0, 10, 10);
+          tctx.drawImage(c, cx - half, sy, half * 2, half * 2, 0, 0, 10, 10);
           const d = tctx.getImageData(0, 0, 10, 10).data;
           const vec = [];
           for (let j = 0; j < d.length; j += 4) vec.push(d[j], d[j+1], d[j+2]);
-
-          const std = computePatchStd(vec);
-          const isUniform = std < 14;
-          if (isUniform) blankSlots++;
-
+          if (patchStd(vec) < 14) blanks++;
           const ranked = FOOD_IDS.map(k => ({ k, d: distVec(vec, ICON_TEMPLATES[k], i === 0) })).sort((a, b) => a.d - b.d);
-          totalBestDist += ranked[0].d;
-
-          const lowConf = isUniform || !autoFoundY || ranked[0].d > 155 || (ranked[1].d - ranked[0].d) < 12;
-          slots.push({
-            origIndex: i,
-            cx,
-            originalAutoId: isUniform ? null : ranked[0].k,
-            foodId: isUniform ? null : ranked[0].k,
-            needsReview: lowConf,
-            userReviewed: false,
-            excluded: false,
-            cloudSuggestion: null
-          });
+          totalDist += ranked[0].d;
+          foods.push(ranked[0].k);
         }
 
-        const detectionFailed = (!autoFoundY && !isManual) || (blankSlots >= Math.ceil(count / 2)) || (totalBestDist / Math.max(1, count) > 170);
-        if (detectionFailed) {
-          slots.forEach(s => {
-            s.originalAutoId = null;
-            s.foodId = null;
-            s.needsReview = true;
-            s.userReviewed = false;
-          });
-        }
+        if (blanks >= Math.ceil(centers.length / 2) || (totalDist / centers.length) > 170) return null;
 
-        return { slots, crop: { leftPct, rightPct, yPct, half, count }, detectionFailed };
+        // Capture a clean visual preview of the detected strip
+        const pc = document.createElement('canvas');
+        const py0 = Math.max(0, bestY - half - 10);
+        const ph = Math.min(H - py0, half * 2 + 20);
+        pc.width = W; pc.height = Math.max(30, ph);
+        pc.getContext('2d').drawImage(c, 0, py0, W, ph, 0, 0, W, pc.height);
+        const previewUrl = pc.toDataURL('image/jpeg', 0.82);
+
+        return { foods, previewUrl };
       }
 
-      function getOrderedSlots(session) {
-        if (!session) return [];
-        return session.reversed ? [...session.slots].reverse() : [...session.slots];
-      }
-
-      function drawStripPreview(session) {
-        const sc = document.getElementById('workCanvas');
-        const ctx = sc.getContext('2d', { willReadFrequently: true });
-        const W = 443;
-        const H = Math.max(80, Math.round((session.img.height / session.img.width) * W));
-        sc.width = W; sc.height = H;
-        ctx.drawImage(session.img, 0, 0, W, H);
-
-        const half = session.crop.half;
-        const bestY = Math.round((session.crop.yPct / 100) * H);
-        const cropTop = Math.max(0, bestY - half - 14);
-        const cropH = Math.min(H - cropTop, (half + 14) * 2);
-
-        const prevCanvas = document.getElementById('stripPreviewCanvas');
-        prevCanvas.width = W;
-        prevCanvas.height = Math.max(36, cropH);
-        const pctx = prevCanvas.getContext('2d');
-        pctx.drawImage(sc, 0, cropTop, W, cropH, 0, 0, W, cropH);
-        session.cropDataUrl = prevCanvas.toDataURL('image/jpeg', 0.85);
-
-        const ordered = getOrderedSlots(session);
-        ordered.forEach((slot, dPos) => {
-          const boxX = slot.cx - half;
-          const boxY = Math.max(2, bestY - half - cropTop);
-          const boxSize = half * 2;
-          pctx.save();
-          if (slot.excluded) { pctx.strokeStyle = '#ef4444'; pctx.setLineDash([4, 3]); pctx.lineWidth = 2; }
-          else if (slot.needsReview && !slot.userReviewed) { pctx.strokeStyle = '#f59e0b'; pctx.lineWidth = 2.5; }
-          else { pctx.strokeStyle = '#10b981'; pctx.lineWidth = 2; }
-          pctx.strokeRect(boxX, boxY, boxSize, boxSize);
-          pctx.fillStyle = slot.excluded ? '#ef4444' : (dPos === 0 ? '#10b981' : '#0f172a');
-          pctx.fillRect(boxX, Math.max(0, boxY - 12), 16, 12);
-          pctx.fillStyle = '#fff';
-          pctx.font = 'bold 10px sans-serif';
-          pctx.textAlign = 'center';
-          pctx.fillText(String(dPos + 1), boxX + 8, Math.max(10, boxY - 2));
-          pctx.restore();
-        });
-
-        document.getElementById('newestSideLabel').textContent =
-          session.reversed ? 'الأحدث → (1 يسارًا)' : 'الأحدث ← (1 يمينًا)';
-      }
-
-      // ==================== OVERLAP & DEDUPLICATION ENGINE ====================
-      function computeOverlapAnalysis(log, session, latestParsed) {
-        const ordered = getOrderedSlots(session);
-        const activeSlots = ordered.filter(s => !s.excluded);
-        const activeCount = activeSlots.length;
-
-        if (session.isDuplicateFile) {
-          return {
-            lockedZero: true, ambiguous: false, requiresExplicitChoice: false,
-            selectedNewCount: 0, candidates: [0], conflicts: [], roundNumError: null,
-            msg: 'سبق حفظ هذه اللقطة — تم تثبيت الإضافة على 0 جولات.', alertType: 'warn'
-          };
-        }
-
-        if (session.detectionFailed && activeSlots.every(s => !s.foodId)) {
-          return {
-            lockedZero: false, ambiguous: false, requiresExplicitChoice: false,
-            selectedNewCount: activeCount, candidates: [], conflicts: [], roundNumError: null,
-            msg: 'تعذّرت قراءة الشريط تلقائيًا. اضبط القص اليدوي أو صحّح الرموز أولًا.', alertType: 'err'
-          };
-        }
-
-        if (!latestParsed.valid) {
-          return {
-            lockedZero: false, ambiguous: false, requiresExplicitChoice: false,
-            selectedNewCount: null, candidates: [], conflicts: [], roundNumError: latestParsed.error,
-            msg: latestParsed.error, alertType: 'err'
-          };
-        }
-
-        const latestNum = latestParsed.value;
-        const existing = log.rounds;
-        const existingByRoundNo = new Map();
-        let maxSavedRoundNo = null;
-        existing.forEach(r => {
-          if (typeof r.roundNo === 'number') {
-            existingByRoundNo.set(r.roundNo, r);
-            if (maxSavedRoundNo === null || r.roundNo > maxSavedRoundNo) maxSavedRoundNo = r.roundNo;
-          }
-        });
-
-        if (latestNum !== null && maxSavedRoundNo !== null) {
-          if (latestNum <= maxSavedRoundNo) {
-            const err = `رقم أحدث نتيجة (#${latestNum}) أقدم من أو يساوي آخر جولة محفوظة (#${maxSavedRoundNo}).`;
-            return {
-              lockedZero: true, ambiguous: false, requiresExplicitChoice: false,
-              selectedNewCount: 0, candidates: [0], conflicts: [], roundNumError: err,
-              msg: err, alertType: 'err'
-            };
-          }
-          const conflicts = [];
-          let newCountByNum = 0, overlapVerifiedCount = 0;
-          ordered.forEach((slot, dPos) => {
-            if (slot.excluded) return;
-            const rNum = latestNum - dPos;
-            if (rNum > maxSavedRoundNo) newCountByNum++;
-            else if (existingByRoundNo.has(rNum)) {
-              overlapVerifiedCount++;
-              const saved = existingByRoundNo.get(rNum);
-              if (slot.foodId && saved.foodId !== slot.foodId) {
-                conflicts.push(`تعارض في الجولة #${rNum}: المحفوظ (${FOOD_MAP[saved.foodId].name}) والمقروء (${FOOD_MAP[slot.foodId].name})`);
-              }
-            }
-          });
-          return {
-            lockedZero: false, ambiguous: false, requiresExplicitChoice: conflicts.length > 0,
-            selectedNewCount: conflicts.length > 0 ? '' : newCountByNum,
-            overlapLength: overlapVerifiedCount, conflicts, roundNumError: null,
-            msg: conflicts.length > 0 ? 'تعارض في الجولات المتداخلة — راجع قبل الحفظ.' : null,
-            alertType: conflicts.length > 0 ? 'err' : 'ok'
-          };
-        }
-
-        if (existing.length === 0) {
-          return {
-            lockedZero: false, ambiguous: false, requiresExplicitChoice: false,
-            selectedNewCount: activeCount, overlapLength: 0, conflicts: [], roundNumError: null,
-            msg: null, alertType: 'ok'
-          };
-        }
-
-        const activeOldestFirst = [...activeSlots].reverse();
-        const maxOv = Math.min(existing.length, activeCount);
-        const matchingNewCounts = [];
-        for (let ov = maxOv; ov >= 1; ov--) {
-          let ok = true;
-          for (let j = 0; j < ov; j++) {
-            if (!activeOldestFirst[j].foodId || existing[existing.length - ov + j].foodId !== activeOldestFirst[j].foodId) {
-              ok = false; break;
-            }
-          }
-          if (ok) matchingNewCounts.push({ newCount: activeCount - ov, ovLen: ov });
-        }
-
-        if (matchingNewCounts.length === 1 && matchingNewCounts[0].ovLen >= 2) {
-          const m = matchingNewCounts[0];
-          return {
-            lockedZero: false, ambiguous: false, requiresExplicitChoice: false,
-            selectedNewCount: m.newCount, overlapLength: m.ovLen, candidates: [m.newCount],
-            conflicts: [], roundNumError: null,
-            msg: m.newCount === 0 ? 'جميع الرموز في هذه اللقطة محفوظة مسبقًا (0 جولات جديدة).' : null,
-            alertType: m.newCount === 0 ? 'warn' : 'ok'
-          };
-        }
-
-        // Completely new screenshot after a time gap (0 overlap) -> auto-select all activeCount for 1-tap save, while recording gapBefore=true!
-        if (matchingNewCounts.length === 0) {
-          return {
-            lockedZero: false, ambiguous: false, requiresExplicitChoice: false, isGapShot: true,
-            selectedNewCount: activeCount, overlapLength: 0, candidates: [activeCount],
-            conflicts: [], roundNumError: null,
-            msg: `لقطة جديدة بعد فجوة زمنية — جاهز لحفظ ${activeCount} جولات جديدة.`,
-            alertType: 'info'
-          };
-        }
-
-        // Short match (ovLen === 1) or multiple overlap candidates -> genuinely ambiguous, ask explicitly!
-        return {
-          lockedZero: false, ambiguous: true, requiresExplicitChoice: true,
-          selectedNewCount: '', overlapLength: matchingNewCounts[0].ovLen,
-          candidates: matchingNewCounts.map(x => x.newCount),
-          conflicts: [], roundNumError: null,
-          msg: 'التداخل ملتبس أو قصير. اختر عدد الجولات الجديدة صراحةً قبل الحفظ.',
-          alertType: 'warn'
-        };
-      }
-
-      // ==================== STATISTICAL MODEL & AUTO-PREDICTION ====================
-      function computeBaselineTop3(rounds) {
-        const counts = Object.fromEntries(FOOD_IDS.map(id => [id, 0]));
-        rounds.forEach(r => { if (counts[r.foodId] !== undefined) counts[r.foodId]++; });
-        return [...FOOD_IDS].sort((a, b) => counts[b] - counts[a] || FOOD_IDS.indexOf(a) - FOOD_IDS.indexOf(b)).slice(0, 3);
-      }
-
-      function computeModelTop3(rounds) {
+      // ==================== STATISTICAL TOP-3 ESTIMATE ====================
+      function computeTop3(rounds) {
+        const total = Math.max(1, rounds.length);
         const freq = Object.fromEntries(FOOD_IDS.map(id => [id, 0]));
         const trans = {};
         FOOD_IDS.forEach(a => { trans[a] = Object.fromEntries(FOOD_IDS.map(b => [b, 0])); });
         for (let i = 0; i < rounds.length; i++) {
-          const cur = rounds[i];
-          if (freq[cur.foodId] !== undefined) freq[cur.foodId]++;
-          if (i > 0 && !cur.gapBefore) {
-            const prev = rounds[i - 1];
-            if (trans[prev.foodId] && trans[prev.foodId][cur.foodId] !== undefined) trans[prev.foodId][cur.foodId]++;
+          freq[rounds[i]]++;
+          if (i > 0) trans[rounds[i - 1]][rounds[i]]++;
+        }
+
+        const rec = Object.fromEntries(FOOD_IDS.map(id => [id, 0]));
+        let recTot = 0, w = 1;
+        for (let i = rounds.length - 1; i >= 0 && w > 0.05; i--) {
+          rec[rounds[i]] += w; recTot += w; w *= 0.90;
+        }
+
+        const last = rounds[rounds.length - 1];
+        const tRow = last ? trans[last] : null;
+        const tTot = tRow ? Object.values(tRow).reduce((a, b) => a + b, 0) : 0;
+
+        const ranked = FOOD_IDS.map(id => {
+          const pGlobal = (freq[id] + 0.5) / (total + 4);
+          const pRec = (rec[id] + 0.5) / (recTot + 4);
+          const pTrans = tRow ? ((tRow[id] + 8 * pGlobal) / (tTot + 8)) : pGlobal;
+          return { id, score: 0.45 * pGlobal + 0.30 * pRec + 0.25 * pTrans };
+        }).sort((a, b) => b.score - a.score || FOOD_IDS.indexOf(a.id) - FOOD_IDS.indexOf(b.id));
+
+        const maxScore = Math.max(0.001, ranked[0].score);
+        return ranked.slice(0, 3).map(x => ({
+          id: x.id,
+          rel: Math.max(38, Math.round((x.score / maxScore) * 100))
+        }));
+      }
+
+      function getMostFrequent(rounds) {
+        if (!rounds.length) return null;
+        const counts = {};
+        rounds.forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+        return Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      }
+
+      // ==================== AUTO MERGE ====================
+      function mergeStripIntoState(stripNewestFirst, hash) {
+        if (state.hashes.includes(hash)) {
+          return { added: 0, duplicate: true };
+        }
+        const chrono = [...stripNewestFirst].reverse();
+        let overlap = 0;
+        if (state.rounds.length > 0) {
+          const maxOv = Math.min(state.rounds.length, chrono.length);
+          for (let ov = maxOv; ov >= 2; ov--) {
+            let ok = true;
+            for (let j = 0; j < ov; j++) {
+              if (state.rounds[state.rounds.length - ov + j] !== chrono[j]) { ok = false; break; }
+            }
+            if (ok) { overlap = ov; break; }
           }
         }
-        const total = Math.max(1, rounds.length);
-        const lastRound = rounds[rounds.length - 1];
-        const lastTrans = lastRound ? trans[lastRound.foodId] : null;
-        const lastTransTotal = lastTrans ? Object.values(lastTrans).reduce((a, b) => a + b, 0) : 0;
-
-        const recent = Object.fromEntries(FOOD_IDS.map(id => [id, 0]));
-        let recCount = 0;
-        for (let i = rounds.length - 1; i >= 0 && recCount < 12; i--) {
-          recent[rounds[i].foodId]++; recCount++;
-          if (rounds[i].gapBefore) break;
-        }
-        return FOOD_IDS.map(id => {
-          const pG = freq[id] / total;
-          const pT = lastTransTotal >= 3 ? (lastTrans[id] / lastTransTotal) : pG;
-          const pR = recCount > 0 ? (recent[id] / recCount) : pG;
-          return { id, score: 0.45 * pG + 0.35 * pT + 0.20 * pR };
-        }).sort((a, b) => b.score - a.score || FOOD_IDS.indexOf(a.id) - FOOD_IDS.indexOf(b.id)).slice(0, 3).map(x => x.id);
+        const newItems = chrono.slice(overlap);
+        newItems.forEach(id => state.rounds.push(id));
+        state.hashes.push(hash);
+        if (state.rounds.length > 500) state.rounds = state.rounds.slice(-500);
+        if (state.hashes.length > 200) state.hashes = state.hashes.slice(-200);
+        saveState();
+        return { added: newItems.length, duplicate: false };
       }
 
-      function ensurePendingPredictionInPlace(log) {
-        if (log.rounds.length < GOAL_ROUNDS || log.pendingPrediction) return;
-        const lastRound = log.rounds[log.rounds.length - 1];
-        const targetRoundIndex = log.rounds.length + 1;
-        const targetRoundNum = (lastRound && typeof lastRound.roundNo === 'number') ? lastRound.roundNo + 1 : null;
-        const targetRefLabel = targetRoundNum !== null ? `الجولة #${targetRoundNum}` : `الجولة رقم ${targetRoundIndex}`;
-        log.pendingPrediction = {
-          id: 'pred_' + Date.now(),
-          targetRoundIndex,
-          targetRoundNum,
-          targetRefLabel,
-          modelChoices: computeModelTop3(log.rounds),
-          baselineChoices: computeBaselineTop3(log.rounds),
-          createdAt: Date.now()
-        };
-      }
+      // ==================== RENDER ====================
+      function render() {
+        const hasRounds = state.rounds.length > 0;
+        document.getElementById('emptyGuide').classList.toggle('hidden', hasRounds);
+        document.getElementById('predCard').classList.toggle('hidden', !hasRounds);
+        document.getElementById('historyCard').classList.toggle('hidden', !hasRounds);
+        document.getElementById('clearBtn').classList.toggle('hidden', !hasRounds);
 
-      function computeEvaluationStats(log) {
-        let evaluated = 0, modelHits = 0, baselineHits = 0;
-        log.rounds.forEach(r => {
-          if (r.evaluation && (r.evaluation.status === 'hit' || r.evaluation.status === 'miss')) {
-            evaluated++;
-            if (r.evaluation.status === 'hit') modelHits++;
-            if (r.evaluation.baselineHit) baselineHits++;
-          }
-        });
-        return { evaluated, modelHits, baselineHits, unevaluated: (log.unevaluatedPreds || []).length };
-      }
-
-      // ==================== RENDER MAIN SCREEN (CLEAN 3-STEP UI) ====================
-      function renderAll() {
-        const log = currentLog || createEmptyLog();
-        const count = log.rounds.length;
-        const pp = log.pendingPrediction;
-
-        const badge = document.getElementById('roundCardBadge');
-        const collectingBox = document.getElementById('collectingBox');
-        const activeBox = document.getElementById('activePredBox');
-        const lastNotice = document.getElementById('lastEvalNotice');
-
-        if (log.lastEvalBanner && log.lastEvalBanner.text) {
-          lastNotice.className = `alert mt-2 alert-${log.lastEvalBanner.type || 'info'}`;
-          lastNotice.textContent = log.lastEvalBanner.text;
-          lastNotice.classList.remove('hidden');
-        } else {
-          lastNotice.classList.add('hidden');
-        }
-
-        if (count < GOAL_ROUNDS) {
-          badge.textContent = `${count} / ${GOAL_ROUNDS}`;
-          badge.className = 'badge badge-muted';
-          collectingBox.classList.remove('hidden');
-          activeBox.classList.add('hidden');
-          const rem = GOAL_ROUNDS - count;
-          document.getElementById('collectingText').textContent = count === 0
-            ? 'ارفع أول لقطة للبدء. تُجمع 30 جولة قبل عرض الخيارات التجريبية.'
-            : `تم حفظ ${count} جولة — باقي ${rem} جولة لبدء عرض 3 خيارات تجريبية وتقييمها.`;
-        } else {
-          badge.textContent = pp ? pp.targetRefLabel : `${count} جولة`;
-          badge.className = 'badge badge-accent';
-          collectingBox.classList.add('hidden');
-          activeBox.classList.remove('hidden');
-
-          if (pp) {
-            document.getElementById('predChoicesGrid').innerHTML = pp.modelChoices.map((fid, idx) => `
-              <div class="pred-item">
-                <span class="pred-rank">${idx + 1}</span>
-                <img src="${REAL_ICONS[fid]}" alt="${FOOD_MAP[fid].name}" />
-                <span class="txt-12 bold">${FOOD_MAP[fid].name}</span>
+        if (hasRounds) {
+          document.getElementById('roundsBadge').textContent = `${state.rounds.length} جولة محفوظة`;
+          const top3 = computeTop3(state.rounds);
+          // Podium visual order: #2 (right), #1 (center elevated), #3 (left)
+          const podiumOrder = [
+            { item: top3[1], rank: 2, label: 'خيار 2' },
+            { item: top3[0], rank: 1, label: 'الأقرب' },
+            { item: top3[2], rank: 3, label: 'خيار 3' }
+          ];
+          document.getElementById('predGrid').innerHTML = podiumOrder.map(p => `
+            <div class="podium-card rank-${p.rank}">
+              <span class="podium-badge">${p.label}</span>
+              <div class="icon-ring">
+                <img src="${REAL_ICONS[p.item.id]}" alt="${FOOD_MAP[p.item.id].name}" />
               </div>
-            `).join('');
-          }
-        }
-
-        if (!document.getElementById('logModal').classList.contains('hidden')) {
-          renderLogModal();
-        }
-      }
-
-      // ==================== RENDER REVIEW DRAWER (PROGRESSIVE DISCLOSURE) ====================
-      function renderReviewCard() {
-        const card = document.getElementById('reviewCard');
-        if (!reviewSession) {
-          card.classList.add('hidden');
-          return;
-        }
-        card.classList.remove('hidden');
-
-        const log = currentLog || createEmptyLog();
-        const latestParsed = parsePositiveInt(document.getElementById('latestResultNumInput').value);
-        const ov = computeOverlapAnalysis(log, reviewSession, latestParsed);
-        reviewSession.overlap = ov;
-
-        drawStripPreview(reviewSession);
-
-        // Detection failed alert -> auto-open manual crop panel
-        const detBox = document.getElementById('detectionAlertBox');
-        if (reviewSession.detectionFailed) {
-          detBox.className = 'alert alert-err mt-2';
-          detBox.textContent = 'تعذّرت القراءة — اضبط القص اليدوي أو صحّح الرموز غير المحسومة.';
-          detBox.classList.remove('hidden');
-          document.getElementById('advancedReviewPanel').classList.remove('hidden');
-        } else {
-          detBox.classList.add('hidden');
-        }
-
-        const rnErr = document.getElementById('roundNumErrorBox');
-        if (ov.roundNumError) {
-          rnErr.textContent = ov.roundNumError;
-          rnErr.classList.remove('hidden');
-        } else {
-          rnErr.classList.add('hidden');
-        }
-
-        const ordered = getOrderedSlots(reviewSession);
-        const activeCount = ordered.filter(s => !s.excluded).length;
-        const sel = document.getElementById('newCountSelect');
-        const prevChoice = sel.dataset.userPicked === '1' ? sel.value : null;
-
-        sel.innerHTML = '';
-        if (ov.lockedZero) {
-          const opt = document.createElement('option');
-          opt.value = '0'; opt.textContent = '0 جولات';
-          sel.appendChild(opt); sel.value = '0'; sel.disabled = true;
-        } else {
-          sel.disabled = false;
-          if (ov.requiresExplicitChoice) {
-            const ph = document.createElement('option');
-            ph.value = ''; ph.textContent = '-- اختر عدد الجولات الجديدة --';
-            sel.appendChild(ph);
-          }
-          for (let n = 0; n <= activeCount; n++) {
-            const opt = document.createElement('option');
-            opt.value = String(n);
-            const isCand = ov.candidates && ov.candidates.includes(n);
-            opt.textContent = n === 0 ? '0 جولات جديدة' : `${n} جولة جديدة${isCand ? ' (محتمل)' : ''}`;
-            sel.appendChild(opt);
-          }
-          if (prevChoice !== null && Array.from(sel.options).some(o => o.value === prevChoice)) sel.value = prevChoice;
-          else if (ov.selectedNewCount !== null && ov.selectedNewCount !== undefined) sel.value = String(ov.selectedNewCount);
-          else sel.value = '';
-        }
-
-        // Show overlap selector ONLY when ambiguous/uncertain (progressive disclosure!)
-        document.getElementById('newCountWrap').classList.toggle('hidden', !ov.requiresExplicitChoice);
-
-        const chosenNewCount = sel.value === '' ? null : Number(sel.value);
-        let newAssigned = 0;
-        let unresolvedNewCount = 0;
-        let anyNeedsReview = false;
-
-        document.getElementById('reviewSlotsGrid').innerHTML = ordered.map((slot, dPos) => {
-          let isNew = false;
-          if (!slot.excluded && chosenNewCount !== null && newAssigned < chosenNewCount) {
-            isNew = true; newAssigned++;
-          }
-          const isUnresolved = !slot.excluded && (!slot.foodId || (slot.needsReview && !slot.userReviewed));
-          if (isUnresolved) anyNeedsReview = true;
-          if (isNew && isUnresolved) unresolvedNewCount++;
-
-          let cls = 'slot-card ';
-          let stText = '', stCls = '';
-          if (slot.excluded) { cls += 'st-excluded'; stText = 'مستبعد'; stCls = 'badge-red'; }
-          else if (isUnresolved) { cls += 'st-review'; stText = 'يحتاج مراجعة'; stCls = 'badge-amber'; }
-          else if (chosenNewCount === null) { cls += ''; stText = 'بانتظار التأكيد'; stCls = 'badge-muted'; }
-          else if (isNew) { cls += 'st-new'; stText = 'جديد'; stCls = 'badge-green'; }
-          else { cls += 'st-overlap'; stText = 'متداخل'; stCls = 'badge-muted'; }
-
-          const imgHtml = slot.foodId
-            ? `<img src="${REAL_ICONS[slot.foodId]}" alt="${FOOD_MAP[slot.foodId].name}" />`
-            : `<div class="slot-placeholder">؟</div>`;
-
-          const cloudHtml = slot.cloudSuggestion && slot.cloudSuggestion !== slot.foodId
-            ? `<div class="cloud-chip" data-apply-cloud="${dPos}">مقترح: ${FOOD_MAP[slot.cloudSuggestion].name}</div>`
-            : '';
-
-          return `
-            <div class="${cls}" data-slot-pos="${dPos}" role="button" tabindex="0">
-              ${imgHtml}
-              <span class="slot-name">${slot.foodId ? FOOD_MAP[slot.foodId].name : 'غير محدد'}</span>
-              <span class="slot-status ${stCls}">${stText}</span>
-              ${cloudHtml}
+              <span class="podium-name">${FOOD_MAP[p.item.id].name}</span>
+              <div class="strength-track" aria-hidden="true">
+                <div class="strength-fill" style="width:${p.item.rel}%;"></div>
+              </div>
             </div>
-          `;
-        }).join('');
+          `).join('');
 
-        // Show correction hint ONLY if any symbol needs review!
-        document.getElementById('needsReviewHint').classList.toggle('hidden', !anyNeedsReview);
-
-        // Show overlap alert ONLY if there's an issue/duplicate/ambiguity
-        const ovBox = document.getElementById('overlapAlertBox');
-        if (ov.msg) {
-          ovBox.className = `alert mt-2 alert-${ov.alertType}`;
-          ovBox.textContent = ov.msg;
-          ovBox.classList.remove('hidden');
-        } else {
-          ovBox.classList.add('hidden');
-        }
-
-        const confBox = document.getElementById('conflictAlertBox');
-        if (ov.conflicts && ov.conflicts.length > 0) {
-          confBox.innerHTML = ov.conflicts.join('<br>');
-          confBox.classList.remove('hidden');
-        } else {
-          confBox.classList.add('hidden');
-        }
-
-        const badge = document.getElementById('reviewStatusBadge');
-        if (ov.lockedZero) { badge.textContent = 'مكررة (0)'; badge.className = 'badge badge-amber'; }
-        else if (unresolvedNewCount > 0) { badge.textContent = `يحتاج مراجعة (${unresolvedNewCount})`; badge.className = 'badge badge-amber'; }
-        else if (chosenNewCount === null) { badge.textContent = 'تأكيد التداخل'; badge.className = 'badge badge-amber'; }
-        else if (chosenNewCount === 0) { badge.textContent = 'لا توجد جولات جديدة'; badge.className = 'badge badge-muted'; }
-        else { badge.textContent = `${chosenNewCount} جولة جديدة`; badge.className = 'badge badge-green'; }
-
-        const saveBtn = document.getElementById('confirmSaveBtn');
-        const saveErr = document.getElementById('saveErrorBox');
-        const canSave = !isBusy && !ov.lockedZero && !ov.roundNumError && chosenNewCount !== null && chosenNewCount > 0 && unresolvedNewCount === 0;
-        saveBtn.disabled = !canSave;
-
-        if (unresolvedNewCount > 0 && chosenNewCount > 0) {
-          saveErr.textContent = `راجع أو استبعد ${unresolvedNewCount} رمز غير محسوم قبل الحفظ.`;
-          saveErr.classList.remove('hidden');
-        } else {
-          saveErr.classList.add('hidden');
-        }
-
-        document.getElementById('cloudVerifyBtn').classList.toggle('hidden', !getServerEndpoint());
-      }
-
-      // ==================== RENDER LOG MODAL ====================
-      function renderLogModal() {
-        const log = currentLog || createEmptyLog();
-        const stats = computeEvaluationStats(log);
-        document.getElementById('logPerfSummary').textContent =
-          `الجولات: ${log.rounds.length} • النموذج ${stats.modelHits} من ${stats.evaluated} • خط الأساس ${stats.baselineHits} من ${stats.evaluated} • تعذّر التقييم ${stats.unevaluated}`;
-
-        const items = [];
-        log.rounds.forEach(r => items.push({ type: 'round', ts: r.ts || 0, seq: r.seq, data: r }));
-        (log.unevaluatedPreds || []).forEach(u => items.push({ type: 'uneval', ts: u.ts || 0, seq: 9999999, data: u }));
-        items.sort((a, b) => b.ts - a.ts || b.seq - a.seq);
-
-        const filtered = items.filter(item => {
-          if (historyFilter === 'all') return true;
-          if (historyFilter === 'unevaluated') return item.type === 'uneval';
-          if (item.type !== 'round' || !item.data.evaluation) return false;
-          return item.data.evaluation.status === historyFilter;
-        });
-
-        const listEl = document.getElementById('historyList');
-        if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="txt-12 c-muted" style="text-align:center;padding:16px;">لا توجد جولات مطابقة بعد.</div>';
-          return;
-        }
-
-        listEl.innerHTML = filtered.slice(0, 80).map(item => {
-          if (item.type === 'uneval') {
-            const u = item.data;
-            return `
-              <div class="log-row">
-                <div class="flex-between">
-                  <span class="bold">${u.targetRefLabel}</span>
-                  <span class="badge badge-amber">تعذّر التقييم</span>
-                </div>
-                <div class="txt-11 c-muted mt-1">${u.reason}</div>
-                <div class="txt-11 mt-1">الخيارات: ${u.modelChoices.map(f => FOOD_MAP[f].name).join('، ')}</div>
-              </div>
-            `;
-          }
-          const r = item.data;
-          const refText = r.roundNo !== null ? `#${r.roundNo}` : `جولة ${r.seq}`;
-          let evalHtml = '';
-          if (r.evaluation) {
-            const hit = r.evaluation.status === 'hit';
-            evalHtml = `
-              <div class="mt-1 txt-11 flex-wrap">
-                <span class="badge ${hit ? 'badge-green' : 'badge-red'}">${hit ? 'أصاب' : 'أخطأ'}</span>
-                <span class="c-muted">الخيارات: ${r.evaluation.modelChoices.map(f => FOOD_MAP[f].name).join('، ')}</span>
-              </div>
-            `;
-          }
-          return `
-            <div class="log-row">
-              <div class="flex-between">
-                <div class="flex">
-                  <img src="${REAL_ICONS[r.foodId]}" alt="${FOOD_MAP[r.foodId].name}" />
-                  <span class="bold">${FOOD_MAP[r.foodId].name}</span>
-                  <span class="txt-11 c-muted">(${refText})</span>
-                </div>
-                <div class="flex-wrap">
-                  ${r.gapBefore ? '<span class="badge badge-amber">فجوة</span>' : ''}
-                  <span class="badge badge-muted">${r.source}</span>
-                </div>
-              </div>
-              ${evalHtml}
+          // Recent History Ribbon (latest 14, newest first)
+          const recent = state.rounds.slice(-14).reverse();
+          document.getElementById('historyRibbon').innerHTML = recent.map((id, i) => `
+            <div class="hist-dot ${i === 0 ? 'latest' : ''}" title="${FOOD_MAP[id].name}">
+              <img src="${REAL_ICONS[id]}" alt="${FOOD_MAP[id].name}" />
             </div>
-          `;
-        }).join('');
+          `).join('');
+
+          const mf = getMostFrequent(state.rounds);
+          document.getElementById('topFreqBadge').textContent = mf
+            ? `الأكثر ظهورًا: ${FOOD_MAP[mf[0]].name} (${mf[1]})`
+            : 'الأكثر ظهورًا: —';
+        }
+
+        const stripCard = document.getElementById('stripCard');
+        if (lastStrip.length > 0) {
+          stripCard.classList.remove('hidden');
+          const pw = document.getElementById('stripPreviewWrap');
+          if (lastStripPreview) {
+            document.getElementById('stripPreviewImg').src = lastStripPreview;
+            pw.classList.remove('hidden');
+          } else {
+            pw.classList.add('hidden');
+          }
+          document.getElementById('stripGrid').innerHTML = lastStrip.map((id, idx) => `
+            <div class="strip-chip ${idx === 0 ? 'is-newest' : ''}" data-idx="${idx}" role="button" tabindex="0">
+              <span class="chip-idx">${idx === 0 ? 'الأحدث' : '#' + (idx + 1)}</span>
+              <img src="${REAL_ICONS[id]}" alt="${FOOD_MAP[id].name}" />
+              <span>${FOOD_MAP[id].name}</span>
+            </div>
+          `).join('');
+        } else {
+          stripCard.classList.add('hidden');
+        }
       }
 
-      // ==================== HANDLERS ====================
-      async function handleFileSelected(file) {
-        const errBox = document.getElementById('uploadErrorBox');
-        errBox.classList.add('hidden');
-        if (!file) return;
+      // ==================== UPLOAD HANDLER ====================
+      async function handleUpload(file) {
+        if (!file || busy) return;
+        showMsg('', 'info');
+        const typeOk = !file.type || file.type.startsWith('image/');
+        const extOk = !file.name || /\.(png|jpe?g|webp|bmp|gif|heic|heif|avif)$/i.test(file.name);
+        if (!typeOk && !extOk) { showMsg('الملف المختار ليس صورة مدعومة.', 'err'); return; }
 
-        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-          errBox.textContent = 'صيغة الصورة غير مدعومة (استخدم PNG أو JPEG أو WebP).';
-          errBox.classList.remove('hidden');
-          return;
-        }
-        if (file.size > 15 * 1024 * 1024) {
-          errBox.textContent = 'حجم الصورة يتجاوز 15 ميجابايت.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-
-        const sessionId = 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-        setBusy(true, 'جاري قراءة الصورة...');
+        busy = true;
+        document.getElementById('uploadBtn').disabled = true;
+        document.getElementById('uploadIconWrap').innerHTML = '<span class="spinner"></span>';
+        document.getElementById('uploadBtnText').textContent = 'جاري تحليل الصورة...';
 
         try {
           const buf = await file.arrayBuffer();
           const hash = await sha256Hex(buf);
-          const blobUrl = URL.createObjectURL(file);
-          const img = await new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = await new Promise((res, rej) => {
             const im = new Image();
-            im.onload = () => { URL.revokeObjectURL(blobUrl); resolve(im); };
-            im.onerror = () => { URL.revokeObjectURL(blobUrl); reject(new Error('تعذّر قراءة ملف الصورة.')); };
-            im.src = blobUrl;
+            im.onload = () => { URL.revokeObjectURL(url); res(im); };
+            im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('تعذّر فتح الصورة.')); };
+            im.src = url;
           });
 
-          await reloadLog();
-          const isDup = ((currentLog && currentLog.importedHashes) || []).includes(hash);
-          const scan = scanStrip(img, { leftPct: 9, rightPct: 86, yPct: 93, half: 16, count: 8 }, false);
-
-          reviewSession = {
-            sessionId, img, sha256: hash, isDuplicateFile: isDup,
-            crop: scan.crop, reversed: false, detectionFailed: scan.detectionFailed,
-            cropDataUrl: '', slots: scan.slots, overlap: null
-          };
-
-          document.getElementById('cropLeftSlider').value = scan.crop.leftPct;
-          document.getElementById('cropLeftVal').textContent = scan.crop.leftPct + '%';
-          document.getElementById('cropRightSlider').value = scan.crop.rightPct;
-          document.getElementById('cropRightVal').textContent = scan.crop.rightPct + '%';
-          document.getElementById('cropYSlider').value = scan.crop.yPct;
-          document.getElementById('cropYVal').textContent = scan.crop.yPct + '%';
-          document.getElementById('cropHalfSlider').value = scan.crop.half;
-          document.getElementById('cropHalfVal').textContent = scan.crop.half;
-          document.getElementById('cropCountSlider').value = scan.crop.count;
-          document.getElementById('cropCountVal').textContent = scan.crop.count;
-
-          document.getElementById('latestResultNumInput').value = '';
-          document.getElementById('newCountSelect').dataset.userPicked = '0';
-          document.getElementById('advancedReviewPanel').classList.toggle('hidden', !scan.detectionFailed);
-
-          renderReviewCard();
-        } catch (err) {
-          errBox.textContent = err.message || 'حدث خطأ أثناء قراءة الصورة.';
-          errBox.classList.remove('hidden');
-        } finally {
-          setBusy(false);
-          document.getElementById('screenshotInput').value = '';
-          if (reviewSession) renderReviewCard();
-        }
-      }
-
-      async function handleConfirmSave() {
-        if (!reviewSession || isBusy) return;
-        const errBox = document.getElementById('saveErrorBox');
-        errBox.classList.add('hidden');
-
-        const sel = document.getElementById('newCountSelect');
-        if (sel.value === '') {
-          errBox.textContent = 'اختر عدد الجولات الجديدة أولًا.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-        const newCount = Number(sel.value);
-        if (!Number.isInteger(newCount) || newCount <= 0) return;
-
-        const latestParsed = parsePositiveInt(document.getElementById('latestResultNumInput').value);
-        if (!latestParsed.valid) {
-          errBox.textContent = latestParsed.error;
-          errBox.classList.remove('hidden');
-          return;
-        }
-        const latestNum = latestParsed.value;
-        const ordered = getOrderedSlots(reviewSession);
-        const newSlotEntries = [];
-        for (let dPos = 0; dPos < ordered.length && newSlotEntries.length < newCount; dPos++) {
-          const s = ordered[dPos];
-          if (s.excluded) continue;
-          if (!s.foodId || (s.needsReview && !s.userReviewed)) {
-            errBox.textContent = `الخانة ${dPos + 1} تحتاج مراجعة قبل الحفظ.`;
-            errBox.classList.remove('hidden');
+          const scan = scanScreenshot(img);
+          if (!scan) {
+            showMsg('لم يتم العثور على شريط النتائج — ارفع لقطة كاملة وواضحة لشاشة اللعبة.', 'err');
             return;
           }
-          newSlotEntries.push({ slot: s, displayPos: dPos });
-        }
-        if (newSlotEntries.length === 0) return;
 
-        const chronoEntries = [...newSlotEntries].reverse();
-        const ov = reviewSession.overlap || {};
-        const sha256 = reviewSession.sha256;
+          lastStrip = scan.foods;
+          lastStripPreview = scan.previewUrl;
+          const m = mergeStripIntoState(scan.foods, hash);
+          lastAddedCount = m.added;
 
-        setBusy(true);
-        let toastMsg = '';
-        try {
-          await mutateLog((log) => {
-            if ((log.importedHashes || []).includes(sha256)) {
-              return { abort: true, reason: 'سبق حفظ هذه اللقطة.' };
-            }
-            const existingRoundNos = new Set();
-            let maxSavedNo = null;
-            log.rounds.forEach(r => {
-              if (typeof r.roundNo === 'number') {
-                existingRoundNos.add(r.roundNo);
-                if (maxSavedNo === null || r.roundNo > maxSavedNo) maxSavedNo = r.roundNo;
-              }
-            });
-            if (latestNum !== null && maxSavedNo !== null && latestNum <= maxSavedNo) {
-              return { abort: true, reason: `رقم أحدث نتيجة (#${latestNum}) أقدم من آخر جولة محفوظة (#${maxSavedNo}).` };
-            }
-
-            const newRounds = [];
-            let prevPos = null;
-            for (let i = 0; i < chronoEntries.length; i++) {
-              const { slot, displayPos } = chronoEntries[i];
-              const roundNo = latestNum !== null ? (latestNum - displayPos) : null;
-              if (roundNo !== null) {
-                if (roundNo < 1) return { abort: true, reason: 'رقم الجولة غير صالح.' };
-                if (existingRoundNos.has(roundNo)) return { abort: true, reason: `الجولة #${roundNo} محفوظة مسبقًا.` };
-                existingRoundNos.add(roundNo);
-              }
-              let gapBefore = false;
-              if (i === 0) {
-                if (log.rounds.length > 0) {
-                  gapBefore = (roundNo !== null && maxSavedNo !== null)
-                    ? (roundNo > maxSavedNo + 1)
-                    : !(ov.overlapLength >= 2 && !ov.ambiguous);
-                }
-              } else {
-                gapBefore = (prevPos - displayPos) > 1;
-              }
-              prevPos = displayPos;
-              newRounds.push({
-                id: 'r_' + Date.now() + '_' + i + '_' + Math.random().toString(36).slice(2, 6),
-                seq: log.rounds.length + i + 1,
-                roundNo,
-                foodId: slot.foodId,
-                source: 'صورة',
-                gapBefore,
-                ts: Date.now() + i,
-                _slot: slot
-              });
-            }
-
-            if (log.pendingPrediction) {
-              const pp = log.pendingPrediction;
-              let matched = null, reason = null;
-              if (pp.targetRoundNum !== null) {
-                if (ov.conflicts && ov.conflicts.length > 0) reason = 'تعارض في التداخل';
-                else {
-                  const f = newRounds.find(r => r.roundNo === pp.targetRoundNum);
-                  if (f && !f.gapBefore) matched = f;
-                  else reason = 'تعذّر تحديد الجولة المقصودة في اللقطة';
-                }
-              } else {
-                if (!ov.ambiguous && ov.overlapLength >= 2 && !newRounds[0].gapBefore) matched = newRounds[0];
-                else reason = 'تعذّر تحديد الجولة المقصودة (التداخل ملتبس أو توجد فجوة)';
-              }
-
-              if (matched) {
-                const hit = pp.modelChoices.includes(matched.foodId);
-                const bHit = pp.baselineChoices.includes(matched.foodId);
-                matched.evaluation = {
-                  modelChoices: pp.modelChoices,
-                  baselineChoices: pp.baselineChoices,
-                  status: hit ? 'hit' : 'miss',
-                  baselineHit: bHit
-                };
-                log.lastEvalBanner = {
-                  type: hit ? 'ok' : 'info',
-                  text: hit ? `آخر تقييم (${pp.targetRefLabel}): أصاب (${FOOD_MAP[matched.foodId].name})` : `آخر تقييم (${pp.targetRefLabel}): لم يصب (${FOOD_MAP[matched.foodId].name})`
-                };
-                toastMsg = hit ? 'تم الحفظ — أصاب التوقع!' : 'تم الحفظ وتحديث التقييم.';
-              } else {
-                log.unevaluatedPreds = log.unevaluatedPreds || [];
-                log.unevaluatedPreds.push({
-                  id: pp.id, targetRefLabel: pp.targetRefLabel, targetRoundNum: pp.targetRoundNum,
-                  modelChoices: pp.modelChoices, baselineChoices: pp.baselineChoices,
-                  reason: reason || 'تعذّر تحديد الجولة المقصودة', ts: Date.now()
-                });
-                log.lastEvalBanner = { type: 'warn', text: `تعذّر التقييم (${pp.targetRefLabel}) — لم يتحدد موضع الجولة بدقة.` };
-                toastMsg = 'تم الحفظ — تعذّر التقييم للجولة السابقة.';
-              }
-              log.pendingPrediction = null;
-            }
-
-            newRounds.forEach(r => {
-              const s = r._slot; delete r._slot;
-              log.quality.reviewedTotal = (log.quality.reviewedTotal || 0) + 1;
-              if (s.originalAutoId !== null && s.originalAutoId === r.foodId) {
-                log.quality.autoMatched = (log.quality.autoMatched || 0) + 1;
-              }
-              log.rounds.push(r);
-            });
-            log.importedHashes = log.importedHashes || [];
-            log.importedHashes.push(sha256);
-
-            ensurePendingPredictionInPlace(log);
-          });
-
-          reviewSession = null;
-          document.getElementById('reviewCard').classList.add('hidden');
-          renderAll();
-          showToast(toastMsg || `تم حفظ ${newSlotEntries.length} جولات بنجاح.`);
-        } catch (err) {
-          errBox.textContent = err.message || 'فشل الحفظ. أعد المحاولة.';
-          errBox.classList.remove('hidden');
-        } finally {
-          setBusy(false);
-          if (reviewSession) renderReviewCard();
-        }
-      }
-
-      function openManualModal(mode) {
-        const log = currentLog || createEmptyLog();
-        manualModalMode = mode;
-        manualSelectedFood = null;
-        document.getElementById('manualModalErr').classList.add('hidden');
-        document.getElementById('manualRoundNoInput').value = '';
-
-        const banner = document.getElementById('manualModalTargetBanner');
-        const rnWrap = document.getElementById('manualRoundNoWrap');
-
-        if (mode === 'outcome' && log.pendingPrediction) {
-          document.getElementById('manualModalTitle').textContent = 'سجّل النتيجة';
-          banner.textContent = `النتيجة الفعلية لـ: ${log.pendingPrediction.targetRefLabel}`;
-          rnWrap.classList.add('hidden');
-        } else {
-          document.getElementById('manualModalTitle').textContent = 'تسجيل جولة يدويًا';
-          const lastNo = log.rounds.length > 0 ? log.rounds[log.rounds.length - 1].roundNo : null;
-          banner.textContent = lastNo !== null ? `إدخال يدوي بعد الجولة #${lastNo}` : `إدخال يدوي — جولة رقم ${log.rounds.length + 1}`;
-          rnWrap.classList.remove('hidden');
-          if (lastNo !== null) document.getElementById('manualRoundNoInput').value = String(lastNo + 1);
-        }
-
-        renderManualPicker();
-        document.getElementById('manualModal').classList.remove('hidden');
-      }
-
-      function renderManualPicker() {
-        document.getElementById('manualPickerGrid').innerHTML = FOODS.map(f => `
-          <button type="button" class="picker-btn ${manualSelectedFood === f.id ? 'selected' : ''}" data-manual-food="${f.id}">
-            <img src="${REAL_ICONS[f.id]}" alt="${f.name}" />
-            <span>${f.name}</span>
-          </button>
-        `).join('');
-      }
-
-      async function handleSubmitManual() {
-        if (isBusy) return;
-        const errBox = document.getElementById('manualModalErr');
-        errBox.classList.add('hidden');
-        if (!manualSelectedFood) {
-          errBox.textContent = 'اختر الرمز الذي ظهر أولًا.';
-          errBox.classList.remove('hidden');
-          return;
-        }
-        const rnParsed = parsePositiveInt(document.getElementById('manualRoundNoInput').value);
-        if (!rnParsed.valid) {
-          errBox.textContent = rnParsed.error;
-          errBox.classList.remove('hidden');
-          return;
-        }
-
-        const isOutcome = manualModalMode === 'outcome';
-        setBusy(true);
-        let msg = '';
-        try {
-          await mutateLog((log) => {
-            const existingNos = new Set();
-            let maxSavedNo = null;
-            log.rounds.forEach(r => {
-              if (typeof r.roundNo === 'number') {
-                existingNos.add(r.roundNo);
-                if (maxSavedNo === null || r.roundNo > maxSavedNo) maxSavedNo = r.roundNo;
-              }
-            });
-            let roundNo = rnParsed.value;
-            if (isOutcome && log.pendingPrediction && log.pendingPrediction.targetRoundNum !== null) {
-              roundNo = log.pendingPrediction.targetRoundNum;
-            }
-            if (roundNo !== null) {
-              if (existingNos.has(roundNo)) return { abort: true, reason: `الجولة #${roundNo} موجودة مسبقًا.` };
-              if (maxSavedNo !== null && roundNo <= maxSavedNo) return { abort: true, reason: `رقم الجولة أقدم من #${maxSavedNo}.` };
-            }
-            const gapBefore = (roundNo !== null && maxSavedNo !== null) ? (roundNo > maxSavedNo + 1) : false;
-            const newRound = {
-              id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-              seq: log.rounds.length + 1,
-              roundNo,
-              foodId: manualSelectedFood,
-              source: 'يدوي',
-              gapBefore,
-              ts: Date.now()
-            };
-
-            if (log.pendingPrediction) {
-              const pp = log.pendingPrediction;
-              if (isOutcome || (pp.targetRoundNum !== null && roundNo === pp.targetRoundNum && !gapBefore)) {
-                const hit = pp.modelChoices.includes(manualSelectedFood);
-                const bHit = pp.baselineChoices.includes(manualSelectedFood);
-                newRound.evaluation = {
-                  modelChoices: pp.modelChoices,
-                  baselineChoices: pp.baselineChoices,
-                  status: hit ? 'hit' : 'miss',
-                  baselineHit: bHit
-                };
-                log.lastEvalBanner = {
-                  type: hit ? 'ok' : 'info',
-                  text: hit ? `آخر تقييم (${pp.targetRefLabel}): أصاب (${FOOD_MAP[manualSelectedFood].name})` : `آخر تقييم (${pp.targetRefLabel}): لم يصب (${FOOD_MAP[manualSelectedFood].name})`
-                };
-                msg = hit ? 'أصاب التوقع!' : 'تم تسجيل النتيجة.';
-              } else {
-                log.unevaluatedPreds = log.unevaluatedPreds || [];
-                log.unevaluatedPreds.push({
-                  id: pp.id, targetRefLabel: pp.targetRefLabel, targetRoundNum: pp.targetRoundNum,
-                  modelChoices: pp.modelChoices, baselineChoices: pp.baselineChoices,
-                  reason: 'إدخال يدوي لا يطابق الجولة المستهدفة', ts: Date.now()
-                });
-                log.lastEvalBanner = { type: 'warn', text: `تعذّر التقييم (${pp.targetRefLabel}).` };
-                msg = 'تم الحفظ — تعذّر التقييم.';
-              }
-              log.pendingPrediction = null;
-            } else {
-              msg = 'تم تسجيل الجولة بنجاح.';
-            }
-            log.rounds.push(newRound);
-            ensurePendingPredictionInPlace(log);
-          });
-
-          document.getElementById('manualModal').classList.add('hidden');
-          renderAll();
-          showToast(msg);
-        } catch (err) {
-          errBox.textContent = err.message || 'فشل الحفظ.';
-          errBox.classList.remove('hidden');
-        } finally {
-          setBusy(false);
-        }
-      }
-
-      // ==================== JSON BACKUP & CLOUD VERIFY ====================
-      function exportJson() {
-        const log = currentLog || createEmptyLog();
-        const blob = new Blob([JSON.stringify({ app: 'alsayed-greedy-cat', schemaVersion: 10, exportedAt: new Date().toISOString(), data: log }, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `alsayed-greedy-cat-${new Date().toISOString().slice(0,10)}.json`;
-        document.body.appendChild(a); a.click(); a.remove();
-        URL.revokeObjectURL(url);
-        showToast('تم تنزيل النسخة الاحتياطية.');
-      }
-
-      async function handleImportFile(file) {
-        if (!file) return;
-        document.getElementById('importErrBox').classList.add('hidden');
-        try {
-          const parsed = JSON.parse(await file.text());
-          const norm = normalizeLegacyLog(parsed.data || parsed);
-          if (!norm) throw new Error('ملف النسخة لا يحتوي على جولات صالحة.');
-          pendingImportData = norm;
-          document.getElementById('importPreviewSummary').innerHTML =
-            `<strong>الجولات الجاهزة للاستيراد:</strong> ${norm.rounds.length} جولة<br><strong>تعذّر تقييمها:</strong> ${norm.unevaluatedPreds.length}`;
-          const gaps = norm.rounds.filter(r => r.gapBefore).length;
-          const wBox = document.getElementById('importPreviewWarnings');
-          if (gaps > 0) {
-            wBox.textContent = `يحتوي السجل على ${gaps} فجوة مسجلة.`;
-            wBox.classList.remove('hidden');
+          if (m.duplicate) {
+            showMsg('هذه اللقطة محفوظة مسبقًا — تم عرض التخمين من السجل الحالي.', 'warn');
+          } else if (m.added === 0) {
+            showMsg('جميع رموز هذه اللقطة مسجّلة مسبقًا في السجل.', 'warn');
           } else {
-            wBox.classList.add('hidden');
+            showMsg(`تمت قراءة الصورة بنجاح وإضافة ${m.added} جولات جديدة.`, 'info');
           }
-          document.getElementById('importModal').classList.remove('hidden');
+          render();
         } catch (err) {
-          showToast(err.message || 'ملف JSON غير صالح.');
+          showMsg(err.message || 'حدث خطأ أثناء قراءة الصورة.', 'err');
         } finally {
-          document.getElementById('importJsonInput').value = '';
+          busy = false;
+          document.getElementById('uploadBtn').disabled = false;
+          document.getElementById('uploadIconWrap').innerHTML = CAMERA_SVG;
+          document.getElementById('uploadBtnText').textContent = 'ارفع صورة الجولة';
+          document.getElementById('screenshotInput').value = '';
         }
       }
 
-      async function handleCloudSend() {
-        if (!reviewSession || isBusy) return;
-        const endpoint = getServerEndpoint();
-        const errBox = document.getElementById('cloudConsentErr');
-        errBox.classList.add('hidden');
-        if (!endpoint) return;
-        const reqSessionId = reviewSession.sessionId;
-        const expectedCount = reviewSession.slots.length;
-        setBusy(true);
-        try {
-          const headers = { 'Content-Type': 'application/json' };
-          if (sessionAuthHeader) headers['Authorization'] = `Bearer ${sessionAuthHeader}`;
-          const res = await fetch(endpoint, {
-            method: 'POST', headers,
-            body: JSON.stringify({ sessionId: reqSessionId, slotCount: expectedCount, stripCropBase64: reviewSession.cropDataUrl })
-          });
-          if (!res.ok) throw new Error(`رفض الخادم الطلب (${res.status}).`);
-          const data = await res.json();
-          if (!reviewSession || reviewSession.sessionId !== reqSessionId) {
-            document.getElementById('cloudConsentModal').classList.add('hidden');
-            return;
-          }
-          if (!data || !Array.isArray(data.symbols) || data.symbols.length !== expectedCount || !data.symbols.every(s => s === null || FOOD_IDS.includes(s))) {
-            throw new Error('استجابة الخادم غير صالحة.');
-          }
-          const ordered = getOrderedSlots(reviewSession);
-          data.symbols.forEach((sym, i) => { if (sym && ordered[i]) ordered[i].cloudSuggestion = sym; });
-          document.getElementById('cloudConsentModal').classList.add('hidden');
-          renderReviewCard();
-          showToast('وصلت مقترحات الخادم للمراجعة.');
-        } catch (err) {
-          errBox.textContent = err.message || 'تعذّر الاتصال بالخادم.';
-          errBox.classList.remove('hidden');
-        } finally {
-          setBusy(false);
-        }
-      }
-
-      function openSlotModal(dPos) {
-        if (!reviewSession) return;
-        const slot = getOrderedSlots(reviewSession)[dPos];
-        if (!slot) return;
-        editingSlotPos = dPos;
-        document.getElementById('slotModalTitle').textContent = `تصحيح الخانة ${dPos + 1}`;
-
-        const cloudBox = document.getElementById('slotCloudBox');
-        if (slot.cloudSuggestion) {
-          cloudBox.innerHTML = `مقترح الخادم: <strong>${FOOD_MAP[slot.cloudSuggestion].name}</strong> <button type="button" id="applyModalCloudBtn" class="btn-sec" style="margin-right:8px;padding:3px 8px;">تطبيق</button>`;
-          cloudBox.classList.remove('hidden');
-          document.getElementById('applyModalCloudBtn').onclick = () => {
-            slot.foodId = slot.cloudSuggestion; slot.excluded = false; slot.needsReview = false; slot.userReviewed = true;
-            document.getElementById('slotModal').classList.add('hidden');
-            renderReviewCard();
-          };
-        } else {
-          cloudBox.classList.add('hidden');
-        }
-
-        document.getElementById('slotPickerGrid').innerHTML = FOODS.map(f => `
-          <button type="button" class="picker-btn ${slot.foodId === f.id && !slot.excluded ? 'selected' : ''}" data-pick-food="${f.id}">
+      function openFixModal(idx) {
+        fixingIdx = idx;
+        document.getElementById('pickerGrid').innerHTML = FOODS.map(f => `
+          <button type="button" class="picker-btn" data-food="${f.id}">
             <img src="${REAL_ICONS[f.id]}" alt="${f.name}" />
             <span>${f.name}</span>
           </button>
         `).join('');
-        document.getElementById('toggleExcludeSlotBtn').textContent = slot.excluded ? 'إلغاء الاستبعاد' : 'استبعاد هذه الخانة';
-        document.getElementById('slotModal').classList.remove('hidden');
+        document.getElementById('fixModal').classList.remove('hidden');
       }
 
-      // ==================== EVENTS ====================
-      function bindEvents() {
+      function init() {
+        applyTheme();
+        loadState();
+        render();
+
+        const uploadZone = document.getElementById('uploadZone');
+        const input = document.getElementById('screenshotInput');
+
         document.getElementById('uploadBtn').addEventListener('click', () => {
-          if (!isBusy) document.getElementById('screenshotInput').click();
+          if (!busy) input.click();
         });
-        document.getElementById('screenshotInput').addEventListener('change', (e) => handleFileSelected(e.target.files[0]));
+        input.addEventListener('change', (e) => handleUpload(e.target.files[0]));
 
-        document.getElementById('toggleAdvancedReviewBtn').addEventListener('click', () => {
-          document.getElementById('advancedReviewPanel').classList.toggle('hidden');
-        });
-        ['cropLeftSlider', 'cropRightSlider', 'cropYSlider', 'cropHalfSlider', 'cropCountSlider'].forEach(id => {
-          document.getElementById(id).addEventListener('input', (e) => {
-            const suf = (id === 'cropHalfSlider' || id === 'cropCountSlider') ? '' : '%';
-            document.getElementById(id.replace('Slider', 'Val')).textContent = e.target.value + suf;
-          });
-        });
-        document.getElementById('rescanBtn').addEventListener('click', () => {
-          if (!reviewSession || isBusy) return;
-          const leftPct = Number(document.getElementById('cropLeftSlider').value);
-          const rightPct = Number(document.getElementById('cropRightSlider').value);
-          if (rightPct - leftPct < 20) { showToast('عرض الشريط يجب أن يكون 20% على الأقل.'); return; }
-          const scan = scanStrip(reviewSession.img, {
-            leftPct, rightPct,
-            yPct: Number(document.getElementById('cropYSlider').value),
-            half: Number(document.getElementById('cropHalfSlider').value),
-            count: Number(document.getElementById('cropCountSlider').value)
-          }, true);
-          reviewSession.crop = scan.crop; reviewSession.slots = scan.slots; reviewSession.detectionFailed = scan.detectionFailed;
-          document.getElementById('newCountSelect').dataset.userPicked = '0';
-          renderReviewCard();
-        });
-        document.getElementById('reverseOrderBtn').addEventListener('click', () => {
-          if (!reviewSession || isBusy) return;
-          reviewSession.reversed = !reviewSession.reversed;
-          document.getElementById('newCountSelect').dataset.userPicked = '0';
-          renderReviewCard();
-        });
-        document.getElementById('latestResultNumInput').addEventListener('input', () => {
-          document.getElementById('newCountSelect').dataset.userPicked = '0';
-          renderReviewCard();
-        });
-        document.getElementById('newCountSelect').addEventListener('change', (e) => {
-          e.target.dataset.userPicked = '1';
-          renderReviewCard();
+        // Drag & drop support
+        ['dragenter', 'dragover'].forEach(ev => uploadZone.addEventListener(ev, (e) => {
+          e.preventDefault(); uploadZone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(ev => uploadZone.addEventListener(ev, (e) => {
+          e.preventDefault(); uploadZone.classList.remove('dragover');
+        }));
+        uploadZone.addEventListener('drop', (e) => {
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) handleUpload(f);
         });
 
-        document.getElementById('reviewSlotsGrid').addEventListener('click', (e) => {
-          const cc = e.target.closest('[data-apply-cloud]');
-          if (cc && reviewSession) {
-            const slot = getOrderedSlots(reviewSession)[Number(cc.dataset.applyCloud)];
-            if (slot && slot.cloudSuggestion) {
-              slot.foodId = slot.cloudSuggestion; slot.excluded = false; slot.needsReview = false; slot.userReviewed = true;
-              renderReviewCard();
-            }
-            return;
+        document.getElementById('stripGrid').addEventListener('click', (e) => {
+          const item = e.target.closest('[data-idx]');
+          if (item) openFixModal(Number(item.dataset.idx));
+        });
+
+        document.getElementById('pickerGrid').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-food]');
+          if (!btn || fixingIdx < 0) return;
+          const newId = btn.dataset.food;
+          lastStrip[fixingIdx] = newId;
+          if (fixingIdx < lastAddedCount) {
+            const statePos = state.rounds.length - 1 - fixingIdx;
+            if (statePos >= 0) { state.rounds[statePos] = newId; saveState(); }
           }
-          const card = e.target.closest('[data-slot-pos]');
-          if (card) openSlotModal(Number(card.dataset.slotPos));
+          document.getElementById('fixModal').classList.add('hidden');
+          render();
         });
 
-        document.getElementById('slotPickerGrid').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-pick-food]');
-          if (!btn || !reviewSession || editingSlotPos < 0) return;
-          const slot = getOrderedSlots(reviewSession)[editingSlotPos];
-          if (slot) { slot.foodId = btn.dataset.pickFood; slot.excluded = false; slot.needsReview = false; slot.userReviewed = true; }
-          document.getElementById('slotModal').classList.add('hidden');
-          document.getElementById('newCountSelect').dataset.userPicked = '0';
-          renderReviewCard();
-        });
-        document.getElementById('toggleExcludeSlotBtn').addEventListener('click', () => {
-          if (!reviewSession || editingSlotPos < 0) return;
-          const slot = getOrderedSlots(reviewSession)[editingSlotPos];
-          if (slot) slot.excluded = !slot.excluded;
-          document.getElementById('slotModal').classList.add('hidden');
-          document.getElementById('newCountSelect').dataset.userPicked = '0';
-          renderReviewCard();
-        });
-        document.getElementById('closeSlotModalBtn').addEventListener('click', () => document.getElementById('slotModal').classList.add('hidden'));
-
-        document.getElementById('confirmSaveBtn').addEventListener('click', handleConfirmSave);
-        document.getElementById('cancelReviewBtn').addEventListener('click', () => {
-          if (isBusy) return;
-          reviewSession = null;
-          document.getElementById('reviewCard').classList.add('hidden');
+        document.getElementById('closeFixBtn').addEventListener('click', () => document.getElementById('fixModal').classList.add('hidden'));
+        document.getElementById('fixModal').addEventListener('click', (e) => {
+          if (e.target.id === 'fixModal') document.getElementById('fixModal').classList.add('hidden');
         });
 
-        // Step 2: Record Outcome
-        document.getElementById('recordOutcomeBtn').addEventListener('click', () => {
-          if (!isBusy) openManualModal('outcome');
-        });
-        document.getElementById('manualPickerGrid').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-manual-food]');
-          if (!btn) return;
-          manualSelectedFood = btn.dataset.manualFood;
-          renderManualPicker();
-        });
-        document.getElementById('submitManualBtn').addEventListener('click', handleSubmitManual);
-        document.getElementById('closeManualModalBtn').addEventListener('click', () => {
-          if (!isBusy) document.getElementById('manualModal').classList.add('hidden');
+        document.getElementById('themeBtn').addEventListener('click', () => {
+          const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
         });
 
-        // Step 3: Log Modal
-        document.getElementById('openLogBtn').addEventListener('click', () => {
-          renderLogModal();
-          document.getElementById('logModal').classList.remove('hidden');
+        document.getElementById('clearBtn').addEventListener('click', () => document.getElementById('clearModal').classList.remove('hidden'));
+        document.getElementById('cancelClearBtn').addEventListener('click', () => document.getElementById('clearModal').classList.add('hidden'));
+        document.getElementById('clearModal').addEventListener('click', (e) => {
+          if (e.target.id === 'clearModal') document.getElementById('clearModal').classList.add('hidden');
         });
-        document.getElementById('closeLogModalBtn').addEventListener('click', () => document.getElementById('logModal').classList.add('hidden'));
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            historyFilter = btn.dataset.filter;
-            renderLogModal();
-          });
+        document.getElementById('confirmClearBtn').addEventListener('click', () => {
+          state = { rounds: [], hashes: [] };
+          lastStrip = [];
+          lastStripPreview = '';
+          lastAddedCount = 0;
+          saveState();
+          document.getElementById('clearModal').classList.add('hidden');
+          showMsg('', 'info');
+          render();
         });
-
-        // Settings Modal
-        document.getElementById('openSettingsBtn').addEventListener('click', () => {
-          document.getElementById('serverUrlInput').value = getServerEndpoint();
-          document.getElementById('sessionAuthInput').value = sessionAuthHeader;
-          document.getElementById('serverErrBox').classList.add('hidden');
-          document.getElementById('settingsModal').classList.remove('hidden');
-        });
-        document.getElementById('closeSettingsModalBtn').addEventListener('click', () => document.getElementById('settingsModal').classList.add('hidden'));
-        document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-        document.getElementById('manualRoundBtn').addEventListener('click', () => {
-          document.getElementById('settingsModal').classList.add('hidden');
-          openManualModal('round');
-        });
-
-        // Backup & Import
-        document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
-        document.getElementById('exportBeforeImportBtn').addEventListener('click', exportJson);
-        document.getElementById('importJsonBtn').addEventListener('click', () => {
-          if (!isBusy) document.getElementById('importJsonInput').click();
-        });
-        document.getElementById('importJsonInput').addEventListener('change', (e) => handleImportFile(e.target.files[0]));
-        document.getElementById('confirmImportBtn').addEventListener('click', async () => {
-          if (!pendingImportData || isBusy) return;
-          setBusy(true);
-          try {
-            await mutateLog((log) => {
-              Object.assign(log, pendingImportData, { version: log.version });
-              log.lastEvalBanner = null;
-              ensurePendingPredictionInPlace(log);
-            });
-            pendingImportData = null;
-            document.getElementById('importModal').classList.add('hidden');
-            document.getElementById('settingsModal').classList.add('hidden');
-            renderAll();
-            showToast('تم استيراد النسخة بنجاح.');
-          } catch (err) {
-            document.getElementById('importErrBox').textContent = err.message || 'فشل الاستيراد.';
-            document.getElementById('importErrBox').classList.remove('hidden');
-          } finally { setBusy(false); }
-        });
-        document.getElementById('cancelImportBtn').addEventListener('click', () => document.getElementById('importModal').classList.add('hidden'));
-        document.getElementById('closeImportModalBtn').addEventListener('click', () => document.getElementById('importModal').classList.add('hidden'));
-
-        // Reset
-        document.getElementById('openResetModalBtn').addEventListener('click', () => {
-          document.getElementById('resetModal').classList.remove('hidden');
-        });
-        document.getElementById('cancelResetBtn').addEventListener('click', () => document.getElementById('resetModal').classList.add('hidden'));
-        document.getElementById('confirmResetBtn').addEventListener('click', async () => {
-          if (isBusy) return;
-          setBusy(true);
-          try {
-            await mutateLog((log) => { Object.assign(log, createEmptyLog(), { version: log.version }); });
-            reviewSession = null;
-            document.getElementById('reviewCard').classList.add('hidden');
-            document.getElementById('resetModal').classList.add('hidden');
-            document.getElementById('settingsModal').classList.add('hidden');
-            renderAll();
-            showToast('تم تصفير السجل.');
-          } catch (err) {
-            showToast(err.message || 'فشل التصفير.');
-          } finally { setBusy(false); }
-        });
-
-        // Server Settings
-        document.getElementById('saveServerBtn').addEventListener('click', () => {
-          const url = document.getElementById('serverUrlInput').value.trim();
-          const errBox = document.getElementById('serverErrBox');
-          errBox.classList.add('hidden');
-          if (url && !url.startsWith('https://')) {
-            errBox.textContent = 'الرابط يجب أن يبدأ بـ https:// فقط.';
-            errBox.classList.remove('hidden');
-            return;
-          }
-          setServerEndpoint(url);
-          sessionAuthHeader = document.getElementById('sessionAuthInput').value.trim();
-          showToast(url ? 'تم حفظ رابط الخادم.' : 'تم تعطيل الخادم.');
-        });
-        document.getElementById('clearServerBtn').addEventListener('click', () => {
-          setServerEndpoint(''); sessionAuthHeader = '';
-          document.getElementById('serverUrlInput').value = '';
-          document.getElementById('sessionAuthInput').value = '';
-          showToast('تم تعطيل الخادم.');
-        });
-
-        // Cloud Consent
-        document.getElementById('cloudVerifyBtn').addEventListener('click', () => {
-          document.getElementById('cloudConsentErr').classList.add('hidden');
-          document.getElementById('cloudConsentModal').classList.remove('hidden');
-        });
-        document.getElementById('cancelCloudSendBtn').addEventListener('click', () => document.getElementById('cloudConsentModal').classList.add('hidden'));
-        document.getElementById('confirmCloudSendBtn').addEventListener('click', handleCloudSend);
-      }
-
-      async function init() {
-        applySavedTheme();
-        bindEvents();
-        await loadLogWithMigration();
-        renderAll();
       }
 
       document.addEventListener('DOMContentLoaded', init);
