@@ -4,29 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070a12" />
-  <title>منصة السيد تحليل ذكي | Greedy Cat</title>
+  <title>منصة السيد تحليل ذكي | Greedy Cat & تحطم الصاروخ</title>
   <style>
     :root {
       --bg: #070a12;
       --bg-mesh-1: rgba(245, 158, 11, 0.13);
       --bg-mesh-2: rgba(16, 185, 129, 0.10);
-      --surface: rgba(15, 21, 36, 0.86);
+      --bg-mesh-3: rgba(56, 189, 248, 0.08);
+      --surface: rgba(15, 21, 36, 0.88);
       --surface-solid: #0f1524;
-      --surface-2: rgba(23, 32, 54, 0.82);
-      --surface-hover: rgba(30, 42, 70, 0.92);
+      --surface-2: rgba(23, 32, 54, 0.84);
+      --surface-hover: rgba(30, 42, 70, 0.94);
       --border: rgba(148, 163, 184, 0.14);
       --border-strong: rgba(245, 158, 11, 0.34);
+      --border-cyan: rgba(56, 189, 248, 0.36);
       --specular: rgba(255, 255, 255, 0.07);
       --text: #f8fafc;
       --text-2: #cbd5e1;
       --muted: #8b9bb4;
       --gold: #f59e0b;
       --gold-2: #fbbf24;
-      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-soft: rgba(245, 158, 11, 0.15);
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.15);
+      --cyan: #38bdf8;
+      --cyan-2: #0284c7;
+      --cyan-soft: rgba(56, 189, 248, 0.15);
       --red: #f43f5e;
-      --red-soft: rgba(244, 63, 94, 0.14);
+      --red-soft: rgba(244, 63, 94, 0.15);
       --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.48);
       --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.28);
       --radius-xl: 24px;
@@ -38,12 +43,14 @@
       --bg: #f4f6fb;
       --bg-mesh-1: rgba(217, 119, 6, 0.10);
       --bg-mesh-2: rgba(5, 150, 105, 0.08);
-      --surface: rgba(255, 255, 255, 0.92);
+      --bg-mesh-3: rgba(2, 132, 199, 0.07);
+      --surface: rgba(255, 255, 255, 0.93);
       --surface-solid: #ffffff;
       --surface-2: #f8fafc;
       --surface-hover: #f1f5f9;
       --border: rgba(15, 23, 42, 0.09);
       --border-strong: rgba(217, 119, 6, 0.36);
+      --border-cyan: rgba(2, 132, 199, 0.34);
       --specular: rgba(255, 255, 255, 0.9);
       --text: #0f172a;
       --text-2: #334155;
@@ -53,6 +60,9 @@
       --gold-soft: rgba(217, 119, 6, 0.11);
       --emerald: #059669;
       --emerald-soft: rgba(5, 150, 105, 0.11);
+      --cyan: #0284c7;
+      --cyan-2: #0369a1;
+      --cyan-soft: rgba(2, 132, 199, 0.11);
       --red: #e11d48;
       --red-soft: rgba(225, 29, 72, 0.10);
       --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.08);
@@ -66,22 +76,23 @@
       background-color: var(--bg);
       background-image:
         radial-gradient(90% 45% at 50% -10%, var(--bg-mesh-1), transparent 70%),
-        radial-gradient(70% 40% at 10% 100%, var(--bg-mesh-2), transparent 65%);
+        radial-gradient(70% 40% at 10% 100%, var(--bg-mesh-2), transparent 65%),
+        radial-gradient(60% 35% at 95% 55%, var(--bg-mesh-3), transparent 65%);
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      padding: 14px 14px 40px;
+      padding: 14px 14px 42px;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
-      max-width: 470px;
+      max-width: 480px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .hidden { display: none !important; }
@@ -170,6 +181,45 @@
     .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
     .icon-btn.danger:hover { color: var(--red); border-color: rgba(244, 63, 94, 0.35); }
 
+    /* Mode Switcher */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mode-tab {
+      padding: 11px 10px;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .mode-tab.active-gc {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(180, 83, 9, 0.20));
+      color: var(--gold-2);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.15);
+    }
+    .mode-tab.active-cr {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(2, 132, 199, 0.20));
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.15);
+    }
+
     /* Card Base */
     .card {
       background: var(--surface);
@@ -179,7 +229,7 @@
       box-shadow: inset 0 1px 0 var(--specular), var(--shadow-lg);
       border-radius: var(--radius-xl);
       padding: 18px;
-      animation: fadeUp 0.28s ease both;
+      animation: fadeUp 0.26s ease both;
     }
 
     @keyframes fadeUp {
@@ -187,7 +237,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Upload Zone */
+    /* Upload Zones */
     .upload-card {
       position: relative;
       overflow: hidden;
@@ -200,26 +250,33 @@
       box-shadow: inset 0 1px 0 var(--specular), var(--shadow-lg);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .upload-card.dragover {
-      border-color: var(--emerald);
-      transform: scale(1.01);
+    .upload-card.cr-theme {
+      background:
+        radial-gradient(120% 90% at 50% -20%, rgba(56, 189, 248, 0.22), transparent 65%),
+        var(--surface);
+      border-color: var(--border-cyan);
     }
+    .upload-card.dragover { border-color: var(--emerald); transform: scale(1.01); }
 
     .btn-upload {
       width: 100%;
-      padding: 17px 18px;
-      border-radius: 18px;
+      padding: 16px 18px;
+      border-radius: 17px;
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 55%, #b45309 100%);
       color: #fff;
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 11px;
-      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.38);
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.38);
       position: relative;
       overflow: hidden;
+    }
+    .btn-upload.cr-btn {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0369a1 100%);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.38);
     }
     .btn-upload::after {
       content: "";
@@ -235,12 +292,48 @@
       text-align: center;
       font-size: 11.5px;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
+
+    /* Crash Rocket Quick Input Bar */
+    .quick-entry {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .quick-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+      direction: ltr;
+      text-align: right;
+    }
+    .quick-input:focus { border-color: var(--cyan); }
+    .quick-input::placeholder { color: var(--muted); font-weight: 500; }
+    .btn-add-cr {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      padding: 10px 15px;
+      border-radius: 13px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .btn-add-cr:hover { background: rgba(56, 189, 248, 0.24); }
 
     .spinner {
       width: 19px;
@@ -252,7 +345,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Toast / Status Banner */
+    /* Status Banner */
     .status-banner {
       display: flex;
       align-items: center;
@@ -265,21 +358,9 @@
       text-align: center;
       animation: fadeUp 0.2s ease both;
     }
-    .status-info {
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-    }
-    .status-warn {
-      background: var(--gold-soft);
-      color: var(--gold-2);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-    }
-    .status-err {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid rgba(244, 63, 94, 0.32);
-    }
+    .status-info { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.32); }
+    .status-warn { background: var(--gold-soft); color: var(--gold-2); border: 1px solid rgba(245, 158, 11, 0.32); }
+    .status-err  { background: var(--red-soft); color: var(--red); border: 1px solid rgba(244, 63, 94, 0.32); }
 
     /* Section Headers */
     .sec-head {
@@ -287,7 +368,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
+      flex-wrap: wrap;
     }
     .sec-title {
       display: flex;
@@ -304,6 +386,10 @@
       background: var(--emerald);
       box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
       animation: pulse 2s infinite;
+    }
+    .pulse-dot.cyan {
+      background: var(--cyan);
+      box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6);
     }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
@@ -322,9 +408,11 @@
     }
     .pill-gold { background: var(--gold-soft); color: var(--gold-2); border: 1px solid rgba(245, 158, 11, 0.25); }
     .pill-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .pill-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.25); }
+    .pill-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(244, 63, 94, 0.25); }
     .pill-muted { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 
-    /* Podium 3-Choice Next-Spin Showcase */
+    /* Podium 3-Choice Showcase (Shared by GC & CR) */
     .podium-grid {
       display: grid;
       grid-template-columns: 1fr 1.12fr 1fr;
@@ -332,7 +420,6 @@
       align-items: end;
       margin-top: 6px;
     }
-
     .podium-card {
       position: relative;
       background: var(--surface-2);
@@ -344,19 +431,19 @@
       flex-direction: column;
       align-items: center;
       gap: 7px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-
     .podium-card.rank-1 {
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.18) 0%, var(--surface-2) 100%);
       border: 1.5px solid var(--gold);
       padding: 18px 8px 14px;
       box-shadow: 0 12px 30px rgba(245, 158, 11, 0.16);
     }
-
-    .podium-card.rank-2 {
-      border-color: rgba(16, 185, 129, 0.35);
+    .podium-card.rank-1.cr-main {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.18) 0%, var(--surface-2) 100%);
+      border-color: var(--cyan);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.16);
     }
+    .podium-card.rank-2 { border-color: rgba(16, 185, 129, 0.35); }
 
     .podium-badge {
       font-size: 10.5px;
@@ -371,7 +458,9 @@
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #fff;
       border: none;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .podium-card.rank-1.cr-main .podium-badge {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
     }
     .podium-card.rank-2 .podium-badge {
       background: var(--emerald-soft);
@@ -395,53 +484,100 @@
       background: linear-gradient(135deg, #fbbf24, #d97706);
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
     }
-    .podium-card.rank-2 .icon-ring {
-      background: linear-gradient(135deg, #34d399, #059669);
-    }
+    .podium-card.rank-2 .icon-ring { background: linear-gradient(135deg, #34d399, #059669); }
+    .icon-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; }
 
-    .icon-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #fff;
-    }
+    .podium-name { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .podium-card.rank-1 .podium-name { font-size: 14.5px; }
 
-    .podium-name {
-      font-size: 13.5px;
-      font-weight: 800;
+    .cr-big-val {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      direction: ltr;
       color: var(--text);
+      margin: 2px 0;
     }
-    .podium-card.rank-1 .podium-name {
-      font-size: 14.5px;
+    .podium-card.rank-1 .cr-big-val { font-size: 26px; color: var(--cyan); }
+    .podium-card.rank-2 .cr-big-val { color: var(--emerald); }
+
+    /* Crash Rocket Single Hero Estimate */
+    .cr-hero-box {
+      position: relative;
+      background: radial-gradient(110% 90% at 50% 0%, rgba(56, 189, 248, 0.22), transparent 72%), var(--surface-2);
+      border: 1.5px solid var(--cyan);
+      border-radius: 20px;
+      padding: 20px 14px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .cr-hero-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .cr-hero-num {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1px;
+      direction: ltr;
+      background: linear-gradient(135deg, #ffffff 10%, #38bdf8 65%, #0ea5e9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 4px 0 2px;
+    }
+    html[data-theme="light"] .cr-hero-num {
+      background: linear-gradient(135deg, #0f172a 10%, #0284c7 70%, #0369a1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cr-hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .cr-sub-stat {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
     }
 
     .strength-track {
-      width: 78%;
+      width: 80%;
       height: 4px;
       border-radius: 999px;
       background: var(--border);
       overflow: hidden;
       margin-top: 2px;
     }
-    .strength-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--muted);
-    }
+    .strength-fill { height: 100%; border-radius: 999px; background: var(--muted); }
     .podium-card.rank-1 .strength-fill { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .podium-card.rank-1.cr-main .strength-fill { background: linear-gradient(90deg, #38bdf8, #0284c7); }
     .podium-card.rank-2 .strength-fill { background: var(--emerald); }
 
     .disclaimer {
-      margin-top: 14px;
-      padding-top: 11px;
+      margin-top: 13px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
       font-size: 11px;
       color: var(--muted);
       text-align: center;
     }
 
-    /* Cropped Strip Preview + Interactive Grid */
+    /* Preview & Interactive Grids */
     .strip-preview-wrap {
       margin-bottom: 12px;
       border-radius: 13px;
@@ -449,20 +585,9 @@
       border: 1px solid var(--border);
       background: #000;
     }
-    .strip-preview-wrap img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 58px;
-      object-fit: cover;
-    }
+    .strip-preview-wrap img { display: block; width: 100%; height: auto; max-height: 58px; object-fit: cover; }
 
-    .strip-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
+    .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .strip-chip {
       position: relative;
       background: var(--surface-2);
@@ -474,44 +599,89 @@
       align-items: center;
       gap: 4px;
       cursor: pointer;
-      transition: border-color 0.16s ease, transform 0.12s ease, background-color 0.16s ease;
     }
-    .strip-chip:hover {
-      background: var(--surface-hover);
-      border-color: var(--gold);
-    }
-    .strip-chip:active { transform: scale(0.96); }
-    .strip-chip.is-newest {
-      border-color: var(--emerald);
-      background: linear-gradient(180deg, var(--emerald-soft), var(--surface-2));
-    }
+    .strip-chip:hover { background: var(--surface-hover); border-color: var(--gold); }
+    .strip-chip.is-newest { border-color: var(--emerald); background: linear-gradient(180deg, var(--emerald-soft), var(--surface-2)); }
+    .chip-idx { position: absolute; top: 5px; left: 6px; font-size: 9.5px; font-weight: 800; color: var(--muted); }
+    .strip-chip.is-newest .chip-idx { color: var(--emerald); }
+    .strip-chip img { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1.5px solid var(--border); }
+    .strip-chip span { font-size: 11px; font-weight: 700; color: var(--text-2); }
 
-    .chip-idx {
-      position: absolute;
-      top: 5px;
-      left: 6px;
-      font-size: 9.5px;
+    /* Crash Rocket Pills & Stats */
+    .cr-read-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    .cr-pill-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .cr-pill-chip:hover { border-color: var(--cyan); background: var(--surface-hover); }
+    .cr-pill-chip strong { font-size: 17px; font-weight: 900; direction: ltr; }
+    .cr-pill-chip span { font-size: 10px; color: var(--muted); font-weight: 700; }
+
+    .tier-low  { color: var(--red); }
+    .tier-mid  { color: var(--cyan); }
+    .tier-high { color: var(--emerald); }
+    .tier-mega { color: var(--gold-2); }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .kpi-label { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 16px; font-weight: 900; margin-top: 2px; direction: ltr; }
+
+    /* Survival Rate Bars */
+    .surv-list { display: flex; flex-direction: column; gap: 9px; }
+    .surv-row { display: flex; flex-direction: column; gap: 4px; }
+    .surv-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .surv-track { width: 100%; height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+    .surv-bar { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Crash Rocket SVG Chart */
+    .chart-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 10px 6px;
+      margin-top: 10px;
+    }
+    .cr-history-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .cr-hist-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
       font-weight: 800;
-      color: var(--muted);
-    }
-    .strip-chip.is-newest .chip-idx {
-      color: var(--emerald);
-    }
-
-    .strip-chip img {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #fff;
-      border: 1.5px solid var(--border);
-    }
-    .strip-chip span {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-2);
+      direction: ltr;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
 
-    /* Recent History Ribbon */
+    /* History Ribbon (GC) */
     .history-ribbon {
       display: flex;
       align-items: center;
@@ -521,33 +691,12 @@
       scrollbar-width: none;
     }
     .history-ribbon::-webkit-scrollbar { display: none; }
-    .hist-dot {
-      flex-shrink: 0;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      padding: 2px;
-      background: var(--border);
-      position: relative;
-    }
-    .hist-dot.latest {
-      background: linear-gradient(135deg, #34d399, #059669);
-    }
-    .hist-dot img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #fff;
-      display: block;
-    }
+    .hist-dot { flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; padding: 2px; background: var(--border); }
+    .hist-dot.latest { background: linear-gradient(135deg, #34d399, #059669); }
+    .hist-dot img { width: 100%; height: 100%; border-radius: 50%; background: #fff; display: block; }
 
-    /* Empty Onboarding Card */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
-      margin-top: 4px;
-    }
+    /* Onboarding Steps */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 4px; }
     .step-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -571,12 +720,8 @@
       align-items: center;
       justify-content: center;
     }
-    .step-box p {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-2);
-      line-height: 1.4;
-    }
+    .step-num.cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .step-box p { font-size: 11.5px; font-weight: 700; color: var(--text-2); line-height: 1.4; }
 
     /* Modals */
     .modal-backdrop {
@@ -590,10 +735,7 @@
       justify-content: center;
       padding: 16px;
       z-index: 1000;
-      animation: fadeIn 0.16s ease;
     }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
     .modal-box {
       background: var(--surface-solid);
       border: 1px solid var(--border-strong);
@@ -603,13 +745,7 @@
       max-width: 400px;
       box-shadow: var(--shadow-lg);
     }
-
-    .picker-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .picker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
     .picker-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -633,28 +769,14 @@
       border-radius: 999px;
       font-size: 12px;
     }
-    .btn-danger {
-      background: var(--red);
-      color: #fff;
-      padding: 11px 14px;
-      border-radius: 13px;
-      font-size: 13px;
-      flex: 1;
-    }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 14px;
-      border-radius: 13px;
-      font-size: 13px;
-      flex: 1;
-    }
+    .btn-danger { background: var(--red); color: #fff; padding: 11px 14px; border-radius: 13px; font-size: 13px; flex: 1; }
+    .btn-primary-cr { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; padding: 11px 14px; border-radius: 13px; font-size: 13px; flex: 1; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 11px 14px; border-radius: 13px; font-size: 13px; flex: 1; }
   </style>
 </head>
 <body>
   <main class="app-shell">
-    <!-- Elegant Top Brand Bar -->
+    <!-- Top Brand Bar -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-emblem" aria-hidden="true">
@@ -664,19 +786,14 @@
         </div>
         <div class="brand-text">
           <h1>منصة السيد تحليل ذكي</h1>
-          <span>Greedy Cat • تحليل فوري من الصورة</span>
+          <span>Xena • تحليل فوري من الصور والسجل</span>
         </div>
       </div>
       <div class="top-actions">
         <button type="button" id="themeBtn" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">
-          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-          </svg>
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
         </button>
-        <button type="button" id="clearBtn" class="icon-btn danger hidden" title="مسح السجل" aria-label="مسح السجل">
+        <button type="button" id="clearBtn" class="icon-btn danger hidden" title="مسح سجل اللعبة الحالية" aria-label="مسح السجل">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
             <path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
@@ -685,104 +802,199 @@
       </div>
     </header>
 
-    <!-- Primary 1-Tap Upload Card -->
-    <section id="uploadZone" class="upload-card" aria-label="رفع لقطة شاشة الجولة">
-      <input type="file" id="screenshotInput" accept="image/*" class="hidden" />
-      <button type="button" id="uploadBtn" class="btn-upload">
-        <span id="uploadIconWrap" aria-hidden="true" style="display:inline-flex;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-            <circle cx="12" cy="13" r="4"/>
-          </svg>
-        </span>
-        <span id="uploadBtnText">ارفع صورة الجولة</span>
-      </button>
-      <div class="upload-hint">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    <!-- 2-Game Segmented Switcher -->
+    <nav class="mode-switcher" aria-label="اختيار اللعبة">
+      <button type="button" id="tabGC" class="mode-tab active-gc">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
         </svg>
-        <span>قراءة محلية فورية داخل جهازك — ارفع لقطة شاشة كاملة للعبة</span>
-      </div>
-    </section>
+        <span>Greedy Cat</span>
+      </button>
+      <button type="button" id="tabCR" class="mode-tab">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+          <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+        </svg>
+        <span>تحطم الصاروخ</span>
+      </button>
+    </nav>
 
-    <div id="statusMsg" class="status-banner hidden" role="status"></div>
-
-    <!-- Clean Empty-State Guide (Hidden automatically once rounds exist) -->
-    <section id="emptyGuide" class="card" aria-label="طريقة الاستخدام">
-      <div class="sec-head" style="margin-bottom:10px;">
-        <div class="sec-title">كيف تبدأ خلال ثوانٍ؟</div>
-        <span class="pill pill-gold">خطوة واحدة</span>
-      </div>
-      <div class="steps-grid">
-        <div class="step-box">
-          <span class="step-num">1</span>
-          <p>التقط لقطة لشاشة Greedy Cat</p>
+    <!-- ==================== GREEDY CAT VIEW ==================== -->
+    <div id="viewGC" style="display:flex;flex-direction:column;gap:13px;">
+      <section id="gcUploadZone" class="upload-card" aria-label="رفع صورة Greedy Cat">
+        <input type="file" id="gcInput" accept="image/*" class="hidden" />
+        <button type="button" id="gcUploadBtn" class="btn-upload">
+          <span id="gcIconWrap" aria-hidden="true" style="display:inline-flex;"></span>
+          <span id="gcUploadText">ارفع صورة Greedy Cat</span>
+        </button>
+        <div class="upload-hint">
+          <span>قراءة فورية لشريط الرموز أسفل الشاشة مع تحديث التخمين مباشرة</span>
         </div>
-        <div class="step-box">
-          <span class="step-num">2</span>
-          <p>اضغط «ارفع صورة الجولة»</p>
-        </div>
-        <div class="step-box">
-          <span class="step-num">3</span>
-          <p>استلم 3 خيارات فورية</p>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Flagship Podium Card: Next-Spin 3-Choice Estimate -->
-    <section id="predCard" class="card hidden" aria-label="تخمين الضربة القادمة">
-      <div class="sec-head">
-        <div class="sec-title">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>تخمين الضربة القادمة</span>
+      <div id="gcStatusMsg" class="status-banner hidden" role="status"></div>
+
+      <section id="gcEmptyGuide" class="card">
+        <div class="sec-head" style="margin-bottom:10px;">
+          <div class="sec-title">كيف تبدأ خلال ثوانٍ؟</div>
+          <span class="pill pill-gold">خطوة واحدة</span>
         </div>
-        <span id="roundsBadge" class="pill pill-gold">0 جولة</span>
-      </div>
-      <div id="predGrid" class="podium-grid"></div>
-      <p class="disclaimer">تخمين إحصائي تجريبي بناءً على السجل المحفوظ — لا يضمن نتيجة الجولة.</p>
-    </section>
+        <div class="steps-grid">
+          <div class="step-box"><span class="step-num">1</span><p>التقط لقطة لشاشة Greedy Cat</p></div>
+          <div class="step-box"><span class="step-num">2</span><p>اضغط «ارفع صورة Greedy Cat»</p></div>
+          <div class="step-box"><span class="step-num">3</span><p>استلم 3 خيارات فورية</p></div>
+        </div>
+      </section>
 
-    <!-- Read Strip Card (With Cropped Preview & 1-Tap Fix) -->
-    <section id="stripCard" class="card hidden" aria-label="الرموز المقروءة من الصورة">
-      <div class="sec-head">
-        <div class="sec-title">الرموز المقروءة من الصورة</div>
-        <span class="pill pill-emerald">الأحدث أولًا</span>
-      </div>
-      <div id="stripPreviewWrap" class="strip-preview-wrap hidden">
-        <img id="stripPreviewImg" alt="شريط النتائج المقصوص من الصورة" />
-      </div>
-      <div id="stripGrid" class="strip-grid"></div>
-      <p class="disclaimer" style="margin-top:11px;padding-top:9px;">انقر على أي رمز لتعديله فورًا وسيتحدّث التخمين تلقائيًا.</p>
-    </section>
+      <section id="gcPredCard" class="card hidden" aria-label="تخمين الضربة القادمة">
+        <div class="sec-head">
+          <div class="sec-title"><span class="pulse-dot" aria-hidden="true"></span><span>تخمين الضربة القادمة</span></div>
+          <span id="gcRoundsBadge" class="pill pill-gold">0 جولة</span>
+        </div>
+        <div id="gcPredGrid" class="podium-grid"></div>
+        <p class="disclaimer">تخمين إحصائي تجريبي بناءً على السجل المحفوظ — لا يضمن نتيجة الجولة.</p>
+      </section>
 
-    <!-- Compact Recent History Ribbon -->
-    <section id="historyCard" class="card hidden" style="padding:14px 16px;" aria-label="آخر الجولات المسجلة">
-      <div class="sec-head" style="margin-bottom:8px;">
-        <div class="sec-title" style="font-size:13.5px;">آخر الجولات المسجّلة</div>
-        <span id="topFreqBadge" class="pill pill-muted">الأكثر ظهورًا: —</span>
-      </div>
-      <div id="historyRibbon" class="history-ribbon"></div>
-    </section>
+      <section id="gcStripCard" class="card hidden" aria-label="الرموز المقروءة من الصورة">
+        <div class="sec-head">
+          <div class="sec-title">الرموز المقروءة من الصورة</div>
+          <span class="pill pill-emerald">الأحدث أولًا</span>
+        </div>
+        <div id="gcPreviewWrap" class="strip-preview-wrap hidden">
+          <img id="gcPreviewImg" alt="شريط نتائج Greedy Cat المقصوص" />
+        </div>
+        <div id="gcStripGrid" class="strip-grid"></div>
+        <p class="disclaimer" style="margin-top:11px;padding-top:9px;">انقر على أي رمز لتعديله فورًا وسيتحدّث التخمين تلقائيًا.</p>
+      </section>
+
+      <section id="gcHistoryCard" class="card hidden" style="padding:14px 16px;">
+        <div class="sec-head" style="margin-bottom:8px;">
+          <div class="sec-title" style="font-size:13.5px;">آخر الجولات المسجّلة</div>
+          <span id="gcTopFreqBadge" class="pill pill-muted">الأكثر ظهورًا: —</span>
+        </div>
+        <div id="gcHistoryRibbon" class="history-ribbon"></div>
+      </section>
+    </div>
+
+    <!-- ==================== CRASH ROCKET VIEW ==================== -->
+    <div id="viewCR" class="hidden" style="display:flex;flex-direction:column;gap:13px;">
+      <section id="crUploadZone" class="upload-card cr-theme" aria-label="رفع صورة تحطم الصاروخ">
+        <input type="file" id="crInput" accept="image/*" class="hidden" />
+        <button type="button" id="crUploadBtn" class="btn-upload cr-btn">
+          <span id="crIconWrap" aria-hidden="true" style="display:inline-flex;"></span>
+          <span id="crUploadText">ارفع صورة تحطم الصاروخ</span>
+        </button>
+        <div class="upload-hint">
+          <span>يقرأ شريط المضاعفات أعلى الشاشة تلقائيًا أو أدخلها يدويًا بالأسفل</span>
+        </div>
+        <div class="quick-entry">
+          <input type="text" id="crManualInput" class="quick-input" placeholder="مثال: 1.04 أو 1.19, 1.81, 2.45" inputmode="decimal" />
+          <button type="button" id="crAddManualBtn" class="btn-add-cr">+ إضافة</button>
+        </div>
+      </section>
+
+      <div id="crStatusMsg" class="status-banner hidden" role="status"></div>
+
+      <section id="crEmptyGuide" class="card">
+        <div class="sec-head" style="margin-bottom:10px;">
+          <div class="sec-title">تحليل تحطم الصاروخ</div>
+          <span class="pill pill-cyan">دقة إحصائية</span>
+        </div>
+        <div class="steps-grid">
+          <div class="step-box"><span class="step-num cyan">1</span><p>ارفع لقطة شاشة أو أضف الأرقام</p></div>
+          <div class="step-box"><span class="step-num cyan">2</span><p>تحليل الوسيط ونسب الوصول</p></div>
+          <div class="step-box"><span class="step-num cyan">3</span><p>تحديد رقم تخمين دقيق للجولة</p></div>
+        </div>
+      </section>
+
+      <!-- Single Precision Analyzed Estimate Card -->
+      <section id="crPredCard" class="card hidden" aria-label="تخمين الجولة القادمة">
+        <div class="sec-head">
+          <div class="sec-title"><span class="pulse-dot cyan" aria-hidden="true"></span><span>تخمين الجولة القادمة</span></div>
+          <span id="crRoundsBadge" class="pill pill-cyan">0 جولة</span>
+        </div>
+        <div id="crHeroEstimate" class="cr-hero-box"></div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">الوسيط (Median)</div>
+            <div id="crMedianVal" class="kpi-val">—</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">متوسط آخر 10</div>
+            <div id="crAvg10Val" class="kpi-val">—</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">أعلى مضاعف</div>
+            <div id="crMaxVal" class="kpi-val">—</div>
+          </div>
+        </div>
+        <p class="disclaimer">تخمين إحصائي تجريبي مبني على سجلك المحفوظ — نقطة التحطّم عشوائية ولا يمكن ضمان نتيجة الجولة.</p>
+      </section>
+
+      <!-- Read Multipliers from Last Screenshot -->
+      <section id="crReadCard" class="card hidden" aria-label="المضاعفات المقروءة من الصورة">
+        <div class="sec-head">
+          <div class="sec-title">المضاعفات المقروءة من الصورة</div>
+          <span class="pill pill-emerald">انقر للتعديل</span>
+        </div>
+        <div id="crPreviewWrap" class="strip-preview-wrap hidden">
+          <img id="crPreviewImg" alt="شريط مضاعفات تحطم الصاروخ المقصوص" />
+        </div>
+        <div id="crReadGrid" class="cr-read-grid"></div>
+      </section>
+
+      <!-- Survival Rate Analyzer & Visual Bar Chart -->
+      <section id="crStatsCard" class="card hidden" aria-label="نسب الوصول والمخطط">
+        <div class="sec-head">
+          <div class="sec-title">نسب الوصول لأهداف السحب التلقائي</div>
+          <span id="crStreakBadge" class="pill pill-muted">—</span>
+        </div>
+        <div id="crSurvList" class="surv-list"></div>
+        <div class="chart-box">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
+            <span>مخطط آخر 18 جولة</span>
+            <span>الخط المتقطع = 2.00x</span>
+          </div>
+          <svg id="crChartSvg" viewBox="0 0 360 110" width="100%" height="110" aria-label="مخطط المضاعفات الأخيرة"></svg>
+        </div>
+        <div id="crHistoryPills" class="cr-history-pills"></div>
+      </section>
+    </div>
   </main>
 
-  <!-- Quick Symbol Fix Modal -->
-  <div id="fixModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="تعديل الرمز">
+  <!-- GC Quick Symbol Fix Modal -->
+  <div id="gcFixModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="sec-head" style="margin-bottom:0;">
         <strong style="font-size:15px;">اختر الرمز الصحيح</strong>
-        <button type="button" id="closeFixBtn" class="btn-ghost">إغلاق</button>
+        <button type="button" id="gcCloseFixBtn" class="btn-ghost">إغلاق</button>
       </div>
-      <div id="pickerGrid" class="picker-grid"></div>
+      <div id="gcPickerGrid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- CR Quick Multiplier Edit Modal -->
+  <div id="crEditModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="sec-head" style="margin-bottom:10px;">
+        <strong style="font-size:15px;">تعديل المضاعف المقروء</strong>
+        <button type="button" id="crCloseEditBtn" class="btn-ghost">إغلاق</button>
+      </div>
+      <input type="text" id="crEditInput" class="quick-input" style="width:100%;" inputmode="decimal" placeholder="مثال: 1.81" />
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button type="button" id="crSaveEditBtn" class="btn-primary-cr">حفظ وتحديث</button>
+        <button type="button" id="crCancelEditBtn" class="btn-secondary">إلغاء</button>
+      </div>
     </div>
   </div>
 
   <!-- Confirm Clear Modal -->
-  <div id="clearModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="تأكيد مسح السجل">
+  <div id="clearModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box" style="text-align:center;">
-      <strong style="font-size:16px;">مسح السجل المحفوظ؟</strong>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">سيتم حذف جميع الجولات المحفوظة والبدء من جديد.</p>
+      <strong id="clearModalTitle" style="font-size:16px;">مسح السجل المحفوظ؟</strong>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px;">سيتم حذف سجل اللعبة الحالية فقط والبدء من جديد.</p>
       <div style="display:flex;gap:10px;margin-top:16px;">
-        <button type="button" id="confirmClearBtn" class="btn-danger">نعم، امسح السجل</button>
+        <button type="button" id="confirmClearBtn" class="btn-danger">نعم، امسح</button>
         <button type="button" id="cancelClearBtn" class="btn-secondary">إلغاء</button>
       </div>
     </div>
@@ -792,6 +1004,7 @@
     (function () {
       'use strict';
 
+      // ==================== ASSETS & CONSTANTS ====================
       const FOODS = [
         { id: 'chicken', name: 'دجاجة' },
         { id: 'fish',    name: 'سمكة' },
@@ -806,30 +1019,46 @@
       const FOOD_IDS = FOODS.map(f => f.id);
       const REAL_ICONS = {"chicken":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABgcDBAUAAv/EACsQAAEDAwMDAwUAAwAAAAAAAAECAwQABREGITESQVETImEHFDJxgRZCYv/EABkBAAIDAQAAAAAAAAAAAAAAAAEDAAIEBf/EACARAAICAgICAwAAAAAAAAAAAAECABEDMSFBBBIFcYH/2gAMAwEAAhEDEQA/AH1QnqvW0azsLMdbB6VBBfdUS2lZz7QE7qO3bA+a2dQR5s2KIcGQIoe2eexlSUeEjyfPYZpNfVs26xs/48xDkOSHA3K+9ddznBIwB45rE7Eam7x8K5WCnubkvUV6ehquL+pg3BSj1A5DYACt+kJA5znsapxfqDJgrQpi6yroFpCleuEtJb/5Oc5P62rI0fZ7tP0TPty4pRCuDzbrTyiSW1A7lKBzmq2rvpxd9Ow0y3HUS4nUASyCFDPkdv3UOXOFtdfQnQw+D8e2RkzGiDxyef2NbT2vo1xZiuy2FMRpSVdEn/RKknBSscp377g/FGQIIBByDS403pZd30vDdmtOWieyktJS0fb0g+0lHGTyaI9JLukBSrReG0qDaeqNJb/FxPdJ8EePH6qB2LUwnNyYkW/Q6hAr8jS41JYG9c3pEtZUbfBx6B6APXOT1p6uSnIFMdecmgYNPWbUsiG26Uw5aBKQ32bIPSpKfgnCv7TEAJoxasV5Xcmul/jaVjxH3obr7DklMRQYbKvRTjnpH8H9qzM1dak3qPY5AL33QLKmwkqKSrgEDgHfc8YrRjx2ZCwSsdR8K5qu3YrRZ5s66Aj7hxsuOEqwcDNNdXseuu5VSpv231IrVIlWe8MWSUplyK8hxUV/JCyEn2oVnYnHjfAolHIJHFCVqauF6lRZ1zA9NlxLzEdtRCGfbsT3Kt/1RaBkiktV8Qme1jvQjru3y31w5lufQ1IjBY6XE5SsKxtntxRhUbjSXEkKAIPY1GFwK1G4uYs+7x2vVk2xD5SenDDwLm/fHGKnbdnagkR4b1uchRComQXFjrdAGyfOCefijVy2xltlBZSEk52FdGt0eMrqaawrydzQttWZcsDzUmZbDbaUgAYHYYqVA71yUea90QOzFkz/2Q==","fish":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAHAAAAgICAwAAAAAAAAAAAAAABgcEBQACAQMI/8QALhAAAQMDAgQEBQUAAAAAAAAAAQIDBAAFEQYhEjFBUQcTYXEiMoGRoSNSYrHw/8QAFwEBAQEBAAAAAAAAAAAAAAAABAMFAP/EACURAAICAQMEAQUAAAAAAAAAAAECABEDBBMhMVFhcUESFCKB8f/aAAwDAQACEQMRAD8AfVB+otfwre8uLbW1T5SdiWxlCD2JHM/7NS9bXpUGG/Ci8RlORHnipIz5SUpOFHtk7fQ0p9KXxuc/Gg6hkLZYeICJTeApJ/ao9j36UNswRqqz56RiaVsqF7oDt1lhI1LrSbhTj7jHXhbWlofjf71kbUWs4jgWmS86OJJUlbqXQRncYNEOrbRYbFY3ZkRhm4SUEfA/LOSnqQAd/al/F1BMCuJlLDUXHEqM2MBxPUZO/Ll60VjkRgxM0E28qFFAr9A/2NaxeIkR9xMe9Mqt7p2Dqxhsn1PT+qNQQoAggg7gil4dGibbWZlluBW0+2lxDUkBaSCM4yOVW+h50qKo2K6xlRXmUFTGTlK0A7hKuuM7DoPalbpZqZa9dJmbCqto1136yRr15qBpW8SQ3+o6x5JUBuSr4Rn0GaQ9ygokBhCVqDZOAoIPCojpnrXpKfHEphbJOAvntn8UvNeWicmVAahRzIZabWSUlKcLUQOXsKjkBVhlXkr8RGFg6HAxoN89oCItVxs8BtiPdGEpkcXCHGwVkkb/ABHOBvVC7pS8sBC0suOFCFBbiVcQUD8uB9aMrlCkpXBYuaUtOhKiypCuNJHUKPQjarO2SkxGg268lTasp2Pyb7H26VoYddk3dsoKIvzMzU4Fx6bcUkuDz2Powa0NP1FZLklqK+uNHaYDjzMtWUOKzghI6Z/FOXSOo7fqyAJ0NtQUw6ULQ4N21gb4P150ttQvMpbV53lvNLGBw/MCe2N6LPB23O22zTGVsraZck+Y15gwogp3yO1dmW/yPHiR0md8gphD1YyM1FkQ2JCgp5sLI5E1MrVSO1HIjQYDeINmdfMB63NtcTXG2pC1cIwrGDn0IoatWgXnr350+YJTIQMMoSUBR6hX8QfvTZdZQ4AHEBQByMiuUoAOUpH2qO0v17lcxP3GQY9q+IKW7RkSI+HG40dlQ5KCeJQ9s8qKIENuI2Q2DvuSTkmu5KO9b1YWesN6n//Z","goat":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAABgcCBAgFA//EAC8QAAICAQIEBAUDBQAAAAAAAAECAwQRAAUGEiExE0FRYQcUIiNxMpHRUmKBobH/xAAZAQACAwEAAAAAAAAAAAAAAAACAwEEBQD/xAAmEQACAQMCBQUBAAAAAAAAAAABAgADERIEIgUhQVFhExQxMpFx/9oADAMBAAIRAxEAPwB9aHd54rrVAyU3glYNyGWSULGG8x/cR7fvqr8Qt4Naom11mkNq6CCkIJk8PscY7Z7Z/OgybabW31abPWjr2ImKw0+YPJKrsM9PJhjv6arLWVCduRH5HNp3qKDliD+y1f4s3eS54Bnt8/cCvHhMeuR3HvnUhxHu1VGnj3Myqg5nUuJcD3H8ahNtG6rREKUHkrvZP2kk+4Ic5KY9MjPfsdT2Db5d2u15PGqwNBzgV1X7kfQgK49OvXV0cSqDb6S2/kzzwakdwrNfvlOzsHxIpW70dHcwkDunMtlG+2T6MO6/7H40dAggEHIOkzv/AAVucTieJY5/AyryUsFwD/Uh0TfC/iHmduH7l1bE0UZlrkryuEB+pG9xkY9s+ms8186huuN+k2faomnUq5Zh8+fMLrtaOv8AO360CNdMRKsR1JVfpX8aRfA1rf8AcOIr1i1A7PYjNeezNJ4bxMw7pnzHoNaAlQOGVuzDGl9xVsc1fcZLdKCK0XKSGKY4POowGU+uMdNEtsucQGNiJct7Nebh2Kqu6WDZgCN8yrBXYoQRknp1x10puJN73dOObF9YJNvsKY3QqwyQB3JHQ5xo43jiaejsM1m7E8QjfwJ45E5sN5jp30sd43td33IXQghiWMRRxDpyqO2p1B28oemU5cxGBs/He3Vt+jvSQz1VmtSvPy/UPDcAAH1w3X20xI+E9sj3Ktu9BTFdSXxmnByZg36g2fIg/wCNZ0qM+4X61GspeSxKkYAHXqRrVUCCOOOMdlUL+wxpKksN0ZVAQ7J6uPPXhNDHMoEqK4HqNWdRKemmkdpVBiu424La1te7CKS0kXM1wRc2U5x1Pv2B/Gl/U4FinnvhrpjgpxxS85GOZXQsP+a0ZPH4kToy5DAjB7HQHU+H1WOzzipIy56rLOzIQP0gr5geQ1wsfsIwOR1g/wDCnhahDuFK9GfEsGj8w7E55CzYGPQ4B04I1x11x+HOHq+ymdoIIITMQWEK4zj1/jXb1NoDNef/2Q==","shrimp":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGwABAAEFAQAAAAAAAAAAAAAABgcAAgMEBQH/xAAuEAACAQMCBQMCBgMAAAAAAAABAgMEBREAIQYSEzFRB0FhIpEUFSNCcaFicrH/xAAZAQACAwEAAAAAAAAAAAAAAAACBAABAwX/xAAkEQABAwMDBQEBAAAAAAAAAAABAAIRAxIxBBNRBSEiMnEjQf/aAAwDAQACEQMRAD8AnrQ7iH1BoLfO1JbFNwql2Ji+pEPgkdzrZ44uk0cUdnt0MlRW1qnKR5ysfYkn9ue2f50FpqOop5nigSFzCem3SUGKJvfJ/eQPYbZ0k6uKZmJ+4TbdMaw9onjKyVXFvElW3MOtEM5AR1jA+2qpeKuI6ZuY9eQeGkWT+jrPPbJJJE56mCdW2BlgA5fkYx9jr2ko7JFI0F6pHgxgrV0hcJucfUM/Tom9UqO8Rb8tCB3RaLBc6+ebiu/YvUWiqJkpbzG1vmbYSOMRk/J9tNgQQCDkHcEaj2u4Em6PUtVxWqiYZEVSAwYfDjXU4GuE9K7WC5wNSzwJzwK24ZM7hW9wM7eB/Gq3i53k2PmFNgMbLHXAc5XU4nqPyyz3G4U6hanphQ4G+dlXPwM6HtSNQW5IYJWxEu2d8nuSf5J08vNJ+OttVS5A60bICewJG396M8M1UE9riZ1HWT9KRG3Kun0nP20rqWXwJT+iq7cmJKIUZudzeYU3IiRNytLISFD+B5PnWRjcrQHe4Kk1LKQHmjOQnjmHcD50r4f6cHF1ZRRorU9TB+KA9o3DcrEf7ZH20gudqpaylmjkiGHRkbA7gjB0DNNTLO2eVtV19VtSDjhFvT+8wwVNTaKiURqziSjD9mBH1Kp+D7fOmzQxSSxyOis8bcyEjdT22++oUuXUoOpa68nr0uOSRdi6ftkU+fPg6kf02vdTfeHhJXOslRTymB3Hd8dmI8ka0oVCfzdkLPWaa0b7PUpVIuRoTeeH6hLhLU0M01OZjl+moZHPkjz86catZPGmnNDsrmse5hlpRjhSyNb6masmMss8yhDLMfqxnOABsBpJqsEe2qwc9tCBHYK3OLjJKF+ofCyXelSenYQ1ULc0cpGwz3U/4n/ut/014f8AyCxsjsJJqiQySSDYMe2w8DSfphhhwCPGrwABgDAGrDBN39RGs809qey//9k=","tomato":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAHAAAAgICAwAAAAAAAAAAAAAABgcCBAADAQUI/8QALhAAAQMDAgUCBgIDAAAAAAAAAQIDBAAFEQYhEhMxQXEHURQyM2GBoSRSkbHB/8QAGAEBAQADAAAAAAAAAAAAAAAABAUCAwb/xAAnEQACAgAFBAAHAAAAAAAAAAABAgARAwQFEiITMVFxFBUhQXKSsf/aAAwDAQACEQMRAD8AfVB1/wBfRYTy4tpjruL6dlLb+kk+3F3Pj/NX9YzJymk2u0RlPypSTzFZ4UtN9MlXbP8Aw0G3S0QdOssOamly1pe2CITXC0k9klXWhnEZTxF++0UuCrryavXeVpOqdUzHBwAs5OyEuhH6SM1GPqfVUR0lZW5jqnmhf6UKrTLhGEZbditCoKnikfGOSCpwICsqwO2RtWli7xEsNIv9oXJU3lHxqJJS4pOSRkd8DasRqb3tDL+oqF+DyZeuV/kb/sN7H6iRXnER72yq3uHYPLGGyfue3+qNgQoAggg7gilLChWm+L5OmbwpyQUlRhzEE5A6ji7UW6GuEiKo2G5x1RX2UFTCVbhSAdwlXcDO3sPFZdYs3Javx2ijgBF4tdee8KVAcZOOvWllreeq9anXa+L+JbuEFB6OPEZyfAIApnLG5pL685th1rLfWD8PcCH2l9s4AUnyCP3Rs0W6Z2x2mIuJjhW8fT3O9uOl0i2CW/IC1qT8o2A/FA0t1UMrbSEuNHYoXuPx7Vfk6sW5H5fM2x70K3K481ROamtsagoqdVk9OVFK4qg/eF/pPezbdWpg4AiXBRbxj5HMZSQfvjBp1rZbccaccQlSmlcSCRuk4xt+CaQHpPBcumrYriQeVFdEhxXsEg8I8kmvQY6iquDewXOZ1cIuaPTk1jbND2rdOxr9CLMlgPJ64zhQPuk9jRHUVI9qQRJKsVNiIO7emc1h9Qt9yQW87IkoKVJ8kbGtVt9L5kl9IuFybQ3ndMdBUo+CdhT8cZQv6jYV5FY2yhHyNgeBWnpJd1KXzTNbdu+D+jtMw9PQg1EYDKM53OVKP9lHuaJUDvXAR71OtwEmsxY2Z//Z","pepper":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAABgcCBAEDBQj/xAAvEAACAQMDAgUCBQUAAAAAAAABAgMABBEFBhIhUQcTMUFhFHEiQqGxwSMyQ2KB/8QAGAEAAgMAAAAAAAAAAAAAAAAAAwUBBAf/xAAlEQACAgECBQUBAAAAAAAAAAABAgARAwQSBSExQZEVIlGhsWH/2gAMAwEAAhEDEQA/AH1QluTeq2Dtb6TbreTL/dM78YkPbPqx+3T5rq7lTUrq2Wy0opE0+RLO/wDjT4HuT+2aHJ9uaFoNtHNq3n6lcSNxjRupdsZwqDpjFUnZ7pZbxohFt4EHW1/dWqTcYdVhQjrwgXAX7kfzWyz1nc8M7Rwa5ZXsy9TCZAxOPg/xXP3juqzuNJS10fTJLGymfMsnAK0wX8gx8+tDO1rvQ7W+B13TrtZbef6iK5gJUgdPwke4qBqsgO0t9CvyEPDbblhP3f7G1oO/PNkWDXrT6Nj0+pRuUOf9vdf2+1GgIIBByD1BFAzbX0jXbQant69aDz8uGQ8o2J9QVPpXU2jNqNhIdG1eEAxpztp06pIo9Vz7EZ9O32qQ7FqYeIN8SqPaenYwhc/iNKbxM1OZt0CKCYoYgtomPy8gGds9+oFNph1NIjxdeXTt5uzAiOcrcRt88QrfqKHlvaajLgyo2rUP/YPXs0qXrxNKzLBISoz0BHaql3dS3E0k0z8pHPImqkt8GnYserEk1ouLoAHril20kzSRkxot94yvBTVp4dyyaaJCba7gaTyyegdcHI/5mnTgFgSM4OR8UgvAtJbve3nIuYrS1cu3blgCn8B1FMcQIQXM24yUbWMcfTlJuPcUH+IO0rXc9rGtzG5aI5SSI4dO+O4PajKosnajkRSjlDamjPOl54W6oNVaO3vLcWYP4ZZGw6jsV71Wg8L9bnu/Lu57aG3Gf6yvzz2wo616Ma0hMnmNCpfvjrWEsoFfmsKhu+KHsX4jD1PU1W6B/hXtKLa+lSosnnTTtykmK8eWPQAdhRyg96wkYAx+gqdEAi93Lnc3Wf/Z","carrot":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGwAAAgIDAQAAAAAAAAAAAAAABQYCBwABAwT/xAAuEAABAwMCBAQHAAMAAAAAAAABAgMEAAURBiESMUFREyJhgQcUFTJSkaFCU3H/xAAYAQADAQEAAAAAAAAAAAAAAAACBAYDAf/EACcRAAICAgECBAcAAAAAAAAAAAECAAMEERIxQQUTIXEiMlFhgbHR/9oADAMBAAIRAxEAPwC+qTtQfEGBBfXEtaDcZKdlFrdtB7Ejmf8AlevW1ykJbRZ7Yw5ImTEkqSjbgb5ElXTPL90DtugpK0J+oTRFb/0xEgexUaT80q2lXfv0jPkhl2zcfbrAkvVmpJSgoJeaGcgJWlsfyshan1O08OESHCeaVOJcH9pqm6U0zaYLku4pcLTY8y3HVEk9AAOZPakfVtws8SK0mypkQG3iUSW3EKC1J5pwT/jtg471o/iN1Y+Ljr6aEWPhuMQXXnsd+R/se7Jrll6QiHeGTDfUMpd5tq998funAEEAg5BqjLXcTNS4yhZSH3lfJso8gStWPMo9tuXrVk6RupbnybFJbWw4xlcdLgxxI68J6gZ27DbpS9WYmR6heP6h1VELsNsffrGMtoS6twIAWvAUrG5xyqVbV91B9UXk2a3hbCA7MfWGozf5LPU+gG5omYKCzdpqoLEAQDqmYLjqOJCZT4zFu4nnwPt8UjyJPqBk+9BtZ3GFcIOCyEKAwUqTuK5SpSLJa/BLyXJCypx1fVSyck0mq+o3yYpmCw4+QRxEfanP5HpUk1ludeSny9vxKfFxkprFlp0BDnw6tdunS3ITsZa3ifmW1eIQFJSoZSR6HBq5HIzLzzLzjSVOMq4m143ScY29iaVPh7phFijl4kOPupw4733zwp7JH9pwG5FVNKFEAPWT2QyNYTUNCTWnO4qqr1e5V4vDzsWJJccYKo8ZoIx4YzhS1E7AnH6q16HuWaKt9TpSo8RyUE7ZosigXpwY+kCi7ym5a2ZWUHRUm6Ol67PLdUo58KOrCU+hV19qe7JpuJbo4aSw20gbhtvlnuT1NG0NJaTwoQEgdAKlg9q5XUlQ4oNQrciy47c7mgAAABgDpU0DrWBHep1uB3i5M//Z","corn":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgFBgcGBQgHBgcJCAgJDBMMDAsLDBgREg4THBgdHRsYGxofIywlHyEqIRobJjQnKi4vMTIxHiU2OjYwOiwwMTD/2wBDAQgJCQwKDBcMDBcwIBsgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDD/wAARCAAwADADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAABQYHBAIA/8QALxAAAQMDAgUDAwMFAAAAAAAAAQIDBAAFERIhBjFBUWEHInETFIEVMqEXIzNCkf/EABoBAAIDAQEAAAAAAAAAAAAAAAMEAQIFBgD/xAAlEQACAgEDBAEFAAAAAAAAAAABAgADEQQSMQUTUXEhIjKR4fH/2gAMAwEAAhEDEQA/AL1Sdf8A1BgQnlxbWk3GQjZSmhqbQe2RzPxWzjS4SvpptFrjuSJctBKwjYNt8slXTJ2/BoFbOAZS0A3GcIyOjERGAPlRpTulWwq598Rjsh1yzY9cwNK4u4glK1JRJQM7BCktj+K4i8VcRMOZAmuE80nDv8GjV+s3DNkShl1D82c6QGo5kK1KycZJ/wBR5rDGtzqlfavuKYVq1txGXMN6OgKuZPmg6nrp0nxYF9BRAr0jT2fUrPnzuMYLDx7FkrRHu7aoLqtg44koQT5zypyBBGQcg1KpkJpD0VlCVvJkyBHfbdWVJ9wPt365Awe9MPp3dSlLlilhxp+KnU20/kLSnO6cnmB0Pb4qNP1CrWqLEXbn8Qo0j0ggtuA88/uNxSkOKUEjUcZPfFSHiiTd7NxM6wzc5jyn0/cNe/CmwVEaSORAxt4qwK/cajnHDq/6jT1oUEraZYSgqIwDpz/zehaxilJZeZZAGIBOBCsAKaddedd+8XOIU/IWMlBxgDx4FbnSlkCGF6kk5TJ6p+fNAWLsIrGiKkLbcH90Eg6SeZ81lmXdYKrba0uS0u76QgrWPnFcOaLr7PJM2C9aruB+Iz8PtfrHEbalNhTFrJBXq2cfwCk464Bz+adpFujSZkaW42PuIytTbg/cOhGexBNT703lybVeUWGU24hDza3UNupGts4yVAjmk7/BFUtO5FdtoaFpoWtR/ZlWWF23TpwbZ7VCrzwxfrjxG+64pRedWouy3f8AEUDZOMeMDFXisZtsb65eS2Ao7kdKcsqFgw0XIBGDI1C9P5rz4Em6HRndMdo6j+TyqkWDhaLbYiWWm/oN8ylJ9yj3UrmTTGGwk7IA+BXWCelUStE+0YkhQvEFs2hlm6omNNthSGvpBWPdpznGe2aKoHWvBHeu6MB5niZ//9k="};
       const ICON_TEMPLATES = {"chicken":[189,138,104,183,131,114,144,26,16,178,109,98,178,97,87,182,17,9,184,15,4,170,71,60,199,154,128,187,129,87,226,204,186,163,101,87,136,26,15,159,82,74,176,136,130,205,122,120,183,65,60,162,62,50,223,197,179,234,208,184,235,218,203,144,67,57,149,66,61,207,178,176,221,213,209,244,239,237,223,203,201,184,147,138,239,226,210,253,244,222,228,215,198,162,124,116,192,165,167,219,209,207,222,217,213,240,234,222,229,223,214,216,205,197,203,186,173,244,234,214,195,173,164,212,199,198,221,213,218,205,200,199,143,136,130,204,170,131,163,132,102,223,217,212,201,184,178,218,204,191,186,165,156,200,187,186,220,212,218,217,210,214,209,202,200,200,165,139,202,170,154,227,218,220,200,185,182,205,191,176,219,206,190,177,157,156,213,206,213,227,222,231,238,234,245,242,237,239,242,237,239,197,180,179,198,182,170,232,221,203,244,233,214,185,162,152,202,188,187,211,201,208,221,218,225,228,225,231,213,204,208,196,180,171,238,229,209,251,243,220,252,241,221,194,168,145,177,131,95,186,157,143,197,176,167,207,182,167,186,161,143,225,212,195,253,242,222,254,244,221,254,243,223,225,215,196,194,170,147,192,170,152,183,158,135,183,150,120,200,180,157,244,236,214,254,244,222,254,245,223],"fish":[128,138,140,161,125,97,182,122,78,189,123,78,186,124,81,188,128,85,200,143,105,188,128,88,167,119,83,136,119,100,156,85,56,186,132,105,207,171,142,220,188,165,191,151,131,171,102,74,166,92,59,191,145,117,198,153,117,186,130,89,157,52,10,159,79,46,206,185,171,226,214,200,156,126,114,134,62,44,150,71,41,171,128,106,242,228,212,239,219,196,174,73,19,114,69,40,66,72,88,105,113,130,100,113,136,50,63,100,47,61,93,66,71,94,130,126,134,208,198,188,182,89,28,111,89,59,71,113,121,101,126,140,100,97,127,70,86,135,50,77,129,44,76,114,56,81,95,126,126,109,182,135,105,163,111,78,141,126,93,151,148,121,179,93,48,166,137,111,119,175,169,90,172,155,90,147,137,109,140,116,217,205,187,188,123,84,181,103,51,140,131,105,172,106,55,184,125,67,128,183,155,105,208,163,98,175,161,88,153,149,246,233,215,195,166,145,189,155,132,165,149,132,154,126,84,173,135,89,120,150,144,109,169,168,105,159,161,95,129,128,252,241,221,234,223,203,231,221,201,216,187,164,204,108,43,184,88,28,134,91,71,148,148,140,159,159,147,186,179,166,255,244,222,253,244,222,253,245,222,235,217,196,186,131,99,185,142,118,190,161,146,215,207,189,222,214,193,236,226,207],"goat":[156,135,114,168,132,100,186,141,96,193,154,126,184,141,106,193,148,100,178,137,101,189,141,107,166,97,63,188,63,46,191,139,106,187,154,133,179,139,104,179,152,134,171,133,107,178,139,108,197,170,151,215,183,157,191,141,111,173,106,72,200,172,154,170,148,135,185,177,170,210,207,203,193,184,180,175,151,138,173,144,128,223,207,191,203,183,168,224,196,177,105,67,45,125,97,86,155,153,155,198,199,200,162,160,161,142,122,113,102,58,33,159,126,111,173,146,136,208,190,177,106,73,56,129,109,101,195,191,190,220,220,220,202,198,197,133,111,101,99,53,26,123,69,38,128,80,53,138,98,77,189,170,159,155,143,139,175,174,175,197,197,199,182,181,181,152,136,130,107,62,34,122,66,30,120,65,30,112,65,38,232,222,204,183,167,156,150,134,129,165,158,157,129,121,119,104,75,59,102,55,25,106,57,26,100,54,24,112,74,52,249,241,217,228,217,200,198,181,169,163,145,142,101,77,65,79,41,16,85,45,21,83,44,20,87,53,31,165,140,124,254,244,222,253,243,221,235,224,205,182,165,152,138,114,99,104,76,64,111,86,74,110,88,77,150,129,118,222,205,192,255,244,223,255,244,222,248,239,217,227,217,199,196,182,171,138,127,126,162,154,155,138,126,127,179,161,156,244,230,214],"shrimp":[149,117,88,180,127,85,199,147,108,193,142,102,185,131,94,187,129,95,186,132,91,188,125,81,180,122,75,156,117,84,185,129,95,183,132,102,199,143,109,205,142,102,199,140,105,198,147,117,217,186,166,225,198,174,207,168,139,192,139,106,196,154,128,219,152,108,245,157,100,251,159,100,248,154,94,240,149,91,210,145,106,213,181,156,248,234,213,247,231,208,211,144,100,250,156,99,244,136,76,236,122,67,226,117,66,221,110,62,236,137,86,219,139,91,219,187,167,253,244,222,243,172,123,251,165,110,229,124,75,194,112,78,196,154,131,195,152,131,193,124,91,219,120,70,197,135,104,239,221,202,235,171,129,252,190,149,235,172,136,196,155,134,227,216,196,227,217,198,212,194,174,194,121,86,221,121,74,198,128,98,212,163,131,253,210,176,252,208,173,207,155,124,240,225,205,253,243,221,246,236,216,202,162,142,214,108,64,218,96,51,193,151,124,239,180,140,251,187,145,210,146,109,237,220,202,254,245,222,253,244,221,231,217,198,186,117,92,203,74,37,215,195,177,195,148,120,199,144,113,199,163,141,246,234,217,254,245,221,254,244,222,249,239,217,214,190,172,171,88,65,239,230,211,210,201,181,204,192,173,224,215,196,251,241,218,253,245,223,254,244,223,253,245,221,241,230,210,202,179,164],"tomato":[185,125,78,187,130,88,192,141,108,198,154,129,176,151,119,178,152,118,195,151,126,190,139,104,188,129,86,183,123,79,209,173,147,206,178,157,192,174,142,163,158,108,123,134,60,120,131,59,157,148,104,194,171,142,211,180,160,202,161,134,251,240,221,192,159,139,153,113,46,138,153,45,138,138,39,137,130,35,138,129,39,151,81,35,161,115,99,236,221,206,239,220,201,197,121,86,204,134,68,203,159,103,224,122,85,218,82,45,190,87,33,194,68,28,178,71,58,231,208,195,212,173,149,214,102,56,245,155,115,252,206,186,249,153,129,241,84,57,230,52,29,214,37,19,185,37,25,197,153,139,204,156,134,213,87,40,244,125,78,246,148,116,242,117,86,233,71,41,222,42,21,207,25,12,181,32,24,189,138,125,219,189,171,187,71,39,223,73,30,229,77,39,225,65,31,217,44,18,207,26,10,189,15,5,165,45,36,209,177,163,241,228,209,187,128,111,178,42,22,198,30,10,201,26,8,194,19,5,183,12,5,158,20,14,174,111,101,237,221,204,251,241,221,225,211,193,188,143,129,162,73,62,162,44,36,158,43,33,157,66,57,182,135,123,220,207,189,250,239,220,254,244,220,248,239,218,226,217,200,206,190,174,195,168,155,190,169,156,202,188,173,226,213,198,247,238,216,253,245,222],"pepper":[186,125,77,187,133,92,195,150,116,207,172,147,166,149,115,109,95,52,123,97,74,192,156,130,188,129,86,181,123,80,217,183,156,236,215,193,232,209,192,210,177,158,125,111,58,97,93,37,170,138,122,226,206,191,233,209,186,207,168,141,253,240,223,215,184,171,204,113,103,208,83,71,186,56,34,169,58,30,192,41,28,203,85,78,236,202,188,253,241,221,239,221,204,203,106,98,236,64,59,235,35,35,238,31,26,241,35,32,238,15,12,225,15,15,195,86,77,243,225,207,222,194,181,212,73,69,241,58,55,235,21,22,242,17,14,240,11,12,234,11,13,225,8,11,198,37,35,228,196,181,215,176,164,213,52,51,238,46,46,233,16,20,238,13,15,232,12,12,222,9,14,208,6,9,191,30,28,223,188,173,219,182,168,193,39,39,219,17,20,215,10,12,217,9,12,214,9,10,196,6,10,178,4,7,160,32,29,223,194,180,235,215,196,167,65,61,178,9,12,177,5,7,176,4,6,183,5,10,161,3,7,138,3,6,149,66,63,239,222,205,247,237,218,197,164,150,156,70,66,141,18,18,138,16,15,144,12,14,129,13,14,121,38,37,188,151,140,250,238,219,254,242,222,232,222,203,204,189,173,176,133,124,178,137,127,170,121,112,169,126,117,189,167,155,226,216,196,253,242,221],"carrot":[152,117,90,180,120,78,188,125,82,189,131,90,190,133,96,189,136,97,190,148,105,163,147,77,172,151,111,147,149,120,190,139,101,207,165,135,228,198,175,239,218,197,238,219,197,227,203,182,156,143,89,120,142,20,136,144,34,162,159,58,245,231,207,253,242,220,254,244,222,250,239,216,208,176,133,206,152,84,162,115,44,87,103,4,108,130,15,158,145,85,254,244,222,255,244,221,254,244,223,231,210,181,214,164,75,252,215,114,238,156,39,164,90,9,149,126,76,187,172,142,254,245,221,255,244,221,250,240,218,210,170,116,233,167,36,246,174,42,243,139,19,212,82,7,183,110,70,224,207,191,253,245,222,253,245,222,225,204,171,217,162,44,250,177,24,241,127,8,221,87,2,191,66,9,182,119,83,238,226,205,254,245,221,243,227,206,205,155,81,244,175,26,244,133,10,216,83,2,183,63,9,173,102,67,212,192,171,248,238,218,252,243,220,213,179,132,231,161,31,238,137,12,211,85,7,181,78,32,182,134,109,210,194,176,243,233,215,253,244,221,229,208,183,211,147,61,222,123,19,190,97,39,181,124,94,198,172,154,225,214,195,245,237,213,254,244,220,254,245,220,180,138,100,189,120,47,187,132,90,199,173,152,216,204,187,235,227,204,252,241,219,255,244,221,255,244,221,255,244,223],"corn":[156,114,83,182,122,76,188,126,84,189,130,88,188,132,93,192,143,101,196,156,102,191,155,87,173,145,96,139,138,131,189,137,100,207,166,136,226,199,173,236,212,191,214,186,153,191,151,69,213,173,33,221,182,22,213,174,33,187,149,96,239,220,199,241,229,207,246,236,214,210,189,146,195,157,46,226,186,21,228,187,15,237,201,24,218,178,20,191,160,101,176,160,130,143,141,80,170,150,83,197,153,31,230,188,20,230,186,14,238,199,24,228,185,10,209,169,31,211,189,150,207,195,173,120,123,45,173,142,11,224,172,16,228,180,12,238,198,22,223,179,9,221,179,15,187,152,79,235,223,200,216,202,181,136,116,35,197,142,13,223,168,12,233,185,21,221,169,10,226,178,16,171,134,16,192,171,137,248,237,216,208,193,170,141,110,26,190,135,14,211,155,17,209,150,11,213,157,17,171,134,9,125,129,25,147,143,76,231,221,197,195,184,156,105,115,23,122,140,15,131,142,12,145,131,12,152,124,28,152,136,82,176,169,136,156,143,103,218,207,184,141,135,88,79,101,13,81,106,21,84,107,28,110,118,57,174,164,134,215,206,187,229,221,200,214,203,184,238,228,208,169,161,121,133,128,78,167,160,134,176,166,145,197,188,170,229,218,198,249,239,218,253,243,222,243,235,213,250,240,221]};
+      const DIGIT_TEMPLATES = {"0":{"v":[-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.071,-0.009,0.092,0.131,0.125,0.072,-0.037,-0.074,-0.075,-0.075,-0.026,0.105,0.131,0.094,0.102,0.134,0.071,-0.057,-0.075,-0.075,0.051,0.137,0.057,-0.059,-0.044,0.099,0.126,0.001,-0.075,-0.075,0.094,0.139,0.004,-0.074,-0.069,0.058,0.138,0.041,-0.075,-0.075,0.116,0.138,-0.014,-0.075,-0.071,0.041,0.139,0.063,-0.075,-0.075,0.124,0.136,-0.017,-0.075,-0.071,0.035,0.139,0.071,-0.075,-0.075,0.116,0.138,-0.014,-0.075,-0.071,0.041,0.139,0.062,-0.075,-0.075,0.093,0.139,0.005,-0.074,-0.069,0.06,0.138,0.037,-0.075,-0.075,0.045,0.137,0.059,-0.059,-0.042,0.101,0.124,-0.006,-0.075,-0.075,-0.032,0.099,0.131,0.094,0.104,0.134,0.063,-0.06,-0.075,-0.075,-0.072,-0.015,0.089,0.13,0.123,0.063,-0.044,-0.074,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075,-0.075],"ar":0.737},"1":{"v":[-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.064,-0.013,0.09,0.141,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,0.043,0.116,0.136,0.143,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,0.136,0.09,0.057,0.131,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,0.027,-0.042,-0.003,0.126,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.004,0.126,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.004,0.126,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.004,0.126,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.004,0.126,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.004,0.126,0.123,-0.013,-0.067,-0.067,-0.067,-0.067,-0.055,-0.055,0.004,0.127,0.124,-0.005,-0.055,-0.057,-0.067,-0.067,0.107,0.107,0.119,0.141,0.14,0.117,0.107,0.087,-0.067,-0.067,0.144,0.144,0.144,0.144,0.144,0.144,0.144,0.119,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067,-0.067],"ar":0.684},"2":{"v":[-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.062,0.012,0.103,0.136,0.133,0.092,-0.005,-0.066,-0.07,-0.07,0.007,0.124,0.134,0.098,0.105,0.139,0.109,-0.02,-0.07,-0.07,0.086,0.14,0.051,-0.056,-0.043,0.099,0.142,0.036,-0.07,-0.07,0.005,0.023,-0.035,-0.069,-0.055,0.093,0.142,0.036,-0.07,-0.07,-0.07,-0.07,-0.07,-0.065,0.011,0.129,0.123,-0.011,-0.07,-0.07,-0.07,-0.07,-0.059,0.028,0.124,0.134,0.028,-0.062,-0.07,-0.07,-0.07,-0.053,0.054,0.134,0.121,0.024,-0.063,-0.07,-0.07,-0.07,-0.054,0.045,0.135,0.107,0.006,-0.062,-0.07,-0.07,-0.07,-0.07,0.031,0.132,0.115,-0.011,-0.067,-0.07,-0.07,-0.07,-0.07,-0.07,0.128,0.144,0.127,0.089,0.087,0.087,0.087,0.042,-0.07,-0.07,0.144,0.144,0.144,0.144,0.144,0.144,0.144,0.082,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07,-0.07],"ar":0.737},"3":{"v":[-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.063,0.014,0.107,0.141,0.135,0.091,-0.009,-0.07,-0.074,-0.074,0.018,0.13,0.135,0.099,0.112,0.145,0.111,-0.025,-0.074,-0.074,0.105,0.144,0.035,-0.062,-0.039,0.11,0.146,0.027,-0.074,-0.074,0.008,0.019,-0.046,-0.072,-0.052,0.101,0.14,0.016,-0.074,-0.074,-0.074,-0.074,-0.042,0.008,0.059,0.135,0.085,-0.04,-0.074,-0.074,-0.074,-0.074,0.018,0.143,0.146,0.103,-0.008,-0.068,-0.074,-0.074,-0.074,-0.074,-0.042,0.005,0.044,0.125,0.124,0.005,-0.074,-0.074,0.011,0.014,-0.053,-0.073,-0.062,0.056,0.147,0.079,-0.074,-0.074,0.131,0.139,0.019,-0.063,-0.053,0.074,0.148,0.081,-0.074,-0.074,0.052,0.139,0.132,0.099,0.105,0.141,0.129,0.009,-0.074,-0.074,-0.053,0.032,0.113,0.142,0.139,0.103,0.012,-0.064,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074,-0.074],"ar":0.737},"4":{"v":[-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.06,-0.006,0.145,0.171,0.044,-0.061,-0.061,-0.061,-0.061,-0.061,-0.046,0.086,0.166,0.17,0.044,-0.061,-0.061,-0.061,-0.061,-0.059,0.028,0.142,0.117,0.165,0.044,-0.061,-0.061,-0.061,-0.061,-0.022,0.125,0.082,0.053,0.165,0.044,-0.061,-0.061,-0.061,-0.049,0.077,0.127,-0.021,0.04,0.165,0.044,-0.061,-0.061,-0.061,0.032,0.142,0.026,-0.059,0.04,0.165,0.044,-0.061,-0.061,-0.061,0.121,0.163,0.113,0.102,0.134,0.172,0.135,0.062,-0.061,-0.061,0.097,0.132,0.132,0.132,0.151,0.173,0.151,0.084,-0.061,-0.061,-0.047,-0.045,-0.045,-0.045,0.05,0.166,0.053,-0.049,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,0.04,0.165,0.044,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061,-0.061],"ar":0.842},"5":{"v":[-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,0.023,0.135,0.137,0.137,0.137,0.137,0.123,-0.005,-0.077,-0.077,0.034,0.137,0.112,0.082,0.08,0.08,0.07,-0.024,-0.077,-0.077,0.048,0.137,0.036,-0.072,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,0.061,0.137,0.046,0.013,0.031,0.009,-0.051,-0.075,-0.077,-0.077,0.072,0.137,0.121,0.128,0.135,0.127,0.072,-0.043,-0.077,-0.077,0.047,0.088,0.056,-0.011,0.01,0.108,0.134,0.048,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.073,0.028,0.137,0.101,-0.077,-0.077,0.002,0.011,-0.051,-0.077,-0.074,0.015,0.137,0.105,-0.077,-0.077,0.103,0.131,0.027,-0.063,-0.051,0.07,0.137,0.069,-0.077,-0.077,0.02,0.123,0.125,0.091,0.099,0.132,0.104,-0.018,-0.077,-0.077,-0.064,0.015,0.101,0.131,0.123,0.078,-0.017,-0.072,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077,-0.077],"ar":0.737},"6":{"v":[-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.077,-0.035,0.069,0.121,0.124,0.087,-0.017,-0.076,-0.078,-0.078,-0.046,0.082,0.13,0.096,0.095,0.131,0.093,-0.041,-0.078,-0.078,0.032,0.131,0.068,-0.055,-0.056,0.05,0.062,-0.026,-0.078,-0.078,0.087,0.135,-0.0,-0.064,-0.059,-0.055,-0.066,-0.075,-0.078,-0.078,0.116,0.127,0.025,0.063,0.095,0.074,-0.008,-0.072,-0.078,-0.078,0.129,0.133,0.116,0.095,0.1,0.131,0.116,-0.005,-0.078,-0.078,0.123,0.136,0.042,-0.062,-0.054,0.069,0.136,0.064,-0.078,-0.078,0.1,0.136,0.003,-0.077,-0.075,0.027,0.136,0.08,-0.078,-0.078,0.048,0.134,0.057,-0.058,-0.056,0.066,0.135,0.057,-0.078,-0.078,-0.035,0.094,0.129,0.095,0.095,0.13,0.106,-0.018,-0.078,-0.078,-0.076,-0.025,0.077,0.124,0.126,0.088,-0.009,-0.073,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078,-0.078],"ar":0.737},"7":{"v":[-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,0.151,0.175,0.175,0.175,0.175,0.175,0.175,0.096,-0.055,-0.055,0.096,0.114,0.114,0.114,0.115,0.149,0.174,0.084,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.022,0.125,0.143,0.002,-0.055,-0.055,-0.055,-0.055,-0.055,-0.042,0.07,0.167,0.057,-0.048,-0.055,-0.055,-0.055,-0.055,-0.055,0.012,0.15,0.135,-0.025,-0.055,-0.055,-0.055,-0.055,-0.055,-0.037,0.108,0.167,0.047,-0.054,-0.055,-0.055,-0.055,-0.055,-0.055,0.023,0.164,0.133,-0.024,-0.055,-0.055,-0.055,-0.055,-0.055,-0.05,0.094,0.17,0.081,-0.049,-0.055,-0.055,-0.055,-0.055,-0.055,-0.028,0.137,0.162,0.033,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.004,0.161,0.152,-0.004,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,0.005,0.171,0.149,-0.019,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055,-0.055],"ar":0.737},"8":{"v":[-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.069,0.011,0.092,0.121,0.117,0.08,-0.011,-0.078,-0.084,-0.084,0.01,0.115,0.117,0.081,0.088,0.122,0.1,-0.026,-0.084,-0.084,0.076,0.127,0.039,-0.07,-0.058,0.08,0.126,0.029,-0.084,-0.084,0.067,0.127,0.023,-0.077,-0.071,0.069,0.125,0.021,-0.084,-0.084,-0.004,0.109,0.091,0.006,0.021,0.109,0.088,-0.037,-0.084,-0.084,-0.066,0.025,0.118,0.127,0.127,0.107,-0.003,-0.075,-0.084,-0.084,0.035,0.118,0.074,0.001,0.011,0.094,0.109,0.002,-0.084,-0.084,0.116,0.123,-0.016,-0.081,-0.076,0.025,0.127,0.078,-0.084,-0.084,0.122,0.125,0.004,-0.076,-0.069,0.044,0.127,0.081,-0.084,-0.084,0.05,0.122,0.111,0.078,0.082,0.118,0.114,0.01,-0.084,-0.084,-0.057,0.026,0.098,0.122,0.119,0.087,0.006,-0.071,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084,-0.084],"ar":0.737},"9":{"v":[-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.063,0.018,0.099,0.128,0.119,0.065,-0.042,-0.078,-0.079,-0.079,0.025,0.124,0.122,0.088,0.101,0.13,0.071,-0.058,-0.079,-0.079,0.111,0.134,0.024,-0.068,-0.045,0.093,0.125,0.005,-0.079,-0.079,0.131,0.132,-0.018,-0.079,-0.073,0.054,0.134,0.049,-0.079,-0.079,0.113,0.134,0.03,-0.066,-0.047,0.085,0.134,0.072,-0.079,-0.079,0.035,0.128,0.124,0.094,0.102,0.118,0.134,0.078,-0.079,-0.079,-0.063,0.016,0.086,0.09,0.043,0.046,0.134,0.067,-0.079,-0.079,-0.073,-0.063,-0.058,-0.062,-0.063,0.051,0.134,0.039,-0.079,-0.079,0.019,0.075,0.005,-0.069,-0.032,0.103,0.119,-0.01,-0.079,-0.079,0.011,0.122,0.119,0.086,0.106,0.129,0.049,-0.066,-0.079,-0.079,-0.065,0.022,0.105,0.127,0.112,0.046,-0.056,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079,-0.079],"ar":0.737}};
 
-      const STORE_KEY = 'alsayed_gc_pro_v13';
-      const LEGACY_KEY = 'alsayed_gc_simple_v12';
+      const GC_STORE = 'alsayed_gc_pro_v13';
+      const GC_LEGACY = 'alsayed_gc_simple_v12';
+      const CR_STORE = 'alsayed_cr_pro_v14';
       const THEME_KEY = 'alsayed_gc_theme_v13';
+      const MODE_KEY = 'alsayed_mode_v14';
 
-      let state = { rounds: [], hashes: [] };
-      let lastStrip = [];
-      let lastStripPreview = '';
-      let lastAddedCount = 0;
-      let fixingIdx = -1;
-      let busy = false;
-
-      const CAMERA_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+      const CAMERA_SVG = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
       const SUN_SVG = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
       const MOON_SVG = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 
-      function loadState() {
+      let activeMode = 'gc';
+      let gcState = { rounds: [], hashes: [] };
+      let crState = { rounds: [], hashes: [] }; // rounds: array of floats (oldest -> newest)
+      let gcLastStrip = [], gcPreview = '', gcAdded = 0, gcFixIdx = -1, gcBusy = false;
+      let crLastPills = [], crPreview = '', crAdded = 0, crEditIdx = -1, crBusy = false;
+
+      // ==================== STORAGE & UTILS ====================
+      function loadAll() {
         try {
-          const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem(LEGACY_KEY);
+          const m = localStorage.getItem(MODE_KEY);
+          if (m === 'gc' || m === 'cr') activeMode = m;
+        } catch (_) {}
+        try {
+          const raw = localStorage.getItem(GC_STORE) || localStorage.getItem(GC_LEGACY);
           if (raw) {
             const p = JSON.parse(raw);
             if (p && Array.isArray(p.rounds)) {
-              state = {
-                rounds: p.rounds.filter(id => FOOD_MAP[id]),
+              gcState = { rounds: p.rounds.filter(id => FOOD_MAP[id]), hashes: Array.isArray(p.hashes) ? p.hashes : [] };
+            }
+          }
+        } catch (_) {}
+        try {
+          const raw = localStorage.getItem(CR_STORE);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.rounds)) {
+              crState = {
+                rounds: p.rounds.map(Number).filter(v => Number.isFinite(v) && v >= 1.0 && v <= 10000),
                 hashes: Array.isArray(p.hashes) ? p.hashes : []
               };
             }
@@ -837,28 +1066,23 @@
         } catch (_) {}
       }
 
-      function saveState() {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
-      }
+      function saveGC() { try { localStorage.setItem(GC_STORE, JSON.stringify(gcState)); } catch (_) {} }
+      function saveCR() { try { localStorage.setItem(CR_STORE, JSON.stringify(crState)); } catch (_) {} }
 
       function applyTheme(t) {
         let theme = t;
         if (!theme) {
           theme = 'dark';
-          try {
-            const saved = localStorage.getItem(THEME_KEY);
-            if (saved === 'light' || saved === 'dark') theme = saved;
-          } catch (_) {}
+          try { const s = localStorage.getItem(THEME_KEY); if (s === 'light' || s === 'dark') theme = s; } catch (_) {}
         }
         document.documentElement.setAttribute('data-theme', theme);
-        const icon = document.getElementById('themeIcon');
-        if (icon) icon.innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
+        document.getElementById('themeIcon').innerHTML = theme === 'dark' ? SUN_SVG : MOON_SVG;
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#070a12' : '#f4f6fb');
       }
 
-      function showMsg(text, type) {
-        const el = document.getElementById('statusMsg');
+      function setMsg(id, text, type) {
+        const el = document.getElementById(id);
         if (!text) { el.classList.add('hidden'); return; }
         el.className = 'status-banner status-' + (type || 'info');
         el.textContent = text;
@@ -879,7 +1103,33 @@
         return u.length + '_' + h1.toString(16) + '_' + h2.toString(16);
       }
 
-      // ==================== DYNAMIC STRIP SCANNER ====================
+      function loadImgFile(file) {
+        return new Promise((res, rej) => {
+          const url = URL.createObjectURL(file);
+          const im = new Image();
+          im.onload = () => { URL.revokeObjectURL(url); res(im); };
+          im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('تعذّر فتح الصورة.')); };
+          im.src = url;
+        });
+      }
+
+      // ==================== MODE SWITCHING ====================
+      function switchMode(mode) {
+        activeMode = mode;
+        try { localStorage.setItem(MODE_KEY, mode); } catch (_) {}
+        document.getElementById('viewGC').classList.toggle('hidden', mode !== 'gc');
+        document.getElementById('viewCR').classList.toggle('hidden', mode !== 'cr');
+        document.getElementById('tabGC').className = 'mode-tab' + (mode === 'gc' ? ' active-gc' : '');
+        document.getElementById('tabCR').className = 'mode-tab' + (mode === 'cr' ? ' active-cr' : '');
+        updateClearBtnVisibility();
+      }
+
+      function updateClearBtnVisibility() {
+        const has = activeMode === 'gc' ? gcState.rounds.length > 0 : crState.rounds.length > 0;
+        document.getElementById('clearBtn').classList.toggle('hidden', !has);
+      }
+
+      // ==================== GREEDY CAT ENGINE ====================
       function distVec(v1, v2, maskBottom) {
         let s = 0, w = 0;
         for (let i = 0; i < v1.length; i += 3) {
@@ -918,7 +1168,7 @@
         return whites >= 25;
       }
 
-      function scanScreenshot(img) {
+      function scanGreedyCat(img) {
         const c = document.createElement('canvas');
         const W = 443;
         const H = Math.max(80, Math.round((img.height / img.width) * W));
@@ -926,8 +1176,7 @@
         const ctx = c.getContext('2d', { willReadFrequently: true });
         ctx.drawImage(img, 0, 0, W, H);
 
-        let bestY = Math.round(H * 0.934);
-        let foundY = true;
+        let bestY = Math.round(H * 0.934), foundY = true;
         if (H < 220) {
           bestY = Math.round(H * 0.50);
         } else {
@@ -951,11 +1200,8 @@
             const valid = clusters.filter(cl => cl.length >= 4);
             const chosen = valid.length ? valid[valid.length - 1] : clusters[clusters.length - 1];
             bestY = Math.round(chosen.reduce((a, b) => a + b, 0) / chosen.length);
-          } else {
-            foundY = false;
-          }
+          } else foundY = false;
         }
-
         if (!foundY) return null;
 
         const y0 = Math.max(0, bestY - 20), bandH = Math.min(H - y0, 40);
@@ -981,9 +1227,7 @@
         }
         if (inRun && W - start >= 24 && W - start <= 54) runs.push({ cx: Math.round((start + W) / 2), w: W - start });
 
-        let centers = [364, 320, 276, 232, 188, 144, 100, 56];
-        let half = 16;
-
+        let centers = [364, 320, 276, 232, 188, 144, 100, 56], half = 16;
         if (runs.length >= 3) {
           runs.sort((a, b) => b.cx - a.cx);
           const avgHalf = Math.max(14, Math.min(22, Math.round((runs.reduce((a, r) => a + r.w, 0) / runs.length) * 0.41)));
@@ -1030,19 +1274,15 @@
 
         if (blanks >= Math.ceil(centers.length / 2) || (totalDist / centers.length) > 170) return null;
 
-        // Capture a clean visual preview of the detected strip
         const pc = document.createElement('canvas');
         const py0 = Math.max(0, bestY - half - 10);
         const ph = Math.min(H - py0, half * 2 + 20);
         pc.width = W; pc.height = Math.max(30, ph);
         pc.getContext('2d').drawImage(c, 0, py0, W, ph, 0, 0, W, pc.height);
-        const previewUrl = pc.toDataURL('image/jpeg', 0.82);
-
-        return { foods, previewUrl };
+        return { foods, previewUrl: pc.toDataURL('image/jpeg', 0.82) };
       }
 
-      // ==================== STATISTICAL TOP-3 ESTIMATE ====================
-      function computeTop3(rounds) {
+      function computeGCTop3(rounds) {
         const total = Math.max(1, rounds.length);
         const freq = Object.fromEntries(FOOD_IDS.map(id => [id, 0]));
         const trans = {};
@@ -1051,13 +1291,11 @@
           freq[rounds[i]]++;
           if (i > 0) trans[rounds[i - 1]][rounds[i]]++;
         }
-
         const rec = Object.fromEntries(FOOD_IDS.map(id => [id, 0]));
         let recTot = 0, w = 1;
         for (let i = rounds.length - 1; i >= 0 && w > 0.05; i--) {
           rec[rounds[i]] += w; recTot += w; w *= 0.90;
         }
-
         const last = rounds[rounds.length - 1];
         const tRow = last ? trans[last] : null;
         const tTot = tRow ? Object.values(tRow).reduce((a, b) => a + b, 0) : 0;
@@ -1070,244 +1308,665 @@
         }).sort((a, b) => b.score - a.score || FOOD_IDS.indexOf(a.id) - FOOD_IDS.indexOf(b.id));
 
         const maxScore = Math.max(0.001, ranked[0].score);
-        return ranked.slice(0, 3).map(x => ({
-          id: x.id,
-          rel: Math.max(38, Math.round((x.score / maxScore) * 100))
-        }));
+        return ranked.slice(0, 3).map(x => ({ id: x.id, rel: Math.max(38, Math.round((x.score / maxScore) * 100)) }));
       }
 
-      function getMostFrequent(rounds) {
-        if (!rounds.length) return null;
-        const counts = {};
-        rounds.forEach(id => { counts[id] = (counts[id] || 0) + 1; });
-        return Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-      }
-
-      // ==================== AUTO MERGE ====================
-      function mergeStripIntoState(stripNewestFirst, hash) {
-        if (state.hashes.includes(hash)) {
-          return { added: 0, duplicate: true };
-        }
+      function mergeGC(stripNewestFirst, hash) {
+        if (gcState.hashes.includes(hash)) return { added: 0, duplicate: true };
         const chrono = [...stripNewestFirst].reverse();
         let overlap = 0;
-        if (state.rounds.length > 0) {
-          const maxOv = Math.min(state.rounds.length, chrono.length);
+        if (gcState.rounds.length > 0) {
+          const maxOv = Math.min(gcState.rounds.length, chrono.length);
           for (let ov = maxOv; ov >= 2; ov--) {
             let ok = true;
             for (let j = 0; j < ov; j++) {
-              if (state.rounds[state.rounds.length - ov + j] !== chrono[j]) { ok = false; break; }
+              if (gcState.rounds[gcState.rounds.length - ov + j] !== chrono[j]) { ok = false; break; }
             }
             if (ok) { overlap = ov; break; }
           }
         }
-        const newItems = chrono.slice(overlap);
-        newItems.forEach(id => state.rounds.push(id));
-        state.hashes.push(hash);
-        if (state.rounds.length > 500) state.rounds = state.rounds.slice(-500);
-        if (state.hashes.length > 200) state.hashes = state.hashes.slice(-200);
-        saveState();
-        return { added: newItems.length, duplicate: false };
+        const added = chrono.slice(overlap);
+        added.forEach(id => gcState.rounds.push(id));
+        gcState.hashes.push(hash);
+        if (gcState.rounds.length > 500) gcState.rounds = gcState.rounds.slice(-500);
+        if (gcState.hashes.length > 200) gcState.hashes = gcState.hashes.slice(-200);
+        saveGC();
+        return { added: added.length, duplicate: false };
       }
 
-      // ==================== RENDER ====================
-      function render() {
-        const hasRounds = state.rounds.length > 0;
-        document.getElementById('emptyGuide').classList.toggle('hidden', hasRounds);
-        document.getElementById('predCard').classList.toggle('hidden', !hasRounds);
-        document.getElementById('historyCard').classList.toggle('hidden', !hasRounds);
-        document.getElementById('clearBtn').classList.toggle('hidden', !hasRounds);
+      function renderGC() {
+        const has = gcState.rounds.length > 0;
+        document.getElementById('gcEmptyGuide').classList.toggle('hidden', has);
+        document.getElementById('gcPredCard').classList.toggle('hidden', !has);
+        document.getElementById('gcHistoryCard').classList.toggle('hidden', !has);
+        if (activeMode === 'gc') updateClearBtnVisibility();
 
-        if (hasRounds) {
-          document.getElementById('roundsBadge').textContent = `${state.rounds.length} جولة محفوظة`;
-          const top3 = computeTop3(state.rounds);
-          // Podium visual order: #2 (right), #1 (center elevated), #3 (left)
-          const podiumOrder = [
+        if (has) {
+          document.getElementById('gcRoundsBadge').textContent = `${gcState.rounds.length} جولة محفوظة`;
+          const top3 = computeGCTop3(gcState.rounds);
+          const pod = [
             { item: top3[1], rank: 2, label: 'خيار 2' },
             { item: top3[0], rank: 1, label: 'الأقرب' },
             { item: top3[2], rank: 3, label: 'خيار 3' }
           ];
-          document.getElementById('predGrid').innerHTML = podiumOrder.map(p => `
+          document.getElementById('gcPredGrid').innerHTML = pod.map(p => `
             <div class="podium-card rank-${p.rank}">
               <span class="podium-badge">${p.label}</span>
-              <div class="icon-ring">
-                <img src="${REAL_ICONS[p.item.id]}" alt="${FOOD_MAP[p.item.id].name}" />
-              </div>
+              <div class="icon-ring"><img src="${REAL_ICONS[p.item.id]}" alt="${FOOD_MAP[p.item.id].name}" /></div>
               <span class="podium-name">${FOOD_MAP[p.item.id].name}</span>
-              <div class="strength-track" aria-hidden="true">
-                <div class="strength-fill" style="width:${p.item.rel}%;"></div>
-              </div>
+              <div class="strength-track"><div class="strength-fill" style="width:${p.item.rel}%;"></div></div>
             </div>
           `).join('');
 
-          // Recent History Ribbon (latest 14, newest first)
-          const recent = state.rounds.slice(-14).reverse();
-          document.getElementById('historyRibbon').innerHTML = recent.map((id, i) => `
+          const recent = gcState.rounds.slice(-14).reverse();
+          document.getElementById('gcHistoryRibbon').innerHTML = recent.map((id, i) => `
             <div class="hist-dot ${i === 0 ? 'latest' : ''}" title="${FOOD_MAP[id].name}">
               <img src="${REAL_ICONS[id]}" alt="${FOOD_MAP[id].name}" />
             </div>
           `).join('');
 
-          const mf = getMostFrequent(state.rounds);
-          document.getElementById('topFreqBadge').textContent = mf
-            ? `الأكثر ظهورًا: ${FOOD_MAP[mf[0]].name} (${mf[1]})`
-            : 'الأكثر ظهورًا: —';
+          const counts = {};
+          gcState.rounds.forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+          const mf = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+          document.getElementById('gcTopFreqBadge').textContent = mf ? `الأكثر ظهورًا: ${FOOD_MAP[mf[0]].name} (${mf[1]})` : 'الأكثر ظهورًا: —';
         }
 
-        const stripCard = document.getElementById('stripCard');
-        if (lastStrip.length > 0) {
-          stripCard.classList.remove('hidden');
-          const pw = document.getElementById('stripPreviewWrap');
-          if (lastStripPreview) {
-            document.getElementById('stripPreviewImg').src = lastStripPreview;
-            pw.classList.remove('hidden');
-          } else {
-            pw.classList.add('hidden');
-          }
-          document.getElementById('stripGrid').innerHTML = lastStrip.map((id, idx) => `
+        const sc = document.getElementById('gcStripCard');
+        if (gcLastStrip.length > 0) {
+          sc.classList.remove('hidden');
+          const pw = document.getElementById('gcPreviewWrap');
+          if (gcPreview) { document.getElementById('gcPreviewImg').src = gcPreview; pw.classList.remove('hidden'); }
+          else pw.classList.add('hidden');
+          document.getElementById('gcStripGrid').innerHTML = gcLastStrip.map((id, idx) => `
             <div class="strip-chip ${idx === 0 ? 'is-newest' : ''}" data-idx="${idx}" role="button" tabindex="0">
               <span class="chip-idx">${idx === 0 ? 'الأحدث' : '#' + (idx + 1)}</span>
               <img src="${REAL_ICONS[id]}" alt="${FOOD_MAP[id].name}" />
               <span>${FOOD_MAP[id].name}</span>
             </div>
           `).join('');
-        } else {
-          stripCard.classList.add('hidden');
-        }
+        } else sc.classList.add('hidden');
       }
 
-      // ==================== UPLOAD HANDLER ====================
-      async function handleUpload(file) {
-        if (!file || busy) return;
-        showMsg('', 'info');
+      // ==================== CRASH ROCKET OCR ENGINE ====================
+      function normDigitGray(gray, w, h, tw, th) {
+        let minX = w, maxX = -1, minY = h, maxY = -1;
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            if (gray[y * w + x] > 0.25) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX < minX || maxY < minY) return null;
+        const cw = maxX - minX + 1, ch = maxY - minY + 1;
+        const ar = cw / Math.max(1, ch);
+        const scale = Math.min((tw - 2) / cw, (th - 2) / ch);
+        const nw = Math.max(1, Math.round(cw * scale));
+        const nh = Math.max(1, Math.round(ch * scale));
+        const ox = Math.floor((tw - nw) / 2), oy = Math.floor((th - nh) / 2);
+
+        const out = new Float32Array(tw * th);
+        for (let y = 0; y < nh; y++) {
+          const sy = minY + (y + 0.5) * (ch / nh) - 0.5;
+          const y0 = Math.max(minY, Math.min(maxY, Math.floor(sy)));
+          const y1 = Math.max(minY, Math.min(maxY, y0 + 1));
+          const fy = sy - y0;
+          for (let x = 0; x < nw; x++) {
+            const sx = minX + (x + 0.5) * (cw / nw) - 0.5;
+            const x0 = Math.max(minX, Math.min(maxX, Math.floor(sx)));
+            const x1 = Math.max(minX, Math.min(maxX, x0 + 1));
+            const fx = sx - x0;
+            const v00 = gray[y0 * w + x0], v10 = gray[y0 * w + x1];
+            const v01 = gray[y1 * w + x0], v11 = gray[y1 * w + x1];
+            const val = (v00 * (1 - fx) + v10 * fx) * (1 - fy) + (v01 * (1 - fx) + v11 * fx) * fy;
+            out[(oy + y) * tw + (ox + x)] = val;
+          }
+        }
+        let mean = 0;
+        for (let i = 0; i < out.length; i++) mean += out[i];
+        mean /= out.length;
+        let sq = 0;
+        for (let i = 0; i < out.length; i++) { out[i] -= mean; sq += out[i] * out[i]; }
+        const norm = Math.sqrt(sq);
+        if (norm > 1e-6) for (let i = 0; i < out.length; i++) out[i] /= norm;
+        return { v: out, ar };
+      }
+
+      function readPillNumber(ctx, x0, y0, pw, ph) {
+        const d = ctx.getImageData(x0, y0, pw, ph).data;
+        const lum = new Float32Array(pw * ph);
+        const sortedLum = [];
+        for (let i = 0; i < pw * ph; i++) {
+          const l = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2];
+          lum[i] = l;
+          sortedLum.push(l);
+        }
+        sortedLum.sort((a, b) => a - b);
+        const bg = sortedLum[Math.floor(sortedLum.length * 0.25)];
+        const mx = Math.max(bg + 60, sortedLum[sortedLum.length - 1]);
+        const gray = new Float32Array(pw * ph);
+        for (let i = 0; i < lum.length; i++) {
+          gray[i] = Math.max(0, Math.min(1, (lum[i] - (bg + 25)) / Math.max(1, mx - (bg + 25))));
+        }
+
+        // Column projection
+        const segs = [];
+        let inS = false, st = 0;
+        for (let x = 0; x < pw; x++) {
+          let cmax = 0;
+          for (let y = 0; y < ph; y++) if (gray[y * pw + x] > cmax) cmax = gray[y * pw + x];
+          if (cmax > 0.42 && !inS) { inS = true; st = x; }
+          else if (cmax <= 0.42 && inS) { segs.push([st, x]); inS = false; }
+        }
+        if (inS) segs.push([st, pw]);
+
+        // Split wide merged digits
+        const finalSegs = [];
+        for (const [sx0, sx1] of segs) {
+          const sw = sx1 - sx0;
+          if (sw >= 10) {
+            const m0 = Math.max(2, Math.floor(sw / 4)), m1 = Math.min(sw - 2, Math.floor((3 * sw) / 4));
+            let bestX = sx0 + m0, minSum = 1e9;
+            for (let x = sx0 + m0; x < sx0 + m1; x++) {
+              let cs = 0;
+              for (let y = 0; y < ph; y++) cs += gray[y * pw + x];
+              if (cs < minSum) { minSum = cs; bestX = x; }
+            }
+            finalSegs.push([sx0, bestX]);
+            finalSegs.push([bestX, sx1]);
+          } else finalSegs.push([sx0, sx1]);
+        }
+
+        let out = '';
+        for (const [sx0, sx1] of finalSegs) {
+          const sw = sx1 - sx0;
+          if (sw <= 0) continue;
+          const sub = new Float32Array(sw * ph);
+          let minY = ph, maxY = -1, minX = sw, maxX = -1;
+          for (let y = 0; y < ph; y++) {
+            for (let x = 0; x < sw; x++) {
+              const val = gray[y * pw + (sx0 + x)];
+              sub[y * sw + x] = val;
+              if (val > 0.42) {
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+              }
+            }
+          }
+          if (maxY < minY) continue;
+          const ch = maxY - minY + 1, cw = maxX - minX + 1;
+          if (ch <= 3 && cw <= 3 && minY >= Math.floor(ph * 0.5)) {
+            out += '.';
+          } else if (ch >= 6) {
+            const g = normDigitGray(sub, sw, ph, 10, 14);
+            if (!g) continue;
+            let bestD = '0', bestS = -1e9;
+            for (const d of '0123456789') {
+              const t = DIGIT_TEMPLATES[d];
+              let dot = 0;
+              for (let k = 0; k < 140; k++) dot += g.v[k] * t.v[k];
+              const sc = dot - 0.45 * Math.abs(g.ar - t.ar);
+              if (sc > bestS) { bestS = sc; bestD = d; }
+            }
+            out += bestD;
+          }
+        }
+        const val = parseFloat(out);
+        if (!Number.isFinite(val) || val < 1.0 || val > 5000) return null;
+        return Math.round(val * 100) / 100;
+      }
+
+      function scanCrashRocket(img) {
+        const c = document.createElement('canvas');
+        const W = 443;
+        const H = Math.max(120, Math.round((img.height / img.width) * W));
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, W, H);
+
+        // Locate pill bar vertically in upper-middle band (0.24H .. 0.37H)
+        const yMin = Math.floor(H * 0.24), yMax = Math.min(H - 20, Math.floor(H * 0.37));
+        const xMin = 155, xMax = 335;
+        let bestY = Math.round(H * 0.298), bestScore = -1;
+
+        for (let y = yMin; y <= yMax; y += 2) {
+          const row = ctx.getImageData(xMin, y, xMax - xMin, 1).data;
+          let brightPill = 0, whiteText = 0;
+          for (let i = 0; i < row.length; i += 4) {
+            const r = row[i], g = row[i+1], b = row[i+2];
+            if ((b > 145 && g > 85) || (r > 155 && b > 140) || (r > 170 && g > 120 && b < 110)) brightPill++;
+            if (r > 180 && g > 195 && b > 205) whiteText++;
+          }
+          const score = brightPill + whiteText * 4;
+          if (brightPill >= 45 && whiteText >= 4 && score > bestScore) {
+            bestScore = score; bestY = y;
+          }
+        }
+
+        // Detect pill horizontal runs along bestY
+        const row = ctx.getImageData(xMin, bestY, xMax - xMin, 1).data;
+        const runs = [];
+        let inR = false, st = 0;
+        for (let x = 0; x < xMax - xMin; x++) {
+          const r = row[x*4], g = row[x*4+1], b = row[x*4+2];
+          const isPill = b > 140 || r > 140 || g > 140;
+          if (isPill && !inR) { inR = true; st = x; }
+          else if (!isPill && inR) {
+            if (x - st >= 28 && x - st <= 64) runs.push([xMin + st, xMin + x]);
+            inR = false;
+          }
+        }
+        if (inR && (xMax - xMin) - st >= 28 && (xMax - xMin) - st <= 64) runs.push([xMin + st, xMax]);
+
+        const pills = runs.length >= 2 ? runs.slice(0, 4) : [[169, 214], [216, 262], [263, 309]];
+        const vals = [];
+        for (const [px0, px1] of pills) {
+          const v = readPillNumber(ctx, px0 + 3, Math.max(0, bestY - 8), Math.max(10, (px1 - px0) - 6), 14);
+          if (v !== null) vals.push(v);
+        }
+        if (vals.length === 0) return null;
+
+        const pc = document.createElement('canvas');
+        const py0 = Math.max(0, bestY - 16);
+        const ph = Math.min(H - py0, 34);
+        pc.width = xMax - xMin + 10; pc.height = Math.max(24, ph);
+        pc.getContext('2d').drawImage(c, xMin - 5, py0, pc.width, ph, 0, 0, pc.width, pc.height);
+        return { values: vals, previewUrl: pc.toDataURL('image/jpeg', 0.85) };
+      }
+
+      // ==================== CRASH ROCKET ANALYTICS ====================
+      function tierClass(v) {
+        if (v < 1.5) return 'tier-low';
+        if (v < 2.0) return 'tier-mid';
+        if (v < 5.0) return 'tier-high';
+        return 'tier-mega';
+      }
+
+      function computeCRStats(rounds) {
+        const n = rounds.length;
+        const sorted = [...rounds].sort((a, b) => a - b);
+        const median = n % 2 === 1 ? sorted[Math.floor(n / 2)] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+        const maxVal = sorted[n - 1] || 1.0;
+        const last10 = rounds.slice(-10);
+        const avg10 = last10.reduce((a, b) => a + b, 0) / Math.max(1, last10.length);
+
+        let lowStreak = 0;
+        for (let i = n - 1; i >= 0; i--) {
+          if (rounds[i] < 1.5) lowStreak++;
+          else break;
+        }
+        let highStreak = 0;
+        for (let i = n - 1; i >= 0; i--) {
+          if (rounds[i] >= 2.0) highStreak++;
+          else break;
+        }
+
+        const hitRate = (t) => rounds.filter(v => v >= t).length / Math.max(1, n);
+
+        // Precision continuous estimate (e.g. 2.40x) combining log-space exponential recency, median, and capped recent trend
+        let logSum = 0, wSum = 0, w = 1.0;
+        for (let i = n - 1; i >= 0 && w > 0.04; i--) {
+          const capped = Math.min(rounds[i], 12.0);
+          logSum += w * Math.log(capped);
+          wSum += w;
+          w *= 0.86;
+        }
+        const geoRec = Math.exp(logSum / Math.max(1e-6, wSum));
+        const p60 = sorted[Math.min(n - 1, Math.floor(n * 0.60))] || median;
+        // Blend geometric recency + global median + 60th percentile, plus slight mean-reversion adjustment on low streaks
+        let est = 0.45 * geoRec + 0.35 * median + 0.20 * Math.min(p60, 6.0);
+        if (lowStreak >= 2) est *= (1 + Math.min(0.22, lowStreak * 0.06));
+        else if (highStreak >= 3) est *= 0.90;
+        est = Math.round(Math.max(1.18, Math.min(8.50, est)) * 100) / 100;
+        const estHitPct = Math.round(hitRate(est) * 100);
+
+        let momentum = 'وتيرة متوازنة';
+        if (lowStreak >= 3) momentum = `ضغط منخفض (${lowStreak} جولات)`;
+        else if (highStreak >= 2) momentum = `صعود متتابع (${highStreak} جولات)`;
+        else if (avg10 < 1.7) momentum = 'تذبذب حذر';
+
+        return {
+          n, median, avg10, maxVal, lowStreak, highStreak, momentum,
+          est, estHitPct,
+          benchmarks: [1.5, 2.0, 3.0, 5.0].map(t => ({
+            t,
+            hits: rounds.filter(v => v >= t).length,
+            pct: Math.round(hitRate(t) * 100)
+          }))
+        };
+      }
+
+      function mergeCR(vals, hash) {
+        if (hash && crState.hashes.includes(hash)) return { added: 0, duplicate: true };
+        let overlap = 0;
+        if (crState.rounds.length > 0 && vals.length >= 2) {
+          const maxOv = Math.min(crState.rounds.length, vals.length);
+          for (let ov = maxOv; ov >= 2; ov--) {
+            let ok = true;
+            for (let j = 0; j < ov; j++) {
+              if (Math.abs(crState.rounds[crState.rounds.length - ov + j] - vals[j]) > 0.015) { ok = false; break; }
+            }
+            if (ok) { overlap = ov; break; }
+          }
+        }
+        const added = vals.slice(overlap);
+        added.forEach(v => crState.rounds.push(v));
+        if (hash) crState.hashes.push(hash);
+        if (crState.rounds.length > 500) crState.rounds = crState.rounds.slice(-500);
+        if (crState.hashes.length > 200) crState.hashes = crState.hashes.slice(-200);
+        saveCR();
+        return { added: added.length, duplicate: false };
+      }
+
+      function renderCRChart(rounds) {
+        const svg = document.getElementById('crChartSvg');
+        const recent = rounds.slice(-18);
+        if (!recent.length) { svg.innerHTML = ''; return; }
+        const W = 360, H = 104, pad = 6;
+        const cap = Math.max(4, Math.min(10, Math.max(...recent)));
+        const barW = (W - pad * 2) / recent.length;
+        const y2x = H - Math.min(H - 10, (2.0 / cap) * (H - 14));
+
+        let html = `<line x1="${pad}" y1="${y2x.toFixed(1)}" x2="${W - pad}" y2="${y2x.toFixed(1)}" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 3" stroke-width="1"/>`;
+        recent.forEach((v, i) => {
+          const bh = Math.max(8, Math.min(H - 14, (Math.min(v, cap) / cap) * (H - 14)));
+          const x = pad + i * barW + 2;
+          const y = H - bh;
+          const color = v < 1.5 ? '#f43f5e' : v < 2.0 ? '#38bdf8' : v < 5.0 ? '#10b981' : '#f59e0b';
+          html += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4, barW - 4).toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${color}" opacity="0.9"><title>${v.toFixed(2)}x</title></rect>`;
+        });
+        svg.innerHTML = html;
+      }
+
+      function renderCR() {
+        const has = crState.rounds.length > 0;
+        document.getElementById('crEmptyGuide').classList.toggle('hidden', has);
+        document.getElementById('crPredCard').classList.toggle('hidden', !has);
+        document.getElementById('crStatsCard').classList.toggle('hidden', !has);
+        if (activeMode === 'cr') updateClearBtnVisibility();
+
+        if (has) {
+          const st = computeCRStats(crState.rounds);
+          document.getElementById('crRoundsBadge').textContent = `${st.n} جولة محفوظة`;
+          document.getElementById('crMedianVal').textContent = st.median.toFixed(2) + 'x';
+          document.getElementById('crAvg10Val').textContent = st.avg10.toFixed(2) + 'x';
+          document.getElementById('crMaxVal').textContent = st.maxVal.toFixed(2) + 'x';
+
+          document.getElementById('crHeroEstimate').innerHTML = `
+            <span class="cr-hero-label">الرقم المقترح للجولة القادمة</span>
+            <div class="cr-hero-num">${st.est.toFixed(2)}x</div>
+            <div class="cr-hero-meta">
+              <span class="pill pill-emerald">نسبة الوصول بالسجل: ${st.estHitPct}%</span>
+              <span class="pill pill-muted">${st.momentum}</span>
+            </div>
+          `;
+
+          const sb = document.getElementById('crStreakBadge');
+          if (st.lowStreak >= 2) {
+            sb.className = 'pill pill-red';
+            sb.textContent = `تحطّم مبكر متتالي: ${st.lowStreak}`;
+          } else if (st.highStreak >= 2) {
+            sb.className = 'pill pill-emerald';
+            sb.textContent = `صعود ≥ 2x متتالي: ${st.highStreak}`;
+          } else {
+            sb.className = 'pill pill-muted';
+            sb.textContent = `آخر جولة: ${crState.rounds[st.n - 1].toFixed(2)}x`;
+          }
+
+          const colors = ['#10b981', '#38bdf8', '#f59e0b', '#a855f7'];
+          document.getElementById('crSurvList').innerHTML = st.benchmarks.map((b, i) => `
+            <div class="surv-row">
+              <div class="surv-top">
+                <span>هدف ${b.t.toFixed(2)}x</span>
+                <span style="color:var(--muted);">${b.hits} / ${st.n} (${b.pct}%)</span>
+              </div>
+              <div class="surv-track"><div class="surv-bar" style="width:${b.pct}%;background:${colors[i]};"></div></div>
+            </div>
+          `).join('');
+
+          renderCRChart(crState.rounds);
+
+          document.getElementById('crHistoryPills').innerHTML = crState.rounds.slice(-14).reverse().map(v => `
+            <span class="cr-hist-tag ${tierClass(v)}">${v.toFixed(2)}x</span>
+          `).join('');
+        }
+
+        const rc = document.getElementById('crReadCard');
+        if (crLastPills.length > 0) {
+          rc.classList.remove('hidden');
+          const pw = document.getElementById('crPreviewWrap');
+          if (crPreview) { document.getElementById('crPreviewImg').src = crPreview; pw.classList.remove('hidden'); }
+          else pw.classList.add('hidden');
+          document.getElementById('crReadGrid').innerHTML = crLastPills.map((v, idx) => `
+            <div class="cr-pill-chip" data-cr-idx="${idx}" role="button" tabindex="0">
+              <strong class="${tierClass(v)}">${v.toFixed(2)}x</strong>
+              <span>خانة ${idx + 1} • تعديل</span>
+            </div>
+          `).join('');
+        } else rc.classList.add('hidden');
+      }
+
+      // ==================== HANDLERS ====================
+      async function handleGCUpload(file) {
+        if (!file || gcBusy) return;
+        setMsg('gcStatusMsg', '', 'info');
         const typeOk = !file.type || file.type.startsWith('image/');
         const extOk = !file.name || /\.(png|jpe?g|webp|bmp|gif|heic|heif|avif)$/i.test(file.name);
-        if (!typeOk && !extOk) { showMsg('الملف المختار ليس صورة مدعومة.', 'err'); return; }
+        if (!typeOk && !extOk) { setMsg('gcStatusMsg', 'الملف المختار ليس صورة مدعومة.', 'err'); return; }
 
-        busy = true;
-        document.getElementById('uploadBtn').disabled = true;
-        document.getElementById('uploadIconWrap').innerHTML = '<span class="spinner"></span>';
-        document.getElementById('uploadBtnText').textContent = 'جاري تحليل الصورة...';
-
+        gcBusy = true;
+        document.getElementById('gcUploadBtn').disabled = true;
+        document.getElementById('gcIconWrap').innerHTML = '<span class="spinner"></span>';
+        document.getElementById('gcUploadText').textContent = 'جاري تحليل الصورة...';
         try {
           const buf = await file.arrayBuffer();
           const hash = await sha256Hex(buf);
-          const url = URL.createObjectURL(file);
-          const img = await new Promise((res, rej) => {
-            const im = new Image();
-            im.onload = () => { URL.revokeObjectURL(url); res(im); };
-            im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('تعذّر فتح الصورة.')); };
-            im.src = url;
-          });
-
-          const scan = scanScreenshot(img);
+          const img = await loadImgFile(file);
+          const scan = scanGreedyCat(img);
           if (!scan) {
-            showMsg('لم يتم العثور على شريط النتائج — ارفع لقطة كاملة وواضحة لشاشة اللعبة.', 'err');
+            setMsg('gcStatusMsg', 'لم يتم العثور على شريط Greedy Cat — تأكد من اختيار لقطة كاملة للعبة.', 'err');
             return;
           }
-
-          lastStrip = scan.foods;
-          lastStripPreview = scan.previewUrl;
-          const m = mergeStripIntoState(scan.foods, hash);
-          lastAddedCount = m.added;
-
-          if (m.duplicate) {
-            showMsg('هذه اللقطة محفوظة مسبقًا — تم عرض التخمين من السجل الحالي.', 'warn');
-          } else if (m.added === 0) {
-            showMsg('جميع رموز هذه اللقطة مسجّلة مسبقًا في السجل.', 'warn');
-          } else {
-            showMsg(`تمت قراءة الصورة بنجاح وإضافة ${m.added} جولات جديدة.`, 'info');
-          }
-          render();
+          gcLastStrip = scan.foods;
+          gcPreview = scan.previewUrl;
+          const m = mergeGC(scan.foods, hash);
+          gcAdded = m.added;
+          if (m.duplicate) setMsg('gcStatusMsg', 'هذه اللقطة محفوظة مسبقًا — تم عرض التخمين من السجل الحالي.', 'warn');
+          else if (m.added === 0) setMsg('gcStatusMsg', 'جميع رموز هذه اللقطة مسجّلة مسبقًا.', 'warn');
+          else setMsg('gcStatusMsg', `تمت قراءة الصورة وإضافة ${m.added} جولات جديدة بنجاح.`, 'info');
+          renderGC();
         } catch (err) {
-          showMsg(err.message || 'حدث خطأ أثناء قراءة الصورة.', 'err');
+          setMsg('gcStatusMsg', err.message || 'حدث خطأ أثناء قراءة الصورة.', 'err');
         } finally {
-          busy = false;
-          document.getElementById('uploadBtn').disabled = false;
-          document.getElementById('uploadIconWrap').innerHTML = CAMERA_SVG;
-          document.getElementById('uploadBtnText').textContent = 'ارفع صورة الجولة';
-          document.getElementById('screenshotInput').value = '';
+          gcBusy = false;
+          document.getElementById('gcUploadBtn').disabled = false;
+          document.getElementById('gcIconWrap').innerHTML = CAMERA_SVG;
+          document.getElementById('gcUploadText').textContent = 'ارفع صورة Greedy Cat';
+          document.getElementById('gcInput').value = '';
         }
       }
 
-      function openFixModal(idx) {
-        fixingIdx = idx;
-        document.getElementById('pickerGrid').innerHTML = FOODS.map(f => `
-          <button type="button" class="picker-btn" data-food="${f.id}">
-            <img src="${REAL_ICONS[f.id]}" alt="${f.name}" />
-            <span>${f.name}</span>
-          </button>
-        `).join('');
-        document.getElementById('fixModal').classList.remove('hidden');
+      async function handleCRUpload(file) {
+        if (!file || crBusy) return;
+        setMsg('crStatusMsg', '', 'info');
+        const typeOk = !file.type || file.type.startsWith('image/');
+        const extOk = !file.name || /\.(png|jpe?g|webp|bmp|gif|heic|heif|avif)$/i.test(file.name);
+        if (!typeOk && !extOk) { setMsg('crStatusMsg', 'الملف المختار ليس صورة مدعومة.', 'err'); return; }
+
+        crBusy = true;
+        document.getElementById('crUploadBtn').disabled = true;
+        document.getElementById('crIconWrap').innerHTML = '<span class="spinner"></span>';
+        document.getElementById('crUploadText').textContent = 'جاري قراءة المضاعفات...';
+        try {
+          const buf = await file.arrayBuffer();
+          const hash = await sha256Hex(buf);
+          const img = await loadImgFile(file);
+          const scan = scanCrashRocket(img);
+          if (!scan) {
+            setMsg('crStatusMsg', 'لم يتم التعرف على شريط المضاعفات — ارفع لقطة كاملة أو أدخل الأرقام يدويًا بالأسفل.', 'err');
+            return;
+          }
+          crLastPills = scan.values;
+          crPreview = scan.previewUrl;
+          const m = mergeCR(scan.values, hash);
+          crAdded = m.added;
+          if (m.duplicate) setMsg('crStatusMsg', 'هذه اللقطة محفوظة مسبقًا — تم تحديث العرض من سجلك الحالي.', 'warn');
+          else if (m.added === 0) setMsg('crStatusMsg', 'هذه المضاعفات مسجّلة مسبقًا في السجل.', 'warn');
+          else setMsg('crStatusMsg', `تمت قراءة ${scan.values.length} مضاعفات وإضافة ${m.added} جولات جديدة.`, 'info');
+          renderCR();
+        } catch (err) {
+          setMsg('crStatusMsg', err.message || 'حدث خطأ أثناء قراءة الصورة.', 'err');
+        } finally {
+          crBusy = false;
+          document.getElementById('crUploadBtn').disabled = false;
+          document.getElementById('crIconWrap').innerHTML = CAMERA_SVG;
+          document.getElementById('crUploadText').textContent = 'ارفع صورة تحطم الصاروخ';
+          document.getElementById('crInput').value = '';
+        }
+      }
+
+      function handleCRManualAdd() {
+        const inp = document.getElementById('crManualInput');
+        const raw = (inp.value || '').replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]).replace(/،/g, ',');
+        const nums = raw.split(/[\s,;xX]+/).map(s => parseFloat(s)).filter(v => Number.isFinite(v) && v >= 1.0 && v <= 5000);
+        if (!nums.length) {
+          setMsg('crStatusMsg', 'أدخل رقمًا صحيحًا مثل 1.45 أو عدة أرقام مفصولة بمسافة.', 'err');
+          return;
+        }
+        nums.forEach(v => crState.rounds.push(Math.round(v * 100) / 100));
+        if (crState.rounds.length > 500) crState.rounds = crState.rounds.slice(-500);
+        saveCR();
+        inp.value = '';
+        setMsg('crStatusMsg', `تمت إضافة ${nums.length} جولات يدويًا وتحديث التحليل فورًا.`, 'info');
+        renderCR();
+      }
+
+      function bindDrop(zoneId, handler) {
+        const z = document.getElementById(zoneId);
+        ['dragenter', 'dragover'].forEach(ev => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.add('dragover'); }));
+        ['dragleave', 'drop'].forEach(ev => z.addEventListener(ev, (e) => { e.preventDefault(); z.classList.remove('dragover'); }));
+        z.addEventListener('drop', (e) => {
+          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (f) handler(f);
+        });
       }
 
       function init() {
+        document.getElementById('gcIconWrap').innerHTML = CAMERA_SVG;
+        document.getElementById('crIconWrap').innerHTML = CAMERA_SVG;
         applyTheme();
-        loadState();
-        render();
+        loadAll();
+        renderGC();
+        renderCR();
+        switchMode(activeMode);
 
-        const uploadZone = document.getElementById('uploadZone');
-        const input = document.getElementById('screenshotInput');
+        document.getElementById('tabGC').addEventListener('click', () => switchMode('gc'));
+        document.getElementById('tabCR').addEventListener('click', () => switchMode('cr'));
 
-        document.getElementById('uploadBtn').addEventListener('click', () => {
-          if (!busy) input.click();
-        });
-        input.addEventListener('change', (e) => handleUpload(e.target.files[0]));
+        // Uploads
+        document.getElementById('gcUploadBtn').addEventListener('click', () => { if (!gcBusy) document.getElementById('gcInput').click(); });
+        document.getElementById('gcInput').addEventListener('change', (e) => handleGCUpload(e.target.files[0]));
+        bindDrop('gcUploadZone', handleGCUpload);
 
-        // Drag & drop support
-        ['dragenter', 'dragover'].forEach(ev => uploadZone.addEventListener(ev, (e) => {
-          e.preventDefault(); uploadZone.classList.add('dragover');
-        }));
-        ['dragleave', 'drop'].forEach(ev => uploadZone.addEventListener(ev, (e) => {
-          e.preventDefault(); uploadZone.classList.remove('dragover');
-        }));
-        uploadZone.addEventListener('drop', (e) => {
-          const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-          if (f) handleUpload(f);
-        });
+        document.getElementById('crUploadBtn').addEventListener('click', () => { if (!crBusy) document.getElementById('crInput').click(); });
+        document.getElementById('crInput').addEventListener('change', (e) => handleCRUpload(e.target.files[0]));
+        bindDrop('crUploadZone', handleCRUpload);
 
-        document.getElementById('stripGrid').addEventListener('click', (e) => {
+        // CR Manual add
+        document.getElementById('crAddManualBtn').addEventListener('click', handleCRManualAdd);
+        document.getElementById('crManualInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleCRManualAdd(); });
+
+        // GC Fix Modal
+        document.getElementById('gcStripGrid').addEventListener('click', (e) => {
           const item = e.target.closest('[data-idx]');
-          if (item) openFixModal(Number(item.dataset.idx));
+          if (!item) return;
+          gcFixIdx = Number(item.dataset.idx);
+          document.getElementById('gcPickerGrid').innerHTML = FOODS.map(f => `
+            <button type="button" class="picker-btn" data-food="${f.id}">
+              <img src="${REAL_ICONS[f.id]}" alt="${f.name}" />
+              <span>${f.name}</span>
+            </button>
+          `).join('');
+          document.getElementById('gcFixModal').classList.remove('hidden');
         });
-
-        document.getElementById('pickerGrid').addEventListener('click', (e) => {
+        document.getElementById('gcPickerGrid').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-food]');
-          if (!btn || fixingIdx < 0) return;
+          if (!btn || gcFixIdx < 0) return;
           const newId = btn.dataset.food;
-          lastStrip[fixingIdx] = newId;
-          if (fixingIdx < lastAddedCount) {
-            const statePos = state.rounds.length - 1 - fixingIdx;
-            if (statePos >= 0) { state.rounds[statePos] = newId; saveState(); }
+          gcLastStrip[gcFixIdx] = newId;
+          if (gcFixIdx < gcAdded) {
+            const pos = gcState.rounds.length - 1 - gcFixIdx;
+            if (pos >= 0) { gcState.rounds[pos] = newId; saveGC(); }
           }
-          document.getElementById('fixModal').classList.add('hidden');
-          render();
+          document.getElementById('gcFixModal').classList.add('hidden');
+          renderGC();
         });
+        document.getElementById('gcCloseFixBtn').addEventListener('click', () => document.getElementById('gcFixModal').classList.add('hidden'));
+        document.getElementById('gcFixModal').addEventListener('click', (e) => { if (e.target.id === 'gcFixModal') e.currentTarget.classList.add('hidden'); });
 
-        document.getElementById('closeFixBtn').addEventListener('click', () => document.getElementById('fixModal').classList.add('hidden'));
-        document.getElementById('fixModal').addEventListener('click', (e) => {
-          if (e.target.id === 'fixModal') document.getElementById('fixModal').classList.add('hidden');
+        // CR Edit Modal
+        document.getElementById('crReadGrid').addEventListener('click', (e) => {
+          const item = e.target.closest('[data-cr-idx]');
+          if (!item) return;
+          crEditIdx = Number(item.dataset.crIdx);
+          document.getElementById('crEditInput').value = crLastPills[crEditIdx].toFixed(2);
+          document.getElementById('crEditModal').classList.remove('hidden');
+          document.getElementById('crEditInput').focus();
         });
+        document.getElementById('crSaveEditBtn').addEventListener('click', () => {
+          if (crEditIdx < 0) return;
+          const raw = (document.getElementById('crEditInput').value || '').replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+          const v = parseFloat(raw);
+          if (!Number.isFinite(v) || v < 1.0 || v > 5000) return;
+          const rounded = Math.round(v * 100) / 100;
+          const old = crLastPills[crEditIdx];
+          crLastPills[crEditIdx] = rounded;
+          // Update matching tail entry if recently added
+          const offsetFromEnd = crLastPills.length - 1 - crEditIdx;
+          if (offsetFromEnd < crAdded) {
+            const pos = crState.rounds.length - 1 - offsetFromEnd;
+            if (pos >= 0 && Math.abs(crState.rounds[pos] - old) < 0.02) {
+              crState.rounds[pos] = rounded;
+              saveCR();
+            }
+          }
+          document.getElementById('crEditModal').classList.add('hidden');
+          renderCR();
+        });
+        const closeCrModal = () => document.getElementById('crEditModal').classList.add('hidden');
+        document.getElementById('crCloseEditBtn').addEventListener('click', closeCrModal);
+        document.getElementById('crCancelEditBtn').addEventListener('click', closeCrModal);
+        document.getElementById('crEditModal').addEventListener('click', (e) => { if (e.target.id === 'crEditModal') closeCrModal(); });
 
+        // Theme & Clear
         document.getElementById('themeBtn').addEventListener('click', () => {
           const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
           applyTheme(next);
           try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
         });
 
-        document.getElementById('clearBtn').addEventListener('click', () => document.getElementById('clearModal').classList.remove('hidden'));
-        document.getElementById('cancelClearBtn').addEventListener('click', () => document.getElementById('clearModal').classList.add('hidden'));
-        document.getElementById('clearModal').addEventListener('click', (e) => {
-          if (e.target.id === 'clearModal') document.getElementById('clearModal').classList.add('hidden');
+        document.getElementById('clearBtn').addEventListener('click', () => {
+          document.getElementById('clearModalTitle').textContent = activeMode === 'gc' ? 'مسح سجل Greedy Cat؟' : 'مسح سجل تحطم الصاروخ؟';
+          document.getElementById('clearModal').classList.remove('hidden');
         });
+        document.getElementById('cancelClearBtn').addEventListener('click', () => document.getElementById('clearModal').classList.add('hidden'));
+        document.getElementById('clearModal').addEventListener('click', (e) => { if (e.target.id === 'clearModal') e.currentTarget.classList.add('hidden'); });
         document.getElementById('confirmClearBtn').addEventListener('click', () => {
-          state = { rounds: [], hashes: [] };
-          lastStrip = [];
-          lastStripPreview = '';
-          lastAddedCount = 0;
-          saveState();
+          if (activeMode === 'gc') {
+            gcState = { rounds: [], hashes: [] };
+            gcLastStrip = []; gcPreview = ''; gcAdded = 0;
+            saveGC(); setMsg('gcStatusMsg', '', 'info'); renderGC();
+          } else {
+            crState = { rounds: [], hashes: [] };
+            crLastPills = []; crPreview = ''; crAdded = 0;
+            saveCR(); setMsg('crStatusMsg', '', 'info'); renderCR();
+          }
           document.getElementById('clearModal').classList.add('hidden');
-          showMsg('', 'info');
-          render();
         });
       }
 
